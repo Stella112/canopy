@@ -17,7 +17,8 @@ export function LadderPanel({ rungs, comparator, now }: { rungs: CoverMarket[]; 
   const { connection } = useConnection();
   const { publicKey, signAllTransactions } = useWallet();
   const [budget, setBudget] = useState("30");
-  const [quotes, setQuotes] = useState<Quote[] | null>(null);
+  const [quotes, setQuotes] = useState<(Quote | null)[] | null>(null);
+  const [skipped, setSkipped] = useState<string[]>([]);
   const [state, setState] = useState<{ kind: "idle" | "quoting" | "signing" | "sending" | "done" | "error"; msg?: string }>({ kind: "idle" });
   const [sigs, setSigs] = useState<{ sig: string; ok: boolean }[]>([]);
   const budgetRaw = (() => { const v = Number(budget); return Number.isFinite(v) && v > 0 ? BigInt(Math.round(v * 1e6)) : 0n; })();
@@ -30,26 +31,32 @@ export function LadderPanel({ rungs, comparator, now }: { rungs: CoverMarket[]; 
     const t = setTimeout(async () => {
       setState({ kind: "quoting" });
       try {
-        const qs: Quote[] = [];
+        const qs: (Quote | null)[] = []; const skip: string[] = [];
         // Quote from Canopy's quote wallet (funded with test-USDC) so quotes work before your wallet is funded;
         // the AMM state is the same for any buyer, and the buy still enforces minOut on-chain.
         const qw = new PublicKey(CFG.quoteWallet);
-        for (const r of rungs) qs.push(await quoteBuyYes(connection, qw, pdasFromMarket(r.pmMarket), perRung));
+        for (const [i, r] of rungs.entries()) {
+          try { qs.push(await quoteBuyYes(connection, qw, pdasFromMarket(r.pmMarket), perRung)); }
+          catch (e) { qs.push(null); skip.push(`Rung ${i + 1} left out: ${(e instanceof Error ? e.message : String(e)).match(/Error Message: ([^."]+)/)?.[1] ?? "no quote"}`); }
+        }
+        setSkipped(skip);
+        if (qs.filter(Boolean).length < 1) throw new Error("No rung could be quoted right now.");
         setQuotes(qs); setState({ kind: "idle" });
       } catch (e) { setState({ kind: "error", msg: e instanceof Error ? e.message : String(e) }); }
     }, 400);
     return () => clearTimeout(t);
   }, [connection, perRung, key]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const bands = useMemo(() => (quotes ? payoutBands(rungs, quotes.map((q) => q.yesOutRaw), comparator) : null), [quotes, rungs, comparator]);
+  const live = useMemo(() => rungs.map((r, i) => ({ r, q: quotes?.[i] ?? null })).filter((x): x is { r: CoverMarket; q: Quote } => x.q !== null), [rungs, quotes]);
+  const bands = useMemo(() => (quotes && live.length ? payoutBands(live.map((x) => x.r), live.map((x) => x.q.yesOutRaw), comparator) : null), [quotes, live, comparator]);
 
   async function buyAll() {
     if (!publicKey || !signAllTransactions || !quotes) return;
     try {
       setState({ kind: "signing" }); setSigs([]);
       const { blockhash, lastValidBlockHeight } = await connection.getLatestBlockhash("confirmed");
-      const txs = rungs.map((r, i) => {
-        const tx = buildBuyYesTx(publicKey, pdasFromMarket(r.pmMarket), quotes[i].payRaw, quotes[i].minOut);
+      const txs = live.map(({ r, q }) => {
+        const tx = buildBuyYesTx(publicKey, pdasFromMarket(r.pmMarket), q.payRaw, q.minOut);
         tx.feePayer = publicKey; tx.recentBlockhash = blockhash; return tx;
       });
       const signed = await signAllTransactions(txs);
@@ -67,7 +74,7 @@ export function LadderPanel({ rungs, comparator, now }: { rungs: CoverMarket[]; 
   }
 
   const busy = state.kind === "quoting" || state.kind === "signing" || state.kind === "sending";
-  const total = quotes?.reduce((s, q) => s + q.yesOutRaw, 0n) ?? 0n;
+  const total = live.reduce((s, x) => s + x.q.yesOutRaw, 0n);
   return (
     <div className="space-y-3 text-sm">
       <div className="flex flex-wrap items-center gap-2"><Badge kind="LIVE (devnet)" /><span className="text-stone-500">{rungs.length} markets · expire in {countdown(rungs[0].expiry - now)}</span></div>
@@ -76,7 +83,7 @@ export function LadderPanel({ rungs, comparator, now }: { rungs: CoverMarket[]; 
         {rungs.map((r, i) => (
           <li key={r.address.toBase58()} className="flex justify-between gap-2 rounded-lg bg-stone-50 px-3 py-1.5">
             <span>Rung {i + 1}: pays if {comparator === 0 ? "below" : "above"} <span className="tabular-nums">{fmtPrice(r.strike, r.expo)}</span> <Link className="text-canopy-700 underline" href={`/market/${r.address.toBase58()}`}>details</Link></span>
-            <span className="tabular-nums text-stone-600">{quotes?.[i] ? `${fmtUsdc(quotes[i].yesOutRaw)} YES` : "…"}</span>
+            <span className="tabular-nums text-stone-600">{quotes?.[i] ? `${fmtUsdc(quotes[i]!.yesOutRaw)} YES` : quotes ? "—" : "…"}</span>
           </li>
         ))}
       </ul>
@@ -88,6 +95,7 @@ export function LadderPanel({ rungs, comparator, now }: { rungs: CoverMarket[]; 
             <input inputMode="decimal" value={budget} onChange={(e) => setBudget(e.target.value)} className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 tabular-nums" />
           </label>
           {state.kind === "quoting" && <p className="text-stone-500">Getting live quotes from each pm-AMM market…</p>}
+          {skipped.map((t) => <p key={t} className="text-xs text-amber-800">{t}</p>)}
           {bands && (
             <div className="rounded-lg bg-canopy-50 p-3" aria-live="polite">
               <p className="font-medium">What the ladder pays at expiry</p>
@@ -98,11 +106,11 @@ export function LadderPanel({ rungs, comparator, now }: { rungs: CoverMarket[]; 
                   ))}
                 </tbody>
               </table>
-              <p className="mt-1 text-xs text-stone-600">You pay {fmtUsdc(perRung * BigInt(rungs.length))} test-USDC in total for up to {fmtUsdc(total)} of payout. Amounts are live AMM quotes incl. slippage.</p>
+              <p className="mt-1 text-xs text-stone-600">You pay {fmtUsdc(perRung * BigInt(live.length))} test-USDC in total for up to {fmtUsdc(total)} of payout. Amounts are live AMM quotes incl. slippage.</p>
             </div>
           )}
           <button onClick={buyAll} disabled={!quotes || busy} className="w-full rounded-lg bg-canopy-600 px-4 py-2.5 font-medium text-white hover:bg-canopy-700 disabled:cursor-not-allowed disabled:opacity-50">
-            {state.kind === "signing" ? "Approve in wallet…" : state.kind === "sending" ? `Confirming ${sigs.length + 1} of ${rungs.length}…` : `Buy the ladder (${rungs.length} transactions, one approval)`}
+            {state.kind === "signing" ? "Approve in wallet…" : state.kind === "sending" ? `Confirming ${sigs.length + 1} of ${live.length}…` : `Buy the ladder (${live.length} transactions, one approval)`}
           </button>
         </>
       )}
