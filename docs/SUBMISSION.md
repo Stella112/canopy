@@ -25,7 +25,7 @@ People and businesses are exposed to prices they cannot control: a transport ope
 
 ## pm-AMM bounty (PREDICT)
 
-The pm-AMM is the core of Canopy. Headline: **a Pyth oracle adapter** — the pm-AMM settles by admin signature only; our program creates and owns every market and resolves it permissionlessly from a verified Pyth price, with an UNRESOLVED fallback (no dispute window yet). Pools buy through it by CPI; every price shown is the pm-AMM's own quote. **Note:** we use the original Mattdgn pm-AMM devnet deployment (`8V872cTK…`), not PREDICT's program (`GV1FMGHR…`); same paper and math, different deployment. **Traction:** devnet only, test-USDC — 9 markets, 34 transactions, 5 buys (130 test-USDC), 4 wallets (3 are our test wallets), 0 fees. No real users yet. Full write-up, including why the pm-AMM beats order books, LMSR, constant-product and parimutuel for cover: `docs/PM_AMM_BOUNTY.md`.
+The pm-AMM is the core of Canopy. Headline: **a Pyth oracle adapter** — the pm-AMM settles by admin signature only; our program creates and owns every market and resolves it permissionlessly from a verified Pyth price, with an UNRESOLVED fallback (no dispute window yet). Pools buy through it by CPI; every price shown is the pm-AMM's own quote. **Note:** we use the original Mattdgn pm-AMM devnet deployment (`8V872cTK…`), not PREDICT's program (`GV1FMGHR…`); same paper and math, different deployment. **Traction:** devnet only, test-USDC — 14 markets, 51 transactions, 10 buys (180 test-USDC), 6 wallets (all ours: script and demo test wallets), 0 fees. No real users yet. Full write-up, including why the pm-AMM beats order books, LMSR, constant-product and parimutuel for cover: `docs/PM_AMM_BOUNTY.md`.
 
 ## What is live and what is not
 

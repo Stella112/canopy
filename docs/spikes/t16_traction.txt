@@ -1,0 +1,32 @@
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+{
+  "at": "2026-12-07T23:45:00.522Z",
+  "coverMarkets": 14,
+  "byStatus": {
+    "OPEN": 8,
+    "RESOLVED": 6
+  },
+  "transactions": 51,
+  "pmAmmInstructions": {
+    "deposit_liquidity": 14,
+    "initialize_market": 14,
+    "claim_winnings": 5,
+    "resolve_market": 6,
+    "mint_pair": 10,
+    "swap_yes_no": 10
+  },
+  "buyVolumeTestUsdc": 180,
+  "distinctFeePayers": 6,
+  "teamWallets": [
+    "8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg (admin/keeper/quote wallet): 32 tx",
+    "DxRivZHeKvzGjC1aQcCQE2FTMP5tyjnEQHmrfoqyVPTb (test pool member B / user-market creator): 4 tx",
+    "AXhBTLrrbcyQEQokSsUbQD2GRJh1GfHPGssbcr4pTx3o (test buyer / pool member A): 5 tx"
+  ],
+  "otherWallets": [
+    "5NzJ1d6hFcvi9E6Zdz2o1mLx9HBEhqiKwbGgJbMdRi3D: 1 tx",
+    "8bKrPvEzQmkiihU5Hutxw3JzKfM5FxgpxbUkT4mVe5My: 2 tx",
+    "8dGB6hRu6EUfmycYnEmouDLAjcUL2Zun7KppxfDHenE4: 7 tx"
+  ],
+  "distinctBuyers": 5,
+  "feesGenerated": "0 (this pm-AMM deployment charges 0% fees)"
+}

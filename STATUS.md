@@ -151,3 +151,12 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - Bounty brief pasted by the human. Found: PREDICT's pm-AMM is program `GV1FMGHR…` (sparkfun-labs/pm-amm, devnet + mainnet, 2% fee); Canopy uses Mattdgn's `8V872cTK…`. Human chose option A: keep Canopy as is and enter honestly.
 - Real devnet traction measured from chain (`scripts/traction.mjs`, `docs/spikes/t11_traction.txt`): 9 markets, 34 tx, 5 buys / 130 test-USDC, 4 wallets (3 team), 0 fees.
 - `docs/PM_AMM_BOUNTY.md` written (deployment note, traction, why pm-AMM vs alternatives, depth of integration); linked from README and SUBMISSION.
+
+## Tue 8 Dec 2026 00:50 WAT — the five approved items (human: "Approve all five")
+1. **One-click demo wallet** — `app/src/lib/demoWallet.ts` (devnet keypair in localStorage) + "Try demo"; `/api/faucet` with `sol:true` adds devnet SOL (to 0.05). Evidence `docs/spikes/t13_demo_wallet.txt`.
+2. **Smart Cover ladder** — `lib/ladder.ts` + `LadderPanel` on Protect; 3 seeded SOL rungs (−1/−3/−5%, expiry 19:12 UTC). Unit tests `docs/spikes/t14_ladder_tests.txt`. New `scripts/admin/seed-market.mjs` (deployed pm-AMM needs amount > budget at skewed opening prices — FACTS P2).
+3. **Payoff chart** — `lib/payoff.ts` + `PayoffChart` on Protected Perps (palette validated, legend + dashed secondary encoding, hover, table view). Tests `t15_payoff_tests.txt`.
+4. **Docs** — bounty doc leads with the Pyth oracle adapter (no dispute window, stated); `docs/LIMITATIONS.md`; README opens with strengths; SUBMISSION + DEMO updated.
+5. **Fresh-wallet E2E on the live site** — demo wallet → ladder → payoff chart → create + seed market → buy → Pyth settlement (12 s after expiry) → claim. `t17_fresh_wallet_e2e.txt`. Traction recount `t16_traction.txt`: 14 markets, 51 tx, 10 buys / 180 test-USDC, 6 wallets (all team), 0 fees.
+- Ops: cover_authority PDA funded 0.2 SOL from faucet (FACTS P4). Faucet ~1 SOL left (≈20 demo wallets).
+- **Blocker for the human:** C: drive was 100% full (truncated a file; restored from git). Deleted only `app/.next` (rebuildable). Needs space freed outside the repo before recording.

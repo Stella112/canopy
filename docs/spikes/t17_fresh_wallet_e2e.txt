@@ -1,0 +1,19 @@
+T17 — fresh-wallet end-to-end on the LIVE site (https://canopy-six-ochre.vercel.app), Tue 8 Dec 2026 00:20–00:45 WAT
+Browser: built-in browser pane, no wallet extension. "Try demo" -> new demo wallet 8dGB6hRu6EUfmycYnEmouDLAjcUL2Zun7KppxfDHenE4,
+faucet funded 100 test-USDC + devnet SOL ("Demo wallet ready").
+1. Smart Cover ladder (Protect, SOL falls, budget 30 -> 10 per rung, one approval, 3 tx):
+   payout table quoted: >=58.834 -> 0 | <58.834 -> 24.58 | <57.645 -> 63.49 | <56.456 -> 127.46 test-USDC
+   5shjnyo47bqabjLJ3h6yCwGTHQTmB96iZLiCJTAaZHsuWADnRvS6BYcEcXeVgtHA3Z4mUVHq35mRQXouptbMhJMU
+   2tzhn6ajAheWeyorBnpjxrtEPBmDcbWMz5v4HwDQj27Piu25JczqRSpNZb8vg8pwwUwSucBitDeeaqNfZicDtukh
+   b5yoL5JuLKuh8sZKbFtyuw76bwYjHE9oNQxWkQBfnpjjGgwwGbp7kQjWnbRpBqZ9DoE2BDYvub2zWbXvUEFzHCe
+2. Payoff chart (Perps, long 10 SOL, liq 55): rendered; cover 56.456 strike, 10 test-USDC -> 59.46 YES (live quote).
+3. Create market (Find, SOL below 59.443, 10 min): 2Y9N9jAxxax1nWRLMMyp6xzJk53t1eCiBWEHxYd1d1SbV8kt2BUKpjZdahkHMP4yqbVgTQqfNr4hx233urgvWZmN
+   Add 40 test-USDC liquidity: 33QceA77LF62N7HKdYmb68ttZ4EZhPJrZ3oH1LsKjV1vd8FcANX5P7RC2fivMkiGkUWQj75wNPh3su8tNDZmn2xc
+   Market DFR6ue73w4YRciVm3tApPb8zV1qRCSh9dyUEMcHUbLey ("created and seeded by a Canopy user, not by Canopy")
+4. Buy 10 test-USDC: quoted 18.61 YES, received 18.60 YES (quote a few seconds old) — 26t9pPaKgTwRjXWEMufPdupGHGyBj1PoXYX1UNWFN3EShSLMzXKLTJtPDCiW2cZzJMjvjwwaEGsrD84CSyQBfPVe
+5. Keeper settled from Pyth 12 s after expiry: price 59.43457365 < 59.443 -> YES
+   5Z8n15U1SxyoUbs7FoG2UZBMw1w8wSzbvEz4Z9t6wRPda3ABX5ZaZzuAsqcDHjHpkPWaehoaX84oPa4YSFVEtcpq
+6. Claim 18.60 test-USDC: 2KySU8GrJi1oMyojx5fMjPn4DcAHZNpx9xMiEYtS2R1rB3xzhkR8jF9cKYvsoraVEzzkV9kan53bA1Adr46xkC9h
+Bugs found and fixed during the run: ladder quoted before funding (now quotes from quote wallet); balances not refreshed after
+faucet (now event-driven); unseeded duplicate rung broke ladder quotes (seeded; ladder now skips unquotable rungs);
+Perps buy panel kept a stale quote when the recommended market changed (now keyed by market).

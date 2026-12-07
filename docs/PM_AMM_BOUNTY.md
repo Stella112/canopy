@@ -13,7 +13,7 @@ Canopy adds the oracle layer on top, **without changing a line of pm-AMM code**:
 | **Fallback** | If no valid Pyth update lands inside the window, **anyone** can call `mark_unresolved`; only then may the admin call `admin_resolve`, and the market is shown as ADMIN_RESOLVED, never as oracle-settled. No price is picked silently. | `mark_unresolved`, `admin_resolve` |
 | **Dispute window** | **Not built.** The resolution window is a fixed 5–10 min publish window, not a challenge period. | see `docs/LIMITATIONS.md` |
 
-Proof (devnet): 5 markets settled from Pyth by this path, e.g. 60.865 < 60.91 → YES
+Proof (devnet): 6 markets settled from Pyth by this path, e.g. 60.865 < 60.91 → YES
 ([`2AxzKPjd…`](https://explorer.solana.com/tx/2AxzKPjdo7nAt8AWCUchkxfuCcZ8McM4dtQBEdYaH2hrYJZphKY12qivzmVE7KxFZ6y5DDupoi4pcJBLffNpdrNm?cluster=devnet)),
 and a user-created market settled NO at 59.330
 ([`5qB45xxd…`](https://explorer.solana.com/tx/5qB45xxd9U4wyhmztHw48yaiWiBzNqb6r2Dqej1bLA9iGUQfJHac4M7iy5qYzmFDi4QD9hJnXitVtJZg6iXAHfmj?cluster=devnet)).
@@ -34,15 +34,15 @@ the deadline. Same design and math; different deployment. Evidence: `docs/spikes
 
 ## Traction — real numbers, devnet only
 
-Read from chain on Mon 7 Dec 2026 22:51 UTC by `scripts/traction.mjs` (output: `docs/spikes/t11_traction.txt`):
+Read from chain on Mon 7 Dec 2026 23:45 UTC by `scripts/traction.mjs` (output: `docs/spikes/t16_traction.txt`; earlier count in `t11_traction.txt`):
 
 | Metric | Value |
 |---|---|
-| Canopy Cover markets (pm-AMM markets created by our program) | 9 (5 resolved from Pyth, 4 open) |
-| Transactions on those pm-AMM markets | 34 |
-| Buys (mint_pair + swap_yes_no) | 5, total **130 test-USDC** |
-| Liquidity deposits / winning claims | 9 / 4 |
-| Distinct wallets | 4 — three are Canopy test wallets, one other (may be the team's own browser wallet) |
+| Canopy Cover markets (pm-AMM markets created by our program) | 14 (6 resolved from Pyth, 8 open) |
+| Transactions on those pm-AMM markets | 51 |
+| Buys (mint_pair + swap_yes_no) | 10, total **180 test-USDC** |
+| Liquidity deposits / winning claims | 14 / 5 |
+| Distinct wallets | 6 — all from the team: 3 script wallets, 2 browser demo wallets created while testing (`5NzJ…`, `8dGB…`), 1 browser wallet that is probably the team's own |
 | Fees generated | 0 — this deployment charges no fee |
 
 **Honestly: no real users and no real volume yet.** Everything is on devnet with test-USDC (no value); the team chose not
