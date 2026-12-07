@@ -182,21 +182,22 @@ export function userAtas(owner, collateralMint, p) {
 
 export async function send(conn, signers, ixs, label, { expectFail = false, quiet = false } = {}) {
   const tx = new Transaction().add(CU(), ...ixs);
+  let sig;
   try {
-    const sig = await sendAndConfirmTransaction(conn, tx, signers, { commitment: "confirmed" });
-    if (!quiet) {
-      const t = await conn.getTransaction(sig, { commitment: "confirmed", maxSupportedTransactionVersion: 0 });
-      const logs = (t?.meta?.logMessages ?? []).filter((l) => /COVER|Program log: (Market|AnchorError)/.test(l));
-      log(`${expectFail ? "UNEXPECTED SUCCESS " : ""}${label}: ${sig}`); logs.forEach((l) => console.log("   | " + l));
-    }
-    if (expectFail) throw new Error(label + " should have failed");
-    return sig;
+    sig = await sendAndConfirmTransaction(conn, tx, signers, { commitment: "confirmed" });
   } catch (e) {
     const logs = e.logs ?? e.transactionLogs ?? [];
     if (!expectFail) { console.error(`${label} FAILED: ${e.message}`); logs.forEach((l) => console.error("   | " + l)); throw e; }
     log(`${label}: failed as expected → ${logs.find((l) => l.includes("AnchorError")) ?? e.message}`);
     return null;
   }
+  if (!quiet || expectFail) {
+    const t = await conn.getTransaction(sig, { commitment: "confirmed", maxSupportedTransactionVersion: 0 });
+    const logs = (t?.meta?.logMessages ?? []).filter((l) => /COVER|POOL|Program log: (Market|AnchorError)/.test(l));
+    log(`${expectFail ? "UNEXPECTED SUCCESS " : ""}${label}: ${sig}`); logs.forEach((l) => console.log("   | " + l));
+  }
+  if (expectFail) throw new Error(`${label} should have failed but succeeded: ${sig}`);
+  return sig;
 }
 
 export function saveConfig(patch) {
@@ -223,4 +224,57 @@ export function ixDepositLiquidity(owner, collateralMint, p, atas, amount, budge
   return pmIx("deposit_liquidity", [meta(owner, true, true), meta(p.market, true), meta(collateralMint), meta(p.yesMint, true), meta(p.noMint, true),
     meta(p.vault, true), meta(p.poolYes, true), meta(p.poolNo, true), meta(atas.collateral, true), meta(atas.yes, true), meta(atas.no, true),
     meta(lp, true), meta(SystemProgram.programId), meta(TOKEN_PROGRAM_ID)], Buffer.concat([u64(amount), u64(budget)]));
+}
+
+// ---- canopy_pool (programs/canopy_pool/src/lib.rs) ----
+export const POOL = new PublicKey(CFG.poolProgram);
+export const poolPda = (creator, poolId) => pda([Buffer.from("pool"), creator.toBuffer(), u64(poolId)], POOL);
+export const vaultAuthPda = (pool) => pda([Buffer.from("vault_auth"), pool.toBuffer()], POOL);
+export const memberPda = (pool, wallet) => pda([Buffer.from("member"), pool.toBuffer(), wallet.toBuffer()], POOL);
+const poolIx = (name, keys, data) => new TransactionInstruction({ programId: POOL, keys, data: Buffer.concat([disc(name), data ?? Buffer.alloc(0)]) });
+
+export function ixCreatePool(creator, poolId, name, thresholdBps, collateralMint) {
+  const pool = poolPda(creator, poolId);
+  const auth = vaultAuthPda(pool);
+  const vaultUsdc = getAssociatedTokenAddressSync(collateralMint, auth, true);
+  return { pool, auth, vaultUsdc, ix: poolIx("create_pool", [meta(creator, true, true), meta(pool, true), meta(auth, true), meta(vaultUsdc), meta(collateralMint), meta(SystemProgram.programId)],
+    Buffer.concat([u64(poolId), str(name), u16(thresholdBps)])) };
+}
+export const ixJoin = (wallet, pool) => poolIx("join", [meta(wallet, true, true), meta(pool, true), meta(memberPda(pool, wallet), true), meta(SystemProgram.programId)]);
+function moneyKeys(wallet, pool, collateralMint) {
+  const auth = vaultAuthPda(pool);
+  return [meta(wallet, false, true), meta(pool, true), meta(memberPda(pool, wallet), true), meta(auth),
+    meta(getAssociatedTokenAddressSync(collateralMint, auth, true), true), meta(getAssociatedTokenAddressSync(collateralMint, wallet, true), true), meta(TOKEN_PROGRAM_ID)];
+}
+export const ixDeposit = (wallet, pool, mint, amount) => poolIx("deposit", moneyKeys(wallet, pool, mint), u64(amount));
+export const ixWithdraw = (wallet, pool, mint, shares) => poolIx("withdraw", moneyKeys(wallet, pool, mint), u64(shares));
+export const ixPropose = (wallet, pool, market, amount, minOut) => poolIx("propose", [meta(wallet, false, true), meta(pool, true), meta(memberPda(pool, wallet), true), meta(market)], Buffer.concat([u64(amount), u64(minOut)]));
+export const ixVote = (wallet, pool) => poolIx("vote", [meta(wallet, false, true), meta(pool, true), meta(memberPda(pool, wallet), true)]);
+export const ixCancel = (wallet, pool) => poolIx("cancel", [meta(wallet, false, true), meta(pool, true)]);
+function tradeKeys(pool, mint, p) {
+  const auth = vaultAuthPda(pool);
+  const a = userAtas(auth, mint, p);
+  return [meta(pool, true), meta(auth, true), meta(a.collateral, true), meta(a.yes, true), meta(a.no, true), meta(p.market, true), meta(mint),
+    meta(p.yesMint, true), meta(p.noMint, true), meta(p.vault, true), meta(p.poolYes, true), meta(p.poolNo, true), meta(TOKEN_PROGRAM_ID), meta(PM)];
+}
+export const ixExecute = (pool, mint, p) => poolIx("execute", tradeKeys(pool, mint, p));
+export const ixPoolClaim = (pool, mint, p) => poolIx("claim", tradeKeys(pool, mint, p));
+
+// Pool account layout (lib.rs `Pool`).
+export function decodePool(d) {
+  if (Buffer.compare(d.subarray(0, 8), accDisc("Pool")) !== 0) return null;
+  let o = 8; const pk = () => { const v = new PublicKey(d.subarray(o, o + 32)); o += 32; return v; };
+  const creator = pk(); const poolId = d.readBigUInt64LE(o); o += 8; const collateralMint = pk(); const vaultUsdc = pk();
+  const nl = d.readUInt32LE(o); o += 4; const name = d.subarray(o, o + nl).toString("utf8"); o += nl;
+  const thresholdBps = d.readUInt16LE(o); o += 2; const state = d[o]; o += 1;
+  const totalShares = d.readBigUInt64LE(o); o += 8; const usdc = d.readBigUInt64LE(o); o += 8; const memberCount = d.readUInt32LE(o); o += 4;
+  const proposalId = d.readBigUInt64LE(o); o += 8; const proposer = pk(); const propMarket = pk();
+  const propAmount = d.readBigUInt64LE(o); o += 8; const propMinOut = d.readBigUInt64LE(o); o += 8; const propYesShares = d.readBigUInt64LE(o); o += 8;
+  const positionMarket = pk();
+  return { creator, poolId, collateralMint, vaultUsdc, name, thresholdBps, state, stateName: ["IDLE", "PROPOSED", "HOLDING"][state], totalShares, usdc, memberCount,
+    proposalId, proposer, propMarket, propAmount, propMinOut, propYesShares, positionMarket };
+}
+export function decodeMember(d) {
+  if (Buffer.compare(d.subarray(0, 8), accDisc("Member")) !== 0) return null;
+  return { pool: new PublicKey(d.subarray(8, 40)), wallet: new PublicKey(d.subarray(40, 72)), shares: d.readBigUInt64LE(72), lastVoted: d.readBigUInt64LE(80) };
 }

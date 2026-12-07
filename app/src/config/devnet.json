@@ -6,5 +6,6 @@
   "pythReceiver": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
   "metaplexTokenMetadata": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
   "collateralMint": "2sLHgXTt89g94NwZQfwMEpUJ2Q7uLESqiD1tim6wjk9X",
-  "collateralLabel": "Canopy test-USDC (devnet, no value)"
+  "collateralLabel": "Canopy test-USDC (devnet, no value)",
+  "poolProgram": "HFA2b2KFk9ys4x6G7GYzbprLtJ9mNvLQE8DksGGTzbY4"
 }
