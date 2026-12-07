@@ -86,4 +86,5 @@ Seeded from CLAUDE.md §5 on Mon 7 Dec 2026 15:00 WAT.
 | U2 | Non-admin creation works; creator pays ≈0.0295 SOL (29,542,800 lamports incl. fee); PDA delta 0; wrong exponent → `ExponentMismatch` 6005; expiry <2 min → `BadExpiry` 6018 | [✓] | `docs/spikes/t7_user_market.txt`, `t7_browser_builders.txt` | Mon 22:58 |
 | U3 | Config admin = `8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg` (Config account bytes 8..40) | [✓] | `t7_user_market.txt` | Mon 22:51 |
 | U4 | Faucet wallet `4nrqCZ2X…` funded with 1 devnet SOL + 500,000 test-USDC (`5tzdbRpv…`); `/api/faucet` sent 100 test-USDC to a fresh wallet (`4SSoNFCu…`) and refused a repeat | [✓] | `docs/spikes/t8_faucet.txt` | Mon 23:15 |
+| U5 | Free Pyth key (human-created, stored in `.env` + VPS 600 file): SOL feed → OK; ALL oil feeds denied — indices (BRENT, WTI1M, BRENT1M, PYTHOIL): "requires access to … [\"pyth-indices\"]"; Brent futures (BRENTG7/H7): "no grant accepts this feed (asset type 'commodity', instrument type 'future' …)". Pyth Pro-compatible programs `rec2HH…`, `HDw2E7…`, `pyt2F4…` exist on devnet | [✓] | `docs/spikes/t10_brent_post.txt`, `t10_oil_catalogue.txt`, `t10_pyth_programs.txt` | Mon 23:40 |
 

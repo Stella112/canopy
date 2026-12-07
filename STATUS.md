@@ -138,3 +138,10 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - **Circles alerts:** "Get alerts for this market" (and "when the pool's cover settles") Telegram links on the Circle page; checked in browser (link `t.me/canopysolbot?start=m_61hRLo4A…`, pool-derived address matches the market). Pressing Start in Telegram is a human step — not re-tested here (same payload as T3 market alerts).
 - **Explore Inflation** category with honest empty state (checked in browser).
 - Found: pm-AMM minimum market duration is >300 s (first proof attempt with 240 s → InvalidDuration; rerun with 330 s).
+
+## Mon 7 Dec 2026 23:40 WAT — Decision
+- Human: "i am not deploying on mainnet". Canopy stays devnet-only for the hackathon; mainnet is not a pending item.
+
+## Mon 7 Dec 2026 23:45 WAT — Oil Cover attempt with the human's Pyth key
+- Key works (SOL update returned), but the free tier is **not entitled to any oil feed**: Brent/WTI/PYTHOIL indices need the "pyth-indices" group; Brent futures are refused for asset type "commodity". Evidence `docs/spikes/t10_brent_post.txt`.
+- Built and ready: `keeper/pyth-post/post-feed.cjs` (posts a fully verified update into a devnet push account via Pyth's own programs; Node 22 shim documented in its README). Oil stays ROADMAP until the account has commodity/index access.

@@ -1,0 +1,9 @@
+2026-12-07T22:37:32.045Z payer 8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg feed f33ce961935076ef4dc98be75cf2126046eac1bffdcd7a0fa05ccf18b746fda6 shard 0 set default
+2026-12-07T22:37:32.209Z error: Hermes HTTP 403: Not entitled: feed f33ce961935076ef4dc98be75cf2126046eac1bffdcd7a0fa05ccf18b746fda6 (no grant accepts this gated feed; it requires access to one of the following groups: ["pyth-indices"])
+cf0b1c7e46960e7f6a383e8b2068890e3ccae880990d80f89ddb196c713f1c5a DENIED: Not entitled: feed cf0b1c7e46960e7f6a383e8b2068890e3ccae880990d80f89ddb196c713f1c5a (no grant accepts this feed (asset t
+143e8b0f478d740fc455c6ef6721cb5abe67b42b011896f904d482873c87227c DENIED: Not entitled: feed 143e8b0f478d740fc455c6ef6721cb5abe67b42b011896f904d482873c87227c (no grant accepts this feed (asset t
+d70cd7dd1d66508e2cc19ebb48327ce824ea075064a068a8711d40c489f33bb9 DENIED: Not entitled: feed d70cd7dd1d66508e2cc19ebb48327ce824ea075064a068a8711d40c489f33bb9 (no grant accepts this gated feed; i
+f2464139c45f26097e0173b03207c4a490dbd8bf1b72dfbf064eeb832c7c2933 DENIED: Not entitled: feed f2464139c45f26097e0173b03207c4a490dbd8bf1b72dfbf064eeb832c7c2933 (no grant accepts this gated feed; i
+67784f72e95ac01337edb7d7bd5bbd1c03669101b7068a620df228ed4e52ef14 DENIED: Not entitled: feed 67784f72e95ac01337edb7d7bd5bbd1c03669101b7068a620df228ed4e52ef14 (no grant accepts this gated feed; i
+ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d OK price 5925922274 expo -8 publish 1796683084
+Not entitled: feed cf0b1c7e46960e7f6a383e8b2068890e3ccae880990d80f89ddb196c713f1c5a (no grant accepts this feed (asset type 'commodity', instrument type 'future', exchange 17, futures chain 'BRENT'))
