@@ -63,3 +63,9 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - **Not yet shown:** a browser-wallet buy with the on-screen premium = AMM quote (needs human's Phantom on Devnet). "Quote vs repo test vectors": not applicable as built — the quote is a simulation of the exact tx against the live pm-AMM; evidence is quote == received in every run.
 - **Open for human:** Telegram /start (S5), wallet test, D5/D8 sign-off, D7 oil, D9 Ukraine regions, bounty brief.
 
+
+## Mon 7 Dec 2026 17:40 WAT — T1 ACCEPTED (all items shown) + S5 wallet half PASS
+- **Browser buys (human's Phantom, devnet, wallet `8bKrPvEz…`):** `5GiaHtoRJx8ELo22BdiprcarQxHgG9BiiXBXDb81Tcbw35MMwbiREmQWsJCcyw2NHQr1Fh9w8xJt63UERJU4Lwcw` (10 → 19.791381 YES) and `5WeVY2eWnLSA34kzsPRvfYN47khWDv5qng5GPccEhUMRwN9QFpvk9wBnLbiAgyuKcW5Ae5MaciEXskkJ8bx3zxNT` (10 → 19.390704 YES; on-screen AMM quote before click: 19.39 YES). Market SOL<58.852 (`AVubmhL6…`).
+- **Fixes:** position refreshes after buy; receipt "Quoted X · received Y" persists (was overwritten by quote refresh).
+- **S5:** Telegram message delivered to human chat (message_id 3, chat 1742494641); wallet connect + devnet signing from the browser proven by the buys above. S5 PASS pending human confirming the Telegram message was seen.
+- **Next:** T2 Pools + Circles.
