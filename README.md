@@ -6,6 +6,19 @@
 > Payouts depend on the price at expiry and do not prevent liquidation before expiry.
 > **Devnet demo. Test funds only.**
 
+## Why it stands out
+
+- **A Pyth oracle adapter for the pm-AMM.** The pm-AMM settles by admin signature only; Canopy's program makes every market
+  **settle itself from a verified Pyth price**, permissionlessly, with an on-chain rule and an honest UNRESOLVED fallback — without
+  changing pm-AMM code.
+- **Try it in one click.** A browser demo wallet is created and funded with test-USDC and devnet SOL — no extension, no network switching.
+- **Protection people understand.** "I hold 100 SOL and fear 55" → the payout you'd need → its live cost from the AMM → buy.
+  A **Smart Cover ladder** pays more for a bigger move; a **payoff chart** shows a perp position's result with and without cover.
+- **Groups, not just traders.** Non-custodial pools vote to buy cover and get paid out automatically; Circles share it by link with Telegram alerts.
+- **Every number is real.** Quotes are simulations of the exact transaction; every claim below links to a devnet transaction.
+
+What Canopy does *not* do yet is listed plainly in [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+
 ## The problem
 
 A transport operator in Lagos runs on diesel. When oil spikes, margins vanish — and there is nothing simple they can buy to soften that.
@@ -18,12 +31,14 @@ cannot control, and today's hedging tools are built for traders, not for them.
 |---|---|---|
 | **Cover** | Buy a payout that pays 1 test-USDC per YES token if a price is past a threshold at expiry. Markets run on the open-source **pm-AMM**; each one **settles on-chain from a Pyth price** under a written rule. | **LIVE (devnet)** |
 | **Protect** | Say what hurts you ("SOL falling", "gold rising") and how big your exposure is ("I hold 100 SOL", "I spend $2,000 a month on it") → Canopy works out the payout you'd need at the price you fear and quotes its **live cost from the pm-AMM** (a simulation of the exact buy, no pricing formula) → buy. | **LIVE (devnet)** |
+| **One-click demo wallet** | "Try demo" creates a devnet wallet in the browser (key kept in this browser only) and funds it with test-USDC and a little devnet SOL, so anyone can buy cover without installing a wallet. | **LIVE (devnet)** |
+| **Smart Cover ladder** | Several open markets on the same price and expiry at stepped strikes, bought as one plan (one wallet approval): a small move pays the first rung, a bigger move pays more. Each rung is quoted live by the pm-AMM; no pm-AMM change. | **LIVE (devnet)** |
 | **Test-USDC faucet** | One button tops a connected wallet up to 100 test-USDC (devnet, no value) so anyone can try buying and creating markets. Sent from a dedicated faucet wallet that cannot mint or upgrade programs. | **LIVE (devnet)** |
 | **Create a market** | Any wallet can open a Cover market for a verified feed (price level, above/below, 10 min–7 days) and seed it with its own test-USDC. The settlement rule is fixed on-chain (5-minute window, confidence ≤ 0.5%); the program checks the Pyth feed and exponent and the collateral at creation. | **LIVE (devnet)** |
 | **Pools & Circles** | A family or co-op funds one **non-custodial vault** (a program-owned account, no admin key can move funds). Members vote with their shares to buy cover; payouts return to the vault; everyone withdraws pro-rata. After settlement the keeper claims the payout into the vault automatically (no member has to act). A **Circle** is a shareable link that opens the pool and a market watchlist, with one-tap Telegram alerts so everyone in the group gets the same expiry and settlement alerts — no accounts, no server. | **LIVE (devnet)** |
 | **Guard** | Telegram alerts when the Pyth price gets close to your liquidation price, when a market is about to expire, and when it settles. **Monitor only — Guard never trades.** | **LIVE (devnet)** — alert service runs on the team's machine for the demo |
 | **Lock** | Hedge calculator: size a perp hedge from your exposure using **live Phoenix market data** (mark price, max leverage, taker fee); link out to Phoenix behind a geo gate. | Phoenix data **LIVE (mainnet, read-only)**; order placement **ROADMAP** |
-| **Protected Perps** | One screen: your perp position (read from Phoenix by wallet, or entered by you) + the recommended cover with a live quote + a Guard alert. | **LIVE (devnet)**; a position you type in is labelled "entered by you (not read from Phoenix)" |
+| **Protected Perps** | One screen: your perp position (read from Phoenix by wallet, or entered by you) + the recommended cover with a live quote + a **payoff chart of the result at expiry with and without cover** + a Guard alert. | **LIVE (devnet)**; a position you type in is labelled "entered by you (not read from Phoenix)" |
 | **Find protection** | Map a worry (fuel, inflation, naira, euro, gold, SOL, BTC) to an open market, a market you create yourself, or an honest "not yet". | **LIVE (devnet)** |
 | Oil (Brent/WTI) cover | Pyth's oil prices are not published on Solana devnet, so oil cover can't settle there yet. Oil hedging is available in Lock. | **ROADMAP** |
 | Existing-market discovery (World, DFlow) | World has a documented API but needs a key (2–5 day wait); DFlow no longer documents its prediction-market API. See `docs/spikes/S6.md`. | **ROADMAP** |
@@ -128,8 +143,5 @@ Infrastructure: **Helius** devnet RPC (hackathon developer plan) powers our scri
 
 ## Limits and honest notes
 
-- Devnet only. Test-USDC has no value. Liquidity is Canopy's own seed.
-- Cover pays on the price **at expiry**; it does not stop an intraday liquidation.
-- Guard and the resolver keeper run on the team's machines for the demo.
-- Phoenix perps are not available in the US, Canada, the UK or sanctioned regions; the app's link-out is geo-gated (Ukraine is blocked entirely for now because IP location can't isolate the restricted regions).
-- No audit. Not insurance. Not financial advice.
+Devnet only, Canopy's own seed liquidity, cover pays on the expiry price only, no dispute window, no audit — the full list is in
+[docs/LIMITATIONS.md](docs/LIMITATIONS.md). Not insurance. Not financial advice.

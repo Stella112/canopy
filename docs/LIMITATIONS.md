@@ -1,0 +1,41 @@
+# Canopy — limitations and honest notes
+
+Everything that Canopy does **not** do, or does only partly, in one place. The README links here.
+
+## Money and network
+- **Devnet only.** The team decided not to deploy to mainnet for this hackathon. Test-USDC (`2sLHgXTt…`) has no value.
+- **Liquidity is Canopy's own seed.** The other side of every Cover trade is test-USDC that Canopy deposited, not other users.
+  In the pm-AMM design liquidity providers lose roughly half of the deposit on average at 0% fees, so seeding is a cost.
+- **No real users or volume yet.** Traction numbers in `docs/PM_AMM_BOUNTY.md` are read from chain and are mostly team wallets.
+
+## Product
+- **Cover pays on the price at expiry.** It does not prevent a liquidation that happens before expiry, and it is all-or-nothing
+  per market (a bigger move is not paid extra; the Smart Cover ladder approximates that with several markets).
+- **The ladder is several separate markets.** Each rung settles independently; the wallet signs all rung transactions in one
+  approval, but they are sent one by one, so one rung can fail while others succeed (the UI shows each result).
+- **The payoff chart is a model of the result at expiry.** It uses the numbers you type plus the live AMM quote, caps the perp loss
+  at the liquidation price, and ignores perp fees, funding and the path of the price before expiry.
+- **The demo wallet** is a keypair stored in the browser's localStorage. Devnet only; anyone with access to the browser can use it.
+- **The faucet** tops wallets up to 100 test-USDC and 0.05 devnet SOL from a team wallet; it is rate-limited per IP in memory and
+  stops working when that wallet runs out of devnet SOL (devnet airdrops are rate-limited).
+- **Oil cover is ROADMAP.** Pyth oil prices need a Pyth Pro entitlement the free key does not have. Oil hedging is in Lock only.
+- **No naira, inflation or country markets.** No verified Pyth feed exists for them.
+- **World and DFlow market discovery is ROADMAP.** World's API needs a key we don't have; DFlow's prediction-market dev host no longer
+  resolves (`docs/spikes/t12_dflow_recheck.txt`).
+- **Phoenix is read-only.** Market data and positions are read from Phoenix's public API; Canopy places no perp orders.
+  The Phoenix link-out is geo-gated (US, Canada, UK and sanctioned regions); Ukraine is blocked entirely for now because IP location
+  cannot isolate the restricted regions.
+- **Guard monitors and alerts only.** It cannot guarantee that liquidation is avoided and never trades.
+
+## Settlement
+- **No dispute window.** Markets settle from the first valid Pyth update inside a short publish window; there is no challenge period.
+- **Fallback is a human.** If no valid update arrives in the window, anyone can flag the market UNRESOLVED and only then the admin
+  resolves it; such markets are shown as ADMIN_RESOLVED.
+- **The keepers run on the team's machines** (resolver on a VPS, Guard on a laptop). `resolve` itself is permissionless.
+
+## pm-AMM bounty
+- Canopy uses the original **Mattdgn pm-AMM** devnet program (`8V872cTK…`), unmodified — not PREDICT's `GV1FMGHR…` deployment.
+  Same design and math, different program. Details: `docs/PM_AMM_BOUNTY.md`.
+
+## Security
+- **No audit.** Not insurance. Not financial advice.

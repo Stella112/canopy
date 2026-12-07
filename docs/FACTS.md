@@ -89,3 +89,11 @@ Seeded from CLAUDE.md §5 on Mon 7 Dec 2026 15:00 WAT.
 | U5 | Free Pyth key (human-created, stored in `.env` + VPS 600 file): SOL feed → OK; ALL oil feeds denied — indices (BRENT, WTI1M, BRENT1M, PYTHOIL): "requires access to … [\"pyth-indices\"]"; Brent futures (BRENTG7/H7): "no grant accepts this feed (asset type 'commodity', instrument type 'future' …)". Pyth Pro-compatible programs `rec2HH…`, `HDw2E7…`, `pyt2F4…` exist on devnet | [✓] | `docs/spikes/t10_brent_post.txt`, `t10_oil_catalogue.txt`, `t10_pyth_programs.txt` | Mon 23:40 |
 | B1 | Bounty "Best use of the pm-AMM by PREDICT" (pasted by human Mon ~23:55 WAT): traction (users, trades, volume, fees on the pm-AMM) is the biggest weight; pm-AMM must be core; public repo + short demo. Bounty site predict-pm-amm.dev describes program `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y` (repo sparkfun-labs/pm-amm, created 2026-09-19, README credits Mattdgn upstream; Sprint 17 swap-based + multi-outcome + 2% USDC-leg fee 50/50 DAO/creator), deployed on devnet AND mainnet. Canopy uses `8V872cTK…` (Mattdgn/pm-amm, Sprint 20 mint_pair+swap, 0% fee), devnet only — a different deployment | [✓] | `docs/spikes/t11_pmamm_programs.txt`; gh api README; web-fetch of predict-pm-amm.dev | Tue 00:00 |
 
+
+## Added Tue 8 Dec 2026 (~01:00 WAT)
+| # | Fact | Evidence |
+|---|---|---|
+| P1 | PREDICT's bounty brief lists "oracle adapters, dispute windows, a permissionless fallback" among what it wants built around the pm-AMM. | Bounty brief text pasted by the human in chat, 7 Dec 2026 |
+| P2 | Deployed pm-AMM (`8V872cTK…`) `deposit_liquidity(amount, budget)` rejects a first deposit with InsufficientCollateral (6018) when the opening price is away from 50% and amount < max(x*, y*); amount 2×–6× budget succeeded at opening 40%/25%/15%. | `scripts/admin/seed-market.mjs` runs: sigs `276SyFFJ…`, `5MBjvcRV…`, `3EDYvAJv…` |
+| P3 | Ladder markets (SOL below, expiry 2026-12-08T19:12Z): `Ht2RQ4DL…` strike 58.8335, `9f5Z94k6…` 57.6450, `JiLJSBmS…` 56.4564. | create_cover_market sigs `4ECvv8n8…`, `2NkjgJEB…`, `4oBUYRRT…` |
+| P4 | `canopy_cover`'s admin `create_cover_market` path pays pm-AMM metadata rent from the `cover_authority` PDA (`2tnchiVF…`), which must hold SOL; funded 0.2 devnet SOL from the faucet wallet. | Failure log "Transfer: insufficient lamports 3004925, need 11892625"; transfer on VPS 8 Dec |

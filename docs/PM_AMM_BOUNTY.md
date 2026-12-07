@@ -1,5 +1,28 @@
 # Canopy — entry for "Best use of the pm-AMM by PREDICT"
 
+## The headline: a Pyth oracle adapter that makes the pm-AMM settle itself
+
+PREDICT's brief lists what the pm-AMM still needs around it, including "oracle adapters, dispute windows, a permissionless
+fallback" (PREDICT bounty brief, pasted by the team on 7 Dec 2026). The pm-AMM resolves markets by **admin signature only**.
+Canopy adds the oracle layer on top, **without changing a line of pm-AMM code**:
+
+| What PREDICT asks for | What Canopy built (devnet, live) | Where |
+|---|---|---|
+| **Oracle adapter** | `canopy_cover` creates each pm-AMM market by CPI with a program-derived authority and stores the settlement rule on-chain (Pyth feed ID, above/below, strike, expiry, window, max confidence). `resolve` reads a **verified Pyth `PriceUpdateV2`** in the same transaction, checks feed ID, exponent, publish time inside `[expiry, expiry + window]` and confidence ≤ the stored ratio, then resolves the pm-AMM market by CPI. | `programs/canopy_cover/src/lib.rs` (`resolve`) |
+| **Permissionless settlement** | `resolve` can be called by **anyone**; the outcome is decided by the program from the Pyth account, not by the caller. Our keeper calls it within seconds of expiry, but it has no special power. | `resolve`, `keeper/resolver.mjs` |
+| **Fallback** | If no valid Pyth update lands inside the window, **anyone** can call `mark_unresolved`; only then may the admin call `admin_resolve`, and the market is shown as ADMIN_RESOLVED, never as oracle-settled. No price is picked silently. | `mark_unresolved`, `admin_resolve` |
+| **Dispute window** | **Not built.** The resolution window is a fixed 5–10 min publish window, not a challenge period. | see `docs/LIMITATIONS.md` |
+
+Proof (devnet): 5 markets settled from Pyth by this path, e.g. 60.865 < 60.91 → YES
+([`2AxzKPjd…`](https://explorer.solana.com/tx/2AxzKPjdo7nAt8AWCUchkxfuCcZ8McM4dtQBEdYaH2hrYJZphKY12qivzmVE7KxFZ6y5DDupoi4pcJBLffNpdrNm?cluster=devnet)),
+and a user-created market settled NO at 59.330
+([`5qB45xxd…`](https://explorer.solana.com/tx/5qB45xxd9U4wyhmztHw48yaiWiBzNqb6r2Dqej1bLA9iGUQfJHac4M7iy5qYzmFDi4QD9hJnXitVtJZg6iXAHfmj?cluster=devnet)).
+Resolution-rule unit tests (above/below, price equal to strike, stale, window edges, low confidence, partial verification, non-positive price, UNRESOLVED only after the window) are in `programs/canopy_cover/src/rule.rs`.
+
+On top of the adapter, Canopy builds products the pm-AMM's design suits: **Cover** for individuals, a **Smart Cover ladder**
+(several strikes bought as one plan, so a bigger move pays more — pure composition of binary markets), **non-custodial
+pools** that buy through the pm-AMM by CPI, and **Protected Perps** that show a perp position's result with and without cover.
+
 ## Which pm-AMM Canopy uses (read this first)
 
 Canopy is built on the **original open-source pm-AMM by Mattdgn** (`github.com/Mattdgn/pm-amm`, MIT), devnet program
