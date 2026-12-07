@@ -8,3 +8,6 @@
 2026-12-07T21:51:09.568Z deposit_liquidity 50 test-USDC from the creator: 5vyCxAXphUd7HMWWCg1MpGGgNj7QqCk1UtuZS971BGacb4ocbxLXRNH6YxtNXmwj9EonhnM2CJ2gLY7Wk24TRN5d
 USER_MARKET {"market":"GDxDFG1hVACHCezumhTWt1ZYD18dg2wRBcXuCPcGKFvu","coverMarket":"Dj7UHnw68aEidaTwefD96sAoFFevmXj4QKwhe8afJRhV","label":"SOL BELOW 59.26951610","window":300,"maxConfBps":50,"status":"OPEN","createSig":"5KgjCwhCYTswEtdFZFSGECcCP3PjJWjnEVMihZoEXMwgwEYAcZoFDRXntcDkE41xYhNDAwKtQnj8SHBj8CVsHdaT","seedSig":"5vyCxAXphUd7HMWWCg1MpGGgNj7QqCk1UtuZS971BGacb4ocbxLXRNH6YxtNXmwj9EonhnM2CJ2gLY7Wk24TRN5d","pdaDelta":0}
 2026-12-07T21:51:55.700Z minted 1000000 test-USDC to 8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg (ATA 7ifGcdbZpCFVy9ix5nA1KmUhNZr7H8Bwfd5RUAn6ceTq) 2Ctrz2iUMvZhJPqF51EdVVuYoZoJithzbGLmVv8nhUu9VXTUzncEfbWmdN7PzxGHKky1uXUNQQYTu51YSphfLtFW
+2026-12-07T22:06:21.028Z resolve SOL BELOW 59.26951610: 5qB45xxd9U4wyhmztHw48yaiWiBzNqb6r2Dqej1bLA9iGUQfJHac4M7iy5qYzmFDi4QD9hJnXitVtJZg6iXAHfmj
+   | Program log: Market 1796680267163 resolved: winning_side=No
+   | Program log: COVER resolved from Pyth: price=5933000100 conf=972267 expo=-8 publish_time=1796681167 expiry=1796681167 strike=5926951610 cmp=0 -> NO
