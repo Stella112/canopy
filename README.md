@@ -111,6 +111,10 @@ Programs are built as **SBPF v3** (devnet disables v0–v2 deploys, SIMD-0500) w
 - Guard rules: 7 tests (payload codec within Telegram's 64-char limit, distance, state transitions) — `node --test tests/guard.test.mjs`
 - On-chain negative cases exercised on devnet in `pool-run.mjs` (see log).
 
+## pm-AMM bounty
+
+Why the pm-AMM, how deeply Canopy uses it, and the real (devnet) traction numbers: [docs/PM_AMM_BOUNTY.md](docs/PM_AMM_BOUNTY.md). Canopy uses the original Mattdgn pm-AMM devnet deployment, not PREDICT's `GV1FMGHR…` program — stated there in full.
+
 ## Built during the hackathon vs reused
 
 **Built during the hackathon (7–8 Dec 2026):** both Anchor programs (`canopy_cover`, `canopy_pool`), the Pyth resolution rule, the Next.js app, Guard and resolver keepers, all scripts, tests and docs.

@@ -21,6 +21,10 @@ People and businesses are exposed to prices they cannot control: a transport ope
 
 **Why Solana:** the AMM trade, the oracle check and the payout each happen in one cheap transaction; Pyth prices live in accounts a program can verify; program-owned vaults let groups pool money without an admin.
 
+## pm-AMM bounty (PREDICT)
+
+The pm-AMM is the core of Canopy: our program creates and owns every market, resolves it from Pyth, and pools buy through it by CPI; every price shown is the pm-AMM's own quote. **Note:** we use the original Mattdgn pm-AMM devnet deployment (`8V872cTK…`), not PREDICT's program (`GV1FMGHR…`); same paper and math, different deployment. **Traction:** devnet only, test-USDC — 9 markets, 34 transactions, 5 buys (130 test-USDC), 4 wallets (3 are our test wallets), 0 fees. No real users yet. Full write-up, including why the pm-AMM beats order books, LMSR, constant-product and parimutuel for cover: `docs/PM_AMM_BOUNTY.md`.
+
 ## What is live and what is not
 
 | Live (devnet) | Live (mainnet data, read-only) | Roadmap |

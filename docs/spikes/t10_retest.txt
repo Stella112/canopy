@@ -1,0 +1,7 @@
+BRENT DENIED: Not entitled: feed f33ce961935076ef4dc98be75cf2126046eac1bffdcd7a0fa05ccf18b746fda6 (no grant accepts this gat
+WTI1M DENIED: Not entitled: feed f2464139c45f26097e0173b03207c4a490dbd8bf1b72dfbf064eeb832c7c2933 (no grant accepts this gat
+BRENT1M DENIED: Not entitled: feed d70cd7dd1d66508e2cc19ebb48327ce824ea075064a068a8711d40c489f33bb9 (no grant accepts this gat
+PYTHOIL DENIED: Not entitled: feed 67784f72e95ac01337edb7d7bd5bbd1c03669101b7068a620df228ed4e52ef14 (no grant accepts this gat
+BRENTG7 DENIED: Not entitled: feed cf0b1c7e46960e7f6a383e8b2068890e3ccae880990d80f89ddb196c713f1c5a (no grant accepts this fee
+USO DENIED: Not entitled: feed d00bd77d97dc5769de77f96d0e1a79cbf1364e14d0dbf046e221bce2e89710dd (no grant accepts this fee
+Mon Dec  7 22:43:59 UTC 2026

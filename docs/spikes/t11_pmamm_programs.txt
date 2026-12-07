@@ -1,0 +1,4 @@
+GV1FMGHR devnet: Last Deployed In Slot: 511269300 Data Length: 1532584 (0x1762a8) bytes 
+GV1FMGHR mainnet-beta: Last Deployed In Slot: 457158853 Data Length: 1550000 (0x17a6b0) bytes 
+8V872cTK devnet: Last Deployed In Slot: 458322526 Data Length: 892864 (0xd9fc0) bytes 
+8V872cTK mainnet-beta: Error: Unable to find the account 8V872cTKfH1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj 
