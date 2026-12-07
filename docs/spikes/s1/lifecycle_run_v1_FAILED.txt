@@ -1,0 +1,6 @@
+FAILED: AnchorError occurred. Error Code: InstructionDidNotDeserialize. Error Number: 102. Error Message: The program could not deserialize the given instruction.
+Program 8V872cTKfH1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj invoke [1]
+Program log: Instruction: InitializeMarket
+Program log: AnchorError occurred. Error Code: InstructionDidNotDeserialize. Error Number: 102. Error Message: The program could not deserialize the given instruction.
+Program 8V872cTKfH1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj consumed 5891 of 200000 compute units
+Program 8V872cTKfH1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj failed: custom program error: 0x66

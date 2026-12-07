@@ -1,0 +1,13 @@
+FAILED: deposit simulation failed — stop
+1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj
+2026-12-07T14:30:01.089Z LP     H9WZcEbF6VYXoRjaFpMRbCiPcssTM3kiEj5TjFxp9MrX 4.8979153 SOL
+2026-12-07T14:30:01.327Z buyer  6W2PFMTJyYmgEue7GPebFzdJM2P5Du59i738ygY6fKZw 0.1 SOL
+2026-12-07T14:30:04.148Z test-USDC mint E6v9gP5GQwwVdexyHRY1XYD6eMze4mCy7SzqNzbBFWeo
+2026-12-07T14:30:12.692Z initialize_market 3WHYAVCmFyNqst7Vm7PKEk6tCfLRJpvfvz9f4KQgawxDfn9SnY3Wkuyr8d36CsMY2gWaScpqpibKMKzTe4R6z6bd market HgZGNg3LFPjHbeN8vDGrxPkPqiL26YFUnMMX4Q3mkyZ7 end_ts 1796654141 initial_price_bps 5000
+2026-12-07T14:30:19.024Z deposit simulate (amount=budget_usdc=100): ERR {"InstructionError":[0,"ProgramFailedToComplete"]}
+   | Program 8V872cTKfH1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj invoke [1]
+   | Program log: Instruction: DepositLiquidity
+   | Program 11111111111111111111111111111111 invoke [2]
+   | Program 11111111111111111111111111111111 success
+   | Program 8V872cTKfH1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj consumed 200000 of 200000 compute units
+   | Program 8V872cTKfH1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj failed: exceeded CUs meter at BPF instruction

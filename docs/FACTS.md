@@ -16,13 +16,16 @@ Seeded from CLAUDE.md §5 on Mon 7 Dec 2026 15:00 WAT.
 | A2 | Devnet program ID: `8V872cTKfH1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj` | [✓] | `vendor/pm-amm/anchor/Anchor.toml` `[programs.devnet]` | Mon 15:10 |
 | A3 | A2 is deployed on devnet (upgradeable, authority `CYoaBP3Z35zTpYdU7RSExrjtVtpv9ntVUe9R1Mq7gUfw`, data 892864 B, 6.2155 SOL) | [✓] deployed; collateral mint still [V] | `solana program show … --url devnet` (docs/spikes/S0.md) | Mon 15:18 |
 | A3b | pm-AMM toolchain: anchor 1.0.1, solana 3.0.14, pnpm, build uses `--tools-version v1.52`; crate `anchor-lang 1.0`, `anchor-spl 1.0`, `fixed 1`; program has `cpi` feature | [✓] | `anchor/Anchor.toml` `[toolchain]`; root `package.json` `build`; `anchor/programs/pm_amm/Cargo.toml` | Mon 15:10 |
+| A3c | **Deployed = "Sprint 20"** (slot 458322526); interface = `idl/pm_amm.json` → `docs/spikes/s1/pm_amm_sprint20_idl.json`. On-chain IDL account + HEAD source are an OLDER version (v1 run → InstructionDidNotDeserialize). Sprint 20 Rust source not public. | [✓] | `solana program show` slot vs vendor CLAUDE.md:110/README.md:74-102; S1 v1 vs v2b runs | Mon 15:37 |
 | A4 | Source layout `anchor/programs/pm_amm/src/` with `pm_math.rs`, `accrual.rs`, `instructions/` (~10 ix); IDL published | [R] | — | — |
 | A5 | TS helper `suggestLZero(budgetUsdc, sigmaBps)` emits `LZeroSuggestion` event | [R] | — | — |
-| A6 | Binary YES/NO only; USDC collateral; 0% trading fees; admin-only resolution; no oracle integration; no mainnet deployment | [R] re-verify | — | — |
+| A6 | Binary YES/NO; any 6-dec collateral mint; resolve_market takes only `winning_side`, signer = market authority = initializer (no oracle input) | [✓] behavioural (Sprint 20) + source (older) | S1 §9 resolve sig `2jonEoCB…`; older src resolve_market.rs:13 | Mon 15:37 |
+| A6b | Repo mock USDC `8m8VRDdv…j6A` mint authority `6hAvuJ9q…5By` (third party) → we use own test mint | [✓] | `spl-token display` (S1 §4) | Mon 15:25 |
+| A6c | `initialize_market(market_id u64, end_ts i64, name string, initial_price_bps u16)`; BUY = `mint_pair` + `swap_yes_no(NoToYes)`; compute ~438k (deposit) / ~461k (buy) of 1.4M limit | [✓] | S1 v2b run | Mon 15:37 |
 | A7 | LPs lose ~half of deposit on average at 0% fees (prior simulation) → Cover counterparty is our own labelled seed liquidity | [R] | — | — |
-| A8 | Exact instruction names, accounts, signers | [V] | — | — |
+| A8 | Exact instruction names, accounts, signers | [✓] for 7 of 11 ix (Sprint 20 IDL, exercised on devnet) | S1 §9–10 | Mon 15:37 |
 | A9 | Other programs can CPI into buy/deposit/resolve | [V] | — | — |
-| A10 | Who "admin" is; whether it can be a PDA | [V] | — | — |
+| A10 | "Admin" = `market.authority` = initialize_market signer (proven). Can be a PDA via CPI: plausible, **not yet proven** (S4) | [✓]/[V] | S1 §3, §9 | Mon 15:37 |
 
 ## Pyth
 
@@ -54,9 +57,9 @@ Seeded from CLAUDE.md §5 on Mon 7 Dec 2026 15:00 WAT.
 | # | Fact | Status | Evidence | Verified at |
 |---|---|---|---|---|
 | T1 | Telegram Bot API; bot via @BotFather (human task) | [V] | — | — |
-| T2 | Anchor `declare_program!` for CPI from IDL (version-dependent) | [V] | — | — |
+| T2 | `declare_program!` exists in anchor-attribute-program 1.0.2 | [✓] | `~/.cargo/registry/src/*/anchor-attribute-program-1.0.2/src/lib.rs:74` | Mon 15:28 |
 | T3 | Vercel country header `x-vercel-ip-country` | [V] | — | — |
-| T4 | Circle devnet USDC faucet vs our own test mint (S1 decides) | [V] | — | — |
+| T4 | Collateral: own 6-decimal test mint (e.g. `43G9tGucwHmnfbtUqbEjAzbLwRYS8c7qeNPA8YKb51TZ` in S1) | [✓] | S1 §9 | Mon 15:37 |
 
 ## Environment (S0)
 

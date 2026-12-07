@@ -11,7 +11,9 @@ cd "$DST/anchor"
 sed -i "s/^anchor_version = \"1.0.1\"/anchor_version = \"1.0.2\"/" Anchor.toml
 grep anchor_version Anchor.toml
 echo "\$ anchor --version"; anchor --version 2>&1 | tail -1
-echo "\$ anchor build --no-idl -- --tools-version v1.52"
-time anchor build --no-idl -- --tools-version v1.52 2>&1 | tail -25
+
+echo "(anchor 1.0.2 injects its own --tools-version v1.58 [not installed], clashing with the repo pin; calling the underlying cargo build-sbf directly)"
+echo "$ cargo build-sbf --tools-version v1.52 --manifest-path programs/pm_amm/Cargo.toml"
+time cargo build-sbf --tools-version v1.52 --manifest-path programs/pm_amm/Cargo.toml 2>&1 | tail -25
 echo "exit=${PIPESTATUS[0]}"
 ls -la target/deploy/ 2>&1

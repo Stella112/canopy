@@ -1,2 +1,38 @@
-anchor_version = "1.0.2"
-$ anchor --version
+
+real	4m13.983s
+user	12m23.587s
+sys	1m11.720s
+nchor-cli 1.0.2
+(anchor 1.0.2 injects its own --tools-version v1.58 [not installed], clashing with the repo pin; calling the underlying cargo build-sbf directly)
+$ cargo build-sbf --tools-version v1.52 --manifest-path programs/pm_amm/Cargo.toml
+   Compiling anchor-attribute-program v1.0.1
+   Compiling anchor-lang v1.0.1
+   Compiling anchor-spl v1.0.1
+   Compiling pm_amm v0.1.0 (/root/canopy-build/pm-amm/anchor/programs/pm_amm)
+    Finished `release` profile [optimized] target(s) in 4m 01s
++ ./platform-tools/rust/bin/rustc --version
++ ./platform-tools/rust/bin/rustc --print sysroot
++ [[ 5 -lt 4 ]]
++ mapfile -t toolchains
+++ rustup toolchain list
++ set +e
++ for item in "${toolchains[@]}"
++ [[ stable-x86_64-unknown-linux-gnu (active, default) == *\s\o\l\a\n\a* ]]
++ for item in "${toolchains[@]}"
++ [[ 1.86.0-x86_64-unknown-linux-gnu == *\s\o\l\a\n\a* ]]
++ for item in "${toolchains[@]}"
++ [[ 1.89.0-sbpf-solana-v1.52 == *\s\o\l\a\n\a* ]]
++ rustup toolchain uninstall 1.89.0-sbpf-solana-v1.52
+info: uninstalling toolchain 1.89.0-sbpf-solana-v1.52
+info: toolchain 1.89.0-sbpf-solana-v1.52 uninstalled
++ for item in "${toolchains[@]}"
++ [[ 1.89.0-x86_64-unknown-linux-gnu == *\s\o\l\a\n\a* ]]
++ set -e
++ rustup toolchain link 1.84.1-sbpf-solana-v1.51 platform-tools/rust
++ exit 0
+exit=0
+total 816
+drwxr-xr-x 2 root root   4096 Dec  7 15:27 .
+drwxr-xr-x 5 root root   4096 Dec  7 15:27 ..
+-rw------- 1 root root    226 Dec  7 15:27 pm_amm-keypair.json
+-rwxr-xr-x 1 root root 822728 Dec  7 15:27 pm_amm.so

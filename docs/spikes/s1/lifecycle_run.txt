@@ -1,0 +1,80 @@
+2026-12-07T14:30:53.956Z program 8V872cTKfH1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj
+2026-12-07T14:30:55.222Z LP     H9WZcEbF6VYXoRjaFpMRbCiPcssTM3kiEj5TjFxp9MrX 4.86554635 SOL
+2026-12-07T14:30:55.462Z buyer  6W2PFMTJyYmgEue7GPebFzdJM2P5Du59i738ygY6fKZw 0.1 SOL
+2026-12-07T14:30:58.288Z test-USDC mint 43G9tGucwHmnfbtUqbEjAzbLwRYS8c7qeNPA8YKb51TZ
+2026-12-07T14:31:07.779Z initialize_market 67HoJUbRjFm41n1nLqDYNJfuQBcMbboQHUVxoTrTeqLEGTZFqdkEhfsc9W8QnE1QnSfB5VM2NVzswNE9q7Lor8d4 market 13jYCsjrZSek3tWA8LURUPVRCFZMYtYJe9WCqKj2FfaR end_ts 1796654195 initial_price_bps 5000
+2026-12-07T14:31:12.234Z deposit simulate (amount=budget_usdc=100): ok CU 438026
+   | Program ComputeBudget111111111111111111111111111111 invoke [1]
+   | Program ComputeBudget111111111111111111111111111111 success
+   | Program 8V872cTKfH1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj invoke [1]
+   | Program log: Instruction: DepositLiquidity
+   | Program 11111111111111111111111111111111 invoke [2]
+   | Program 11111111111111111111111111111111 success
+   | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+   | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 970202 compute units
+   | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+   | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+   | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 120 of 968343 compute units
+   | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+   | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+   | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 120 of 966450 compute units
+   | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+   | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+   | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 120 of 964546 compute units
+   | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+   | Program 8V872cTKfH1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj consumed 437876 of 1399850 compute units
+   | Program 8V872cTKfH1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj success
+2026-12-07T14:31:14.831Z deposit_liquidity 4gbPv7A18qvwiXDh6tNaqdz8EN9MVPFA7ZZ1MDnd979wPm2qSqQLfQDSHeV4oNWRKjo4LrseJmMJSxqs5LRaj6c1 LP test-USDC left 0.000000
+2026-12-07T14:31:19.880Z buy simulate CU 461216
+2026-12-07T14:31:19.880Z QUOTE (simulated): pay 10 test-USDC → 19.395940 YES (0.000000 NO left); premium 0.515572 per $1 payout
+2026-12-07T14:31:22.076Z BUY tx 4MUUTfGazWvvRbce2s8M6SQrWPcHE9UktKEzw4TtznqzCiDMgEUj5PQZTFaMB8f9SyXdiPX1eW4jAcJkzabmkL4s → received 19.394145 YES (quote 19.395940, diff -1795 base units)
+2026-12-07T14:31:22.551Z waiting for expiry… chain time 1796653880, end_ts 1796654195 (315s left)
+2026-12-07T14:31:44.254Z waiting for expiry… chain time 1796653902, end_ts 1796654195 (293s left)
+2026-12-07T14:32:05.964Z waiting for expiry… chain time 1796653923, end_ts 1796654195 (272s left)
+2026-12-07T14:32:27.630Z waiting for expiry… chain time 1796653945, end_ts 1796654195 (250s left)
+2026-12-07T14:32:49.250Z waiting for expiry… chain time 1796653967, end_ts 1796654195 (228s left)
+2026-12-07T14:33:11.024Z waiting for expiry… chain time 1796653988, end_ts 1796654195 (207s left)
+2026-12-07T14:33:32.404Z waiting for expiry… chain time 1796654010, end_ts 1796654195 (185s left)
+2026-12-07T14:33:53.899Z waiting for expiry… chain time 1796654032, end_ts 1796654195 (163s left)
+2026-12-07T14:34:15.503Z waiting for expiry… chain time 1796654053, end_ts 1796654195 (142s left)
+2026-12-07T14:34:37.077Z waiting for expiry… chain time 1796654075, end_ts 1796654195 (120s left)
+2026-12-07T14:34:58.728Z waiting for expiry… chain time 1796654096, end_ts 1796654195 (99s left)
+2026-12-07T14:35:20.376Z waiting for expiry… chain time 1796654118, end_ts 1796654195 (77s left)
+2026-12-07T14:35:41.969Z waiting for expiry… chain time 1796654139, end_ts 1796654195 (56s left)
+2026-12-07T14:36:03.569Z waiting for expiry… chain time 1796654161, end_ts 1796654195 (34s left)
+2026-12-07T14:36:24.932Z waiting for expiry… chain time 1796654183, end_ts 1796654195 (12s left)
+2026-12-07T14:36:48.464Z resolve_market yes 2jonEoCB7gFU3w1nwh4sJtB8vrnxvE99iD25QmNjqCGt5zeryC6PvLzm3dyMnceCtQsnvt921kvcEnJz24EF62Hy
+2026-12-07T14:36:50.037Z buyer claim_winnings 4p1n6A8eNVWY3MJAWRe1p8GcXvF68fJ9nQGpvVpvFydorWfgCN32P5y6WW4nEbtzyM1M9FCcKwY3pP5r3AoUWjTC → +19.394145 test-USDC (paid 10)
+2026-12-07T14:36:52.342Z LP claim_lp_residuals 2UEtm6Vt4ozhNNRL9Ezw1p1bEdzMchNLu9bAu8a3fv68r7uAkCHMsfkk7L37G8LWgc4Z9BaoiY3nFBijS6dWEdNd
+2026-12-07T14:36:53.743Z LP claim_winnings 5Vpw67NmVDpTDK5dVGP1haq4RsYXsvW98gZdJnSPvZ2cJraF6GhnR7VjZPMNKsrBTmGJEnAVM8F2bjSKvx5wUWRh
+2026-12-07T14:36:54.199Z LP test-USDC: seeded 100, holds 90.605855 at end; vault left 0.000000
+RESULT {
+  "market": "13jYCsjrZSek3tWA8LURUPVRCFZMYtYJe9WCqKj2FfaR",
+  "marketId": "1796653865074",
+  "collateralMint": "43G9tGucwHmnfbtUqbEjAzbLwRYS8c7qeNPA8YKb51TZ",
+  "yesMint": "GUZaomLU55UQeZFGApRfBKbrv1NLyXb2WT8BSRQ6R3fS",
+  "noMint": "298dmL4FJKNgsWBdSaZBfPjeu6ejc1MmsRzvxLScPDY3",
+  "vault": "96DMcFBDzLhYiNCrKVYGjDHGYS7PYEdPMYyQK69dJMQa",
+  "poolYes": "7iFp8DVjUnACCbUP5rfyHyUeEskiQM9BCErEkykLwSLN",
+  "poolNo": "77vt2tZP9HnS2LUEAeQNka9Eczerqe7VPyj7bHK5G3Cf",
+  "endTs": 1796654195,
+  "resolvedSide": "yes",
+  "quoteYes": "19395940",
+  "receivedYes": "19394145",
+  "sigs": {
+    "initializeMarket": "67HoJUbRjFm41n1nLqDYNJfuQBcMbboQHUVxoTrTeqLEGTZFqdkEhfsc9W8QnE1QnSfB5VM2NVzswNE9q7Lor8d4",
+    "depositLiquidity": "4gbPv7A18qvwiXDh6tNaqdz8EN9MVPFA7ZZ1MDnd979wPm2qSqQLfQDSHeV4oNWRKjo4LrseJmMJSxqs5LRaj6c1",
+    "buyYes": "4MUUTfGazWvvRbce2s8M6SQrWPcHE9UktKEzw4TtznqzCiDMgEUj5PQZTFaMB8f9SyXdiPX1eW4jAcJkzabmkL4s",
+    "resolveMarket": "2jonEoCB7gFU3w1nwh4sJtB8vrnxvE99iD25QmNjqCGt5zeryC6PvLzm3dyMnceCtQsnvt921kvcEnJz24EF62Hy",
+    "buyerClaimWinnings": "4p1n6A8eNVWY3MJAWRe1p8GcXvF68fJ9nQGpvVpvFydorWfgCN32P5y6WW4nEbtzyM1M9FCcKwY3pP5r3AoUWjTC",
+    "lpClaimResiduals": "2UEtm6Vt4ozhNNRL9Ezw1p1bEdzMchNLu9bAu8a3fv68r7uAkCHMsfkk7L37G8LWgc4Z9BaoiY3nFBijS6dWEdNd",
+    "lpClaimWinnings": "5Vpw67NmVDpTDK5dVGP1haq4RsYXsvW98gZdJnSPvZ2cJraF6GhnR7VjZPMNKsrBTmGJEnAVM8F2bjSKvx5wUWRh"
+  }
+}
+  initializeMarket: https://explorer.solana.com/tx/67HoJUbRjFm41n1nLqDYNJfuQBcMbboQHUVxoTrTeqLEGTZFqdkEhfsc9W8QnE1QnSfB5VM2NVzswNE9q7Lor8d4?cluster=devnet
+  depositLiquidity: https://explorer.solana.com/tx/4gbPv7A18qvwiXDh6tNaqdz8EN9MVPFA7ZZ1MDnd979wPm2qSqQLfQDSHeV4oNWRKjo4LrseJmMJSxqs5LRaj6c1?cluster=devnet
+  buyYes: https://explorer.solana.com/tx/4MUUTfGazWvvRbce2s8M6SQrWPcHE9UktKEzw4TtznqzCiDMgEUj5PQZTFaMB8f9SyXdiPX1eW4jAcJkzabmkL4s?cluster=devnet
+  resolveMarket: https://explorer.solana.com/tx/2jonEoCB7gFU3w1nwh4sJtB8vrnxvE99iD25QmNjqCGt5zeryC6PvLzm3dyMnceCtQsnvt921kvcEnJz24EF62Hy?cluster=devnet
+  buyerClaimWinnings: https://explorer.solana.com/tx/4p1n6A8eNVWY3MJAWRe1p8GcXvF68fJ9nQGpvVpvFydorWfgCN32P5y6WW4nEbtzyM1M9FCcKwY3pP5r3AoUWjTC?cluster=devnet
+  lpClaimResiduals: https://explorer.solana.com/tx/2UEtm6Vt4ozhNNRL9Ezw1p1bEdzMchNLu9bAu8a3fv68r7uAkCHMsfkk7L37G8LWgc4Z9BaoiY3nFBijS6dWEdNd?cluster=devnet
+  lpClaimWinnings: https://explorer.solana.com/tx/5Vpw67NmVDpTDK5dVGP1haq4RsYXsvW98gZdJnSPvZ2cJraF6GhnR7VjZPMNKsrBTmGJEnAVM8F2bjSKvx5wUWRh?cluster=devnet
