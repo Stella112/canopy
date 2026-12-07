@@ -71,6 +71,9 @@ Violating any of these is a failure, even if the code works.
 | **Lock** | Hedge calculator + read-only Phoenix market view (e.g., WTI/SOL perp) + deep link to Phoenix. Live order placement is T5 and approval-gated. | T3 |
 | **Protected Perps view** | One screen combining: position (user-entered, or read-only from Phoenix if verified) + recommended cover + Guard alert settings. | T3 |
 | **Global explore** | Market browser filtered by Energy, Currency, Metals, Crypto. | T1 (config only) |
+| **Market discovery (aggregator)** | Explore also lists existing economic markets (inflation, interest rates, other macro events) from the **DFlow Prediction Markets API** (tokenized Kalshi markets), read-only, with price and settlement status. Canopy's rule: use an existing market when one fits the user's risk; create a pm-AMM market when none does. | T3 (read-only) |
+| **DFlow buy** | Buying outcome tokens through the DFlow Trade API from inside Canopy. Only after S6 confirms who may trade (geo/eligibility). | T5, approval-gated |
+| **World.xyz** | Deep links to relevant World markets. Any data integration ONLY if S6 finds a documented public API. | T3 (links) |
 | **Phoenix live execution** | Placing perp orders through the Phoenix SDK. | T5, approval-gated |
 | **Inflation demo market** | ONE clearly labelled, admin-resolved market using an official statistics figure supplied by the human. | T5 |
 
@@ -84,7 +87,7 @@ Violating any of these is a failure, even if the code works.
 The demo must **not depend on the market moving the way we want**. Seed a **short-expiry market (a few minutes) with a strike near spot** so the full cycle runs on camera: buy cover → market expires → settles from Pyth → payout is claimed. Whichever way the price goes, one side pays and the flow is shown. Record the end-to-end run.
 
 ### 3.4 Non-goals (forbidden)
-No token launch. No changes to pm-AMM math (unless the human approves the Path C fork in S1). No user accounts, email login or traditional backend database beyond a small local store for Telegram chat mapping. No social feeds, copy trading or leaderboards. No automatic order execution (Guard never trades). No leverage lending pool. No audit claims. No new asset classes beyond verified Pyth feeds. No mobile native app. No custom oracle.
+No token launch. No changes to pm-AMM math (unless the human approves the Path C fork in S1). No user accounts, email login or traditional backend database beyond a small local store for Telegram chat mapping. No social feeds, copy trading or leaderboards. No automatic order execution (Guard never trades). No leverage lending pool. No audit claims. No new asset classes beyond verified Pyth feeds. No mobile native app. No custom oracle. **No reverse-engineering of World.xyz's (or anyone's) undocumented programs or internal endpoints.** No claim of a World or DFlow integration beyond what is actually built and shown working.
 
 ---
 
@@ -125,6 +128,15 @@ No token launch. No changes to pm-AMM math (unless the human approves the Path C
 ### Phoenix (perps venue by Ellipsis Labs)
 - `[R]` Blocks the US, Canada and UK; no KYC; waitlist dropped in July 2026 per one source; lists commodity perps including gold and WTI per one source (July snapshot). Solflare Perps runs on Phoenix.
 - `[V]` Live market list. `[V]` SDK name, repo, how to read market data and positions without signing. `[V]` Whether the SDK needs an access code. `[V]` Whether delegated signing exists (needed only for T5).
+
+### DFlow (existing prediction markets)
+- `[R]` DFlow Prediction Markets API exposes tokenized Kalshi markets on Solana as SPL outcome tokens. Kalshi hierarchy: Categories → Series → Events → Markets (Economics is a category).
+- `[R]` Dev endpoints seen in a QuickNode guide (Mar 2026): Metadata API `https://dev-prediction-markets-api.dflow.net` (discover markets, pricing, settlement), Trade API `https://dev-quote-api.dflow.net` (builds buy/redeem transactions). Example: `/api/v1/series?category=...`, option `withNestedMarkets=true`. A DFlow API key is needed for production. `[V]` all of this against DFlow's official docs before use.
+- `[V]` Who may trade Kalshi markets via DFlow (Kalshi is a US-regulated exchange; eligibility for non-US users is unknown). Read-only discovery does not depend on this.
+
+### World.xyz (judge; existing prediction market)
+- `[R]` Launched 1 Jul 2026 inside Phantom and at world.xyz; standalone site opened 9 Sep 2026. Binary YES/NO, settles in **CASH** (Phantom's stablecoin), resolution via Chainlink. Positions are SPL tokens. Commodity markets were announced as planned, not confirmed live.
+- `[V]` Whether any **documented public API/SDK** exists. None was found in research. A repo `chainstacklabs/world-xyz-research` was mentioned but NOT found; do not rely on it unless you can open it.
 
 ### Tools
 - `[V]` Telegram Bot API (create bot via @BotFather — human task). `[V]` Anchor's `declare_program!` for CPI from an IDL (version-dependent). `[V]` Vercel header `x-vercel-ip-country` for geo checks.
@@ -198,7 +210,10 @@ Then pick the settlement path and record it in `docs/SPEC.md`:
 **S5 — Telegram + wallet.** (Human creates the bot and provides the token.) Prove the bot can send a message to the human's chat. Prove wallet connect and signing in a bare Next.js page on devnet.
 *Pass:* a received message; a signed devnet transaction from the browser.
 
-**After S0–S5:** write `docs/SPEC.md` (decisions, paths chosen, final list of assets and modules in scope, anything dropped and why), update `STATUS.md`, commit, then report to the human with a one-screen summary and wait for "GO T1".
+**S6 — Existing markets (DFlow + World), 30 minutes, run after S1–S5.** From DFlow's official docs, call the dev Metadata API and list live Economics markets (inflation, rates) with price, expiry and settlement status. Record the exact endpoints and response fields used. Record DFlow's eligibility/geo terms. Search World.xyz's official site/docs for a documented public API; if none, record "links only".
+*Pass:* a script prints at least one real economic market from DFlow. Fail → discovery is dropped to a ROADMAP slide; nothing else changes.
+
+**After S0–S6:** write `docs/SPEC.md` (decisions, paths chosen, final list of assets and modules in scope, anything dropped and why), update `STATUS.md`, commit, then report to the human with a one-screen summary and wait for "GO T1".
 
 ---
 
@@ -222,8 +237,8 @@ Build: `canopy_pool` (create, join/deposit, withdraw while no purchase is pendin
 **Accept when:** two different wallets join one pool on devnet, approve a purchase, the purchase executes, the market settles, and each wallet withdraws its pro-rata share, all with signatures; tests cover share maths, double-vote, withdraw-during-proposal, and rounding; the share link opens the same view on another device.
 
 ### T3 — Guard, Lock, Protected Perps (target: Tue 12:00–15:30 WAT)
-Build: Guard (user enters a position and a liquidation price, or reads it from Phoenix if S3 passed; keeper sends Telegram alerts when Pyth price is within a set distance, when a market nears expiry, and when it settles); Lock (hedge-size calculator + read-only Phoenix market view + link out to Phoenix); Protected Perps screen combining position, recommended cover and alert settings.
-**Accept when:** a Telegram alert arrives from a real Pyth-driven trigger; the Protected Perps screen shows a real recommended cover quoted by the AMM; every non-live piece is labelled SIMULATED or ROADMAP. Geo gate present.
+Build: Guard (user enters a position and a liquidation price, or reads it from Phoenix if S3 passed; keeper sends Telegram alerts when Pyth price is within a set distance, when a market nears expiry, and when it settles); Lock (hedge-size calculator + read-only Phoenix market view + link out to Phoenix); Protected Perps screen combining position, recommended cover and alert settings. Market discovery: Explore shows DFlow economic markets (read-only, labelled with source) next to Canopy's pm-AMM markets, and World deep links where relevant; a "Find protection" view maps a user's risk (e.g., "inflation", "oil") to an existing market or offers to create a pm-AMM market.
+**Accept when:** at least one real DFlow market renders with live data (if S6 passed); a Telegram alert arrives from a real Pyth-driven trigger; the Protected Perps screen shows a real recommended cover quoted by the AMM; every non-live piece is labelled SIMULATED or ROADMAP. Geo gate present.
 
 ### T4 — Polish (inside the remaining time before submission)
 Empty states, error states, loading states, mobile layout, plain-language copy, risk disclosures, accessibility basics, favicon/title/OG image. A guided first-time flow ("Protect a position in 3 steps").
@@ -314,7 +329,7 @@ Never present a guess as a fact. Never continue past a failed gate by faking the
 1. Read this whole file. Create the folder structure, `STATUS.md`, `docs/FACTS.md` (seeded from Section 5), `.gitignore`, `.env.example`.
 2. Run S0. Report.
 3. Ask the human for the human-only items you need first (items 2, 3, 4 in Section 10).
-4. Run S1 (the critical spike), then S2, S3, S4, S5.
+4. Run S1 (the critical spike), then S2, S3, S4, S5, S6.
 5. Write `docs/SPEC.md`. Report with a one-screen summary. Wait for "GO T1".
 
 ---
