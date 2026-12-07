@@ -76,6 +76,6 @@ Push accounts keep only the latest update, so "first update after expiry" is unp
 - Exposure sizing (Protect): loss at the feared price = exposure × move / spot (user's own numbers). Cost = pm-AMM simulation of the exact buy; we only search the pay amount whose simulated YES output reaches the target. Simulations use a public quote wallet (`quoteWallet` in `config/devnet.json`, holds test-USDC, never signs from the app).
 - Market page states who seeded the liquidity, from on-chain data (does Canopy's admin LP account exist for this market?).
 - Protected Perps: a typed-in position is labelled "entered by you (not read from Phoenix)", not SIMULATED — it is the user's own real input, not invented data.
-- Not built: oil cover (needs a Pyth API key — human), World/DFlow (keys/approval), mainnet (no `APPROVE MAINNET`). No public test-USDC faucet: a faucet would put a mint key on the server and needs the human's approval.
+- Not built: oil cover (needs a Pyth API key — human), World/DFlow (keys/approval), mainnet (no `APPROVE MAINNET`). Test-USDC faucet (human approved "Yes, add faucet"): `POST /api/faucet` tops a wallet up to 100 test-USDC by **transfer** from a dedicated faucet wallet `4nrqCZ2XmvkUrKrQV6kX8gEWFC6U22HqPMEce4WVfGKu`. Its key (`FAUCET_KEYPAIR`, Vercel secret env + gitignored `app/.env.local`) is neither the mint authority nor the program upgrade authority, so a leak can only drain test-USDC. Limits: top-up to 100 per wallet, 5 requests per IP per hour (in-memory, best effort).
 
 _S5 passed (Telegram message + browser-signed devnet tx)._

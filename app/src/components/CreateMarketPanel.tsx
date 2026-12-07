@@ -5,6 +5,7 @@ import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { PublicKey } from "@solana/web3.js";
 import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { Badge } from "@/components/Badge";
+import { FaucetButton } from "@/components/FaucetButton";
 import { PriceText } from "@/components/PriceText";
 import { usePythPriceStatus } from "@/components/useCanopy";
 import { useSendTx } from "@/components/useSendTx";
@@ -29,12 +30,13 @@ export function CreateMarketPanel({ feed }: { feed: Feed }) {
   const [usdc, setUsdc] = useState<bigint | null>(null);
   const [created, setCreated] = useState<{ market: PublicKey; coverMarket: PublicKey; sig: string } | null>(null);
   const [seedSig, setSeedSig] = useState<string | null>(null);
+  const [refresh, setRefresh] = useState(0);
   const tx = useSendTx();
 
   useEffect(() => {
     if (!publicKey) return;
     tokenBalance(connection, getAssociatedTokenAddressSync(collateralMint(), publicKey, true)).then(setUsdc).catch(() => setUsdc(null));
-  }, [connection, publicKey, seedSig]);
+  }, [connection, publicKey, seedSig, refresh]);
 
   const spotText = price ? fmtPrice(price.price, price.expo).replace(/,/g, "") : "";
   const strikeNum = Number(strike || spotText);
@@ -93,7 +95,7 @@ export function CreateMarketPanel({ feed }: { feed: Feed }) {
               <p className="text-stone-700">Step 2 · Add liquidity so people can buy. You become the liquidity provider: at 0% fees, providers are expected to lose part of their deposit on average.</p>
               <label className="block">Liquidity (test-USDC)<input inputMode="decimal" value={seed} onChange={(e) => setSeed(e.target.value)} className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 tabular-nums" /></label>
               <p className="text-xs text-stone-500">Your balance: {usdc === null ? "…" : `${fmtUsdc(usdc)} test-USDC`}</p>
-              {usdc !== null && usdc < seedRaw && <p className="text-amber-800">Not enough test-USDC. Canopy has no public faucet yet; ask the Canopy team for devnet test-USDC.</p>}
+              {usdc !== null && usdc < seedRaw && <><p className="text-amber-800">Not enough test-USDC.</p><FaucetButton onDone={() => setRefresh((n) => n + 1)} /></>}
               <button onClick={addSeed} disabled={tx.busy || seedRaw <= 0n || (usdc !== null && usdc < seedRaw)} className="w-full rounded-lg bg-canopy-600 px-4 py-2.5 font-medium text-white hover:bg-canopy-700 disabled:opacity-50">
                 {tx.busy ? "Approve in wallet…" : "Add liquidity"}
               </button>

@@ -126,3 +126,9 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - Quote wallet (public, test-USDC only) funded with 1,000,000 test-USDC: `2Ctrz2iU…`.
 - `tsc` clean; `npm run build` OK.
 - **Not built:** oil cover (needs your Pyth API key), World/DFlow (keys), mainnet (no APPROVE MAINNET). No public test-USDC faucet (would need a mint key on the server — your call).
+
+## Mon 7 Dec 2026 23:20 WAT — Test-USDC faucet (human: "Yes, add faucet")
+- Dedicated faucet wallet `4nrqCZ2XmvkUrKrQV6kX8gEWFC6U22HqPMEce4WVfGKu` (key generated on the VPS, never printed): 1 devnet SOL + 500,000 test-USDC. Not the mint or upgrade authority.
+- `POST /api/faucet` tops a wallet up to 100 test-USDC (transfer; faucet pays the token-account rent); 5/IP/hour best effort. "Get test-USDC" button in the buy panel (balance < 100) and in Create-market when liquidity exceeds balance.
+- Evidence (`docs/spikes/t8_faucet.txt`): fresh wallet received 100 (`4SSoNFCu…`); repeat refused; bad address → 400.
+- `FAUCET_KEYPAIR` set on Vercel Production as a sensitive env var; locally in gitignored `app/.env.local`.

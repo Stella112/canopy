@@ -85,4 +85,5 @@ Seeded from CLAUDE.md §5 on Mon 7 Dec 2026 15:00 WAT.
 | U1 | `canopy_cover` upgraded with `create_user_market` (slot 530602820, sig `5bWsZ2H8…`); discriminator sha256("global:create_user_market")[0..8] = [16,0,177,66,40,233,1,252]; `deposit_liquidity` = [245,99,59,25,151,71,233,249] (matches `idls/pm_amm.json`) | [✓] | VPS build/deploy log; `node -e` hash + IDL read | Mon 22:55 |
 | U2 | Non-admin creation works; creator pays ≈0.0295 SOL (29,542,800 lamports incl. fee); PDA delta 0; wrong exponent → `ExponentMismatch` 6005; expiry <2 min → `BadExpiry` 6018 | [✓] | `docs/spikes/t7_user_market.txt`, `t7_browser_builders.txt` | Mon 22:58 |
 | U3 | Config admin = `8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg` (Config account bytes 8..40) | [✓] | `t7_user_market.txt` | Mon 22:51 |
+| U4 | Faucet wallet `4nrqCZ2X…` funded with 1 devnet SOL + 500,000 test-USDC (`5tzdbRpv…`); `/api/faucet` sent 100 test-USDC to a fresh wallet (`4SSoNFCu…`) and refused a repeat | [✓] | `docs/spikes/t8_faucet.txt` | Mon 23:15 |
 

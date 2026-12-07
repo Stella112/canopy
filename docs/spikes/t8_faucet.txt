@@ -1,0 +1,14 @@
+faucet 4nrqCZ2XmvkUrKrQV6kX8gEWFC6U22HqPMEce4WVfGKu
+
+2026-12-07T22:07:30.907Z minted 500000 test-USDC to 4nrqCZ2XmvkUrKrQV6kX8gEWFC6U22HqPMEce4WVfGKu (ATA AxduGSmEo3T51nDog4bqzBbQjhFKHqnDw1hzvfDHpxL8) 5tzdbRpvTVMviwCQxzTa6TT7KuNt5Nvtssk219ChZndyNVQSuz6BWjdhgKch8yg8G3TNrEb94qDF6Kagbja3izQb
+1 SOL
+== local: top up member_b (had 50 test-USDC after seeding)
+{"error":"You already have 107.195334 test-USDC. The faucet tops wallets up to 100."}
+== again (expect refusal: already at 100)
+{"error":"You already have 107.195334 test-USDC. The faucet tops wallets up to 100."}
+== bad address
+{"error":"Send a valid Solana wallet address."}
+== fresh wallet 7MxCW8CFcfbyPHwB3UaE4qXqYEJHVjNW6ZpbYmcaW9hL
+{"sig":"4SSoNFCuEcbtAGTAiichECWknM8Mzhu6SFXJFsAmMLrBZbXh9eiX95494boSZTX6Dd5nTX6VUvQrp5LTPxmHFESW","amount":100}
+== same wallet again
+{"error":"You already have 100 test-USDC. The faucet tops wallets up to 100."}

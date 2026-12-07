@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
+import { FaucetButton } from "@/components/FaucetButton";
 import { buildBuyYesTx, explorerTx, fmtUsdc, pdasFromMarket, quoteBuyYes, tokenBalance, userAtas, type CoverMarket, type Quote } from "@/lib/canopy";
 
 /** Quote = simulation of the exact buy transaction against the live pm-AMM. Never a formula. */
@@ -11,6 +12,7 @@ export function BuyPanel({ m, defaultAmount = 10, onBought }: { m: CoverMarket; 
   const [quote, setQuote] = useState<Quote | null>(null);
   const [usdc, setUsdc] = useState<bigint | null>(null);
   const [status, setStatus] = useState<{ kind: "idle" | "quoting" | "signing" | "sending" | "done" | "error"; msg?: string; sig?: string; quoted?: bigint; received?: bigint }>({ kind: "idle" });
+  const [refresh, setRefresh] = useState(0);
   const [receipt, setReceipt] = useState<{ sig: string; quoted: bigint; received: bigint } | null>(null);
   const p = pdasFromMarket(m.pmMarket);
   const raw = (() => { const v = Number(amount); return Number.isFinite(v) && v > 0 ? BigInt(Math.round(v * 1e6)) : 0n; })();
@@ -18,7 +20,7 @@ export function BuyPanel({ m, defaultAmount = 10, onBought }: { m: CoverMarket; 
   useEffect(() => {
     if (!publicKey) return;
     tokenBalance(connection, userAtas(publicKey, p).collateral).then(setUsdc).catch(() => setUsdc(null));
-  }, [connection, publicKey, status.kind]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [connection, publicKey, status.kind, refresh]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     setQuote(null);
@@ -65,6 +67,7 @@ export function BuyPanel({ m, defaultAmount = 10, onBought }: { m: CoverMarket; 
           className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-lg tabular-nums focus:border-canopy-600 focus:outline-none" />
       </label>
       <p className="text-xs text-stone-500">Your balance: {usdc === null ? "…" : `${fmtUsdc(usdc)} test-USDC`}</p>
+      {usdc !== null && usdc < 100_000_000n && <FaucetButton onDone={() => { setRefresh((n) => n + 1); setStatus({ kind: "idle" }); }} />}
       <div className="rounded-lg bg-canopy-50 p-3 text-sm" aria-live="polite">
         {status.kind === "quoting" && <p className="text-stone-500">Getting a live quote from the pm-AMM…</p>}
         {quote && (
