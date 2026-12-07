@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { FaucetButton } from "@/components/FaucetButton";
+import { DemoWalletButton } from "@/components/DemoWalletButton";
 import { buildBuyYesTx, explorerTx, fmtUsdc, pdasFromMarket, quoteBuyYes, tokenBalance, userAtas, type CoverMarket, type Quote } from "@/lib/canopy";
 
 /** Quote = simulation of the exact buy transaction against the live pm-AMM. Never a formula. */
@@ -57,7 +58,12 @@ export function BuyPanel({ m, defaultAmount = 10, onBought }: { m: CoverMarket; 
     }
   }
 
-  if (!publicKey) return <p className="rounded-lg bg-stone-100 p-4 text-sm text-stone-600">Connect a wallet (set to Devnet) to get a live quote.</p>;
+  if (!publicKey) return (
+    <div className="space-y-2 rounded-lg bg-stone-100 p-4 text-sm text-stone-600">
+      <p>Connect a wallet (set to Devnet) to get a live quote — or try it with no install:</p>
+      <DemoWalletButton />
+    </div>
+  );
   const busy = status.kind === "quoting" || status.kind === "signing" || status.kind === "sending";
   return (
     <div className="space-y-3">

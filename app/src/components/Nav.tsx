@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
+import { DemoWalletButton } from "@/components/DemoWalletButton";
 
 // Wallet button touches window → client-only.
 const WalletMultiButton = dynamic(() => import("@solana/wallet-adapter-react-ui").then((m) => m.WalletMultiButton), { ssr: false });
@@ -26,7 +27,8 @@ export function Nav() {
           <span aria-hidden className="text-xl">🌳</span> Canopy
           <span className="hidden rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-stone-500 sm:inline">devnet</span>
         </Link>
-        <div className="order-2 ml-auto md:order-3 md:ml-0">
+        <div className="order-2 ml-auto flex items-center gap-2 md:order-3 md:ml-0">
+          <DemoWalletButton label="Try demo" />
           <WalletMultiButton style={{ height: 36, fontSize: 14, padding: "0 12px", borderRadius: 8, background: "#16794a" }} />
         </div>
         <nav aria-label="Main" className="order-3 -mx-4 mt-2 flex w-[calc(100%+2rem)] gap-1 overflow-x-auto px-4 pb-2 text-sm md:order-2 md:mx-0 md:mt-0 md:ml-auto md:w-auto md:overflow-visible md:p-0">

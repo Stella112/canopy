@@ -6,6 +6,7 @@ import { PublicKey } from "@solana/web3.js";
 import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { Badge } from "@/components/Badge";
 import { FaucetButton } from "@/components/FaucetButton";
+import { DemoWalletButton } from "@/components/DemoWalletButton";
 import { PriceText } from "@/components/PriceText";
 import { usePythPriceStatus } from "@/components/useCanopy";
 import { useSendTx } from "@/components/useSendTx";
@@ -63,7 +64,7 @@ export function CreateMarketPanel({ feed }: { feed: Feed }) {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2"><p className="font-medium">Create a {feed.label} market yourself</p><Badge kind="LIVE (devnet)" /></div>
       <p className="text-stone-600">Pyth price now: <PriceText price={price} error={priceErr} />{price && ageSecs > 120 && <span className="text-amber-700"> · last update {Math.round(ageSecs / 60)} min ago (market may be closed)</span>}</p>
-      {!publicKey && <p className="rounded-lg bg-stone-100 p-3 text-stone-600">Connect a wallet (set to Devnet) to create a market.</p>}
+      {!publicKey && <div className="space-y-2 rounded-lg bg-stone-100 p-3 text-stone-600"><p>Connect a wallet (set to Devnet) to create a market — or try with no install:</p><DemoWalletButton /></div>}
       {publicKey && !created && (
         <>
           <div className="flex flex-wrap gap-2">

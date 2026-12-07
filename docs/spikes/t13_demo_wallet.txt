@@ -1,0 +1,7 @@
+T13 — one-click demo wallet (devnet), 2026-12-08 ~00:40 WAT, local dev server (localhost:3000)
+- Adapter: app/src/lib/demoWallet.ts (BaseSignerWalletAdapter from @solana/wallet-adapter-base 0.9.28; keypair in localStorage "canopy-demo-wallet-v1").
+- Click "Try demo" in nav -> wallet 5NzJ..Ri3D connected (no extension in browser pane: window.solana undefined).
+- /api/faucet {wallet, sol:true} -> UI: "Demo wallet ready: test-USDC and devnet SOL added."
+- Market AVubmhL6yKWRhX2RTk4SDJjzZZ358nJmyjfqYsh98v2R (SOL/USD below 58.852): paid 10 test-USDC,
+  "Quoted 18.98 YES · received 18.98 YES", balance after 90.00 test-USDC.
+  tx 4smnreJMLmM71KPVb4DeYV2cAXuECUs6Ds5bwbMuAozab7gv1nGuaTp1zJMV28SorFSyRXsXdxQheYGzb6DBm757 (devnet)

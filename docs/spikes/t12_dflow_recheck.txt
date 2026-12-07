@@ -1,0 +1,8 @@
+https://dev-prediction-markets-api.dflow.net/api/v1/series?category=Economics -> 000head: cannot open '/tmp/dfl.txt' for reading: No such file or directory
+ 
+https://dev-prediction-markets-api.dflow.net/api/v1/events?limit=1 -> 000head: cannot open '/tmp/dfl.txt' for reading: No such file or directory
+ 
+https://dev-quote-api.dflow.net/ -> 200 DFlow Aggregator
+Server:  UnKnown
+Address:  10.2.0.1
+
