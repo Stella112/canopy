@@ -1,0 +1,123 @@
+# 🌳 Canopy — protection against the prices you can't control
+
+**Live demo (devnet):** https://canopy-six-ochre.vercel.app · **Code:** https://github.com/Stella112/canopy
+
+> Canopy Cover is a conditional payout market. It is not insurance and not financial advice.
+> Payouts depend on the price at expiry and do not prevent liquidation before expiry.
+> **Devnet demo. Test funds only.**
+
+## The problem
+
+A transport operator in Lagos runs on diesel. When oil spikes, margins vanish — and there is nothing simple they can buy to soften that.
+The same is true for a family saving in gold, a business paying suppliers in euros, or anyone holding SOL. People are exposed to prices they
+cannot control, and today's hedging tools are built for traders, not for them.
+
+## What Canopy does
+
+| Module | What it does | Status |
+|---|---|---|
+| **Cover** | Buy a payout that pays 1 test-USDC per YES token if a price is past a threshold at expiry. Markets run on the open-source **pm-AMM**; each one **settles on-chain from a Pyth price** under a written rule. | **LIVE (devnet)** |
+| **Protect** | Say what hurts you ("SOL falling", "gold rising") → Canopy recommends an open market → the premium shown is the **live AMM quote** (a simulation of your exact transaction). | **LIVE (devnet)** |
+| **Pools & Circles** | A family or co-op funds one **non-custodial vault** (a program-owned account, no admin key can move funds). Members vote with their shares to buy cover; payouts return to the vault; everyone withdraws pro-rata. A **Circle** is a shareable link that opens the pool and a market watchlist — no accounts, no server. | **LIVE (devnet)** |
+| **Guard** | Telegram alerts when the Pyth price gets close to your liquidation price, when a market is about to expire, and when it settles. **Monitor only — Guard never trades.** | **LIVE (devnet)** — alert service runs on the team's machine for the demo |
+| **Lock** | Hedge calculator: size a perp hedge from your exposure using **live Phoenix market data** (mark price, max leverage, taker fee); link out to Phoenix behind a geo gate. | Phoenix data **LIVE (mainnet, read-only)**; order placement **ROADMAP** |
+| **Protected Perps** | One screen: your perp position (read from Phoenix by wallet, or entered by you) + the recommended cover with a live quote + a Guard alert. | **LIVE (devnet)**; user-entered positions are labelled **SIMULATED** |
+| **Find protection** | Map a worry (fuel, inflation, naira, euro, gold, SOL, BTC) to an open market, a market Canopy can create, or an honest "not yet". | **LIVE (devnet)** |
+| Oil (Brent/WTI) cover | Pyth's oil prices are not published on Solana devnet, so oil cover can't settle there yet. Oil hedging is available in Lock. | **ROADMAP** |
+| Existing-market discovery (World, DFlow) | World has a documented API but needs a key (2–5 day wait); DFlow no longer documents its prediction-market API. See `docs/spikes/S6.md`. | **ROADMAP** |
+| Mainnet, live perp orders, inflation market | Approval-gated stretch goals. | **ROADMAP** |
+
+Live assets: **SOL/USD, BTC/USD, Gold (XAU/USD), EUR/USD** — the Pyth feeds verified to update on Solana devnet. No naira market: there is no verified Pyth NGN feed.
+
+## Proof it works (devnet transactions)
+
+**Cover, end to end** (`scripts/demo-run.mjs`, log `docs/spikes/t1_demo_run.txt`) — a short-expiry SOL market, strike near spot, so the cycle completes whichever way the price moves:
+
+| Step | Transaction |
+|---|---|
+| Create market (canopy_cover → pm-AMM) | [`3d1epAm7…`](https://explorer.solana.com/tx/3d1epAm7sDoSNJFkFFVkz2xdVj4BwmhTJuyTVpKRKmzVFAiMpnRETbhNw1oyn99tcoWFvSFBsPeKEkA74xjMiCZD?cluster=devnet) |
+| Buy YES — quoted 19.691017, received 19.691017 | [`5YChgSLE…`](https://explorer.solana.com/tx/5YChgSLEMrwAFLvkvh1hMGHz2zV5ZU8mrnDHvKTpDU8R61iZUGkTLqCwYdkrejTaq3tesvM6SksgsgNhxzNCbkTw?cluster=devnet) |
+| Resolve from Pyth (60.865 < 60.91 → YES) | [`2AxzKPjd…`](https://explorer.solana.com/tx/2AxzKPjdo7nAt8AWCUchkxfuCcZ8McM4dtQBEdYaH2hrYJZphKY12qivzmVE7KxFZ6y5DDupoi4pcJBLffNpdrNm?cluster=devnet) |
+| Buyer claims +19.691017 | [`3kE3Xv1U…`](https://explorer.solana.com/tx/3kE3Xv1UbCzaJ4Y4xLt6N7eLkULJwUXTWHMmtC8E9oeLjA5GDDHihN22gJue8mXxhY8nYTyba3CKpnLnu7bJe92K?cluster=devnet) |
+
+Browser buys from a real wallet in the app: [`5GiaHtoR…`](https://explorer.solana.com/tx/5GiaHtoRJx8ELo22BdiprcarQxHgG9BiiXBXDb81Tcbw35MMwbiREmQWsJCcyw2NHQr1Fh9w8xJt63UERJU4Lwcw?cluster=devnet), [`5WeVY2eW…`](https://explorer.solana.com/tx/5WeVY2eWnLSA34kzsPRvfYN47khWDv5qng5GPccEhUMRwN9QFpvk9wBnLbiAgyuKcW5Ae5MaciEXskkJ8bx3zxNT?cluster=devnet) (on-screen quote 19.39 = received).
+
+**Pool, two wallets** (`scripts/pool-run.mjs`, log `docs/spikes/t2_pool_run.txt`): members deposit 60 / 40 → A proposes → B votes (threshold >60%) → the vault buys YES through the pm-AMM, signed by the program → market settles YES from Pyth → vault claims → A withdraws **85.792999 (60.0000%)**, B **57.195334 (40.0000%)**. Withdraw-during-proposal, double vote and execute-at-threshold were each rejected on-chain.
+
+**Guard** (`docs/spikes/t3_guard_alerts.txt`): real Telegram alerts — price within 5% of a liquidation level (from the live Pyth price), market expiring in 10 min, expired, and settled YES (sent ~4 s after the on-chain resolution).
+
+All transactions are on **devnet with a Canopy test-USDC mint that has no value**. The other side of every Cover trade is **seed liquidity provided by Canopy**, not other users. No user, volume or traction numbers are claimed.
+
+## How settlement works
+
+Every market stores its rule on-chain: feed, comparator, strike, expiry, a resolution window and a maximum confidence ratio.
+`resolve` is permissionless: anyone can call it, but the **canopy_cover program** reads the Pyth `PriceUpdateV2` account in the same
+transaction and only accepts a fully verified update published **at or after expiry and within the window**, with confidence inside the limit.
+The program — not a keeper — decides YES or NO and resolves the pm-AMM market as its authority (a program-derived address).
+If no valid price lands in the window, the market is flagged **UNRESOLVED** and escalated to a human; no price is picked silently. A price exactly equal to the strike pays NO.
+
+## Architecture
+
+```
+app/        Next.js 16 (App Router) + Tailwind + Solana wallet adapter — the UI, /api/phoenix (read-only proxy), /api/geo
+programs/
+  canopy_cover/  Anchor 1.2.2: market wrapper; on-chain Pyth resolution rule (rule.rs, unit-tested); CPI into pm-AMM
+  canopy_pool/   Anchor 1.2.2: pooled vault, share math (math.rs, unit-tested), share-weighted voting, CPI buy/claim
+keeper/     resolver.mjs (triggers resolve after expiry) · guard.mjs (Telegram alerts, SQLite chat map, monitor only)
+scripts/    admin (init, mint test-USDC, create market), demo-run.mjs, pool-run.mjs, spikes
+docs/       FACTS.md (fact ledger with evidence), SPEC.md (decisions), spikes/ (S0–S6 + run logs), DEMO.md
+```
+
+| Program (devnet) | Address |
+|---|---|
+| pm-AMM (third-party, unmodified) | `8V872cTKfH1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj` |
+| canopy_cover | `9rzc1Lizcmf3a7x3hrVR41ARvCbmCN3XeWNdZQEv1U29` |
+| canopy_pool | `HFA2b2KFk9ys4x6G7GYzbprLtJ9mNvLQE8DksGGTzbY4` |
+| Pyth receiver | `rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ` |
+| Canopy test-USDC (no value) | `2sLHgXTt89g94NwZQfwMEpUJ2Q7uLESqiD1tim6wjk9X` |
+
+## Why Solana
+
+Cover needs an AMM, an oracle read and a payout in **one transaction**, at a cost small enough for a $10 premium to make sense.
+Pyth publishes prices to Solana accounts that a program can verify inside the resolve transaction, the pm-AMM prices binary outcomes
+on-chain, and program-owned vaults let a group pool money without trusting an admin.
+
+## Run it locally
+
+```bash
+# App
+cd app && npm install && npm run dev          # http://localhost:3000 (optional: NEXT_PUBLIC_RPC_URL in app/.env.local)
+
+# Scripts / keepers (devnet)
+cd scripts && npm install
+ADMIN_KEYPAIR=… node scripts/admin/create-market.mjs --feed SOL --cmp BELOW --strike-bps 0 --duration 600 --seed 100
+KEEPER_KEYPAIR=… node keeper/resolver.mjs      # settles expired markets from Pyth
+node keeper/guard.mjs                          # Telegram alerts (TELEGRAM_BOT_TOKEN in .env)
+ADMIN_KEYPAIR=… KEEPER_KEYPAIR=… node scripts/demo-run.mjs
+```
+
+Programs are built as **SBPF v3** (devnet disables v0–v2 deploys, SIMD-0500) with `cargo-build-sbf --arch v3 --tools-version v1.54`; see `scripts/vps_build.sh`.
+
+## Tests
+
+- `canopy_cover` resolution rule: 10 unit tests (update before expiry, window edges, low confidence, partial verification, non-positive price, equality pays NO, both comparators, UNRESOLVED only after the window) — `cargo test -p canopy_cover --lib`
+- `canopy_pool` share math: 12 unit tests (first deposit, pro-rata, rounding never overpays, threshold strictly greater, no deposit/withdraw during a proposal, double vote, donation can't move share price) — `cargo test -p canopy_pool --lib`
+- Guard rules: 7 tests (payload codec within Telegram's 64-char limit, distance, state transitions) — `node --test tests/guard.test.mjs`
+- On-chain negative cases exercised on devnet in `pool-run.mjs` (see log).
+
+## Built during the hackathon vs reused
+
+**Built during the hackathon (7–8 Dec 2026):** both Anchor programs (`canopy_cover`, `canopy_pool`), the Pyth resolution rule, the Next.js app, Guard and resolver keepers, all scripts, tests and docs.
+
+**Reused (with thanks):**
+- **pm-AMM** by Mattdgn — https://github.com/Mattdgn/pm-amm (MIT), an implementation of the Paradigm pm-AMM paper (Moallemi & Robinson, 2024). Used **unmodified** via its devnet deployment and IDL.
+- **Pyth Network** price feeds and the Pyth Solana receiver.
+- **Phoenix** public market API (read-only), Solana wallet adapter, Next.js, Anchor.
+
+## Limits and honest notes
+
+- Devnet only. Test-USDC has no value. Liquidity is Canopy's own seed.
+- Cover pays on the price **at expiry**; it does not stop an intraday liquidation.
+- Guard and the resolver keeper run on the team's machines for the demo.
+- Phoenix perps are not available in the US, Canada, the UK or sanctioned regions; the app's link-out is geo-gated (Ukraine is blocked entirely for now because IP location can't isolate the restricted regions).
+- No audit. Not insurance. Not financial advice.

@@ -112,3 +112,9 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - `NEXT_PUBLIC_SITE_URL` set for Production (applies from the next deploy). Guard keeper restarted with `APP_URL` = the live site.
 - **T2 open item can now close:** Circle link on another device — https://canopy-six-ochre.vercel.app/circle?p=752g5M386e6273Tg8wqv2WNruKtp2UYmdbPathxs7Gf6&m=AVubmhL6yKWRhX2RTk4SDJjzZZ358nJmyjfqYsh98v2R
 - **Next:** README, docs/DEMO.md, submission text.
+
+## Mon 7 Dec 2026 22:55 WAT — T6: README, DEMO.md, SUBMISSION.md
+- README: problem, modules with LIVE/SIMULATED/ROADMAP labels, devnet evidence table (explorer links), settlement rule, architecture + program IDs, why Solana, run/test instructions (test names checked against code), built-vs-reused credits (pm-AMM MIT, Pyth, Phoenix), limits.
+- `docs/DEMO.md`: 3-minute shot list with pre-flight checklist (fresh 5-min market, keepers, Telegram) and backup plan.
+- `docs/SUBMISSION.md`: paste-ready form text; video link to add after recording.
+- Human items left: record the video, paste the pm-AMM bounty brief, press Submit. (Circle-on-phone check for T2 still unconfirmed.)
