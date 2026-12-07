@@ -37,3 +37,9 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - **Geo:** list copied from phoenix.trade/terms-of-service §2.2 (Last Updated Nov 23 2026).
 - **Next:** S4 + Path A + in-tx Pyth read (one throwaway Anchor program), then S5.
 - **Open for human:** D5 opening price, D7 oil (Pyth key or drop), D8 rule wording, D9 Ukraine-region blocking.
+
+## Mon 7 Dec 2026 17:15 WAT — S4 combined spike: BLOCKED
+- **Changed:** throwaway program `docs/spikes/s4/` (compiles with anchor-lang 1.2.2), client `scripts/spikes/s4_spike.mjs` (not run), `docs/spikes/S4.md`.
+- **Evidence:** devnet deploy rejected for SBPF v0/v1/v2: "Detected sbpf_version required by the executable which are not enabled". Feature list says v1/v2 active. Buffers closed, SOL recovered (4.829).
+- **Disclosure:** active Solana CLI was switched 3.1.10 → 3.0.14 at 15:23 by anchor honouring pm-AMM's Anchor.toml pin during S1 builds (not approved). All S4 builds used it.
+- **Blocker:** need decision (see report). Path A, pool CPI, in-tx Pyth read all depend on deploying a program.

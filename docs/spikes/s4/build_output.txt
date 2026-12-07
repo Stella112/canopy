@@ -1,0 +1,18 @@
+
+real	0m16.880s
+user	0m9.333s
+sys	0m0.742s
+argo build-sbf --tools-version v1.52 --manifest-path programs/canopy_spike/Cargo.toml
+   Compiling anchor-lang-error v1.2.2
+   Compiling anchor-derive-serde v1.2.2
+   Compiling anchor-lang v1.2.2
+   Compiling pythnet-sdk v3.0.0
+   Compiling pyth-solana-receiver-sdk v2.0.0
+   Compiling canopy_spike v0.1.0 (/root/canopy-build/s4/programs/canopy_spike)
+    Finished `release` profile [optimized] target(s) in 6.97s
+exit=0
+total 232
+drwxr-xr-x 2 root root   4096 Dec  7 15:53 .
+drwxr-xr-x 5 root root   4096 Dec  7 15:53 ..
+-rw------- 1 root root    231 Dec  7 15:53 canopy_spike-keypair.json
+-rwxr-xr-x 1 root root 221384 Dec  7 15:53 canopy_spike.so

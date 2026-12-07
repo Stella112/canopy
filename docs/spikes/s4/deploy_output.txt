@@ -1,0 +1,16 @@
+Buffer Address                               | Authority                                    | Balance
+7SWjJgAySZN1RdJ6QC7CoW2z5hjZJ6JWX2v1twsFLXZd | H9WZcEbF6VYXoRjaFpMRbCiPcssTM3kiEj5TjFxp9MrX | 0.570509275 SOL
+
+balance: 4.831334425 SOL
+   Compiling pyth-sdk v0.5.0
+   Compiling pythnet-sdk v3.0.0
+   Compiling pyth-solana-receiver-sdk v2.0.0
+   Compiling canopy_spike v0.1.0 (/root/canopy-build/s4/programs/canopy_spike)
+    Finished `release` profile [optimized] target(s) in 22.93s
+built e_machine=0x0107 e_flags=0x00000001 size=221480
+  Program 11111111111111111111111111111111 success
+  Detected sbpf_version required by the executable which are not enabled
+  Program BPFLoaderUpgradeab1e11111111111111111111111 failed: invalid account data for instruction
+
+balance after: 4.25947295 SOL
+Error: Unable to find the account wicnmqFk7GakJMgVDJikgttsejVuhiPiwwSyeWRNizG

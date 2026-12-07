@@ -1,0 +1,43 @@
+268 /tmp/feat.txt
+BL99GYhdjjcv6ys22C9wPgn2aTVERDbPHHo4NbS3hgp7 | active since epoch 86   | 37152000        | spl-token self-transfer fix
+6RvdSWHh8oh72Dp7wMTS2DBkf3fRPtChfNrAo3cZZoXJ | active since epoch 163  | 70416000        | secp256k1_recover syscall
+3E3jV7v9VcdJL8iYZUMax9DiDno8j7EWUVbhm9RtShj2 | active since epoch 198  | 85536000        | demote program write locks to readonly, except when upgradeable loader present #19593 #20265
+EBeznQDjcPG8491sFsKZYBi5S5jTVXMpAKNDJMQPS2kq | active since epoch 198  | 85536000        | reduce required payer balance for program deploys
+HTTgmruMYRZEntyL3EdCDdnS6e4D5wRq1FA7kQsb66qq | active since epoch 236  | 101952000       | remove support for the native loader
+6uaHcKPGUy4J7emLBgUTeufhJdiwhngW6a1R9B7c2ob9 | active since epoch 253  | 109296004       | enable sol_log_data syscall
+DwScAzPUjuv65TMbDnFY7AgwmotzWy3xpEJMXM3hZFaB | active since epoch 253  | 109296004       | enable sol_{set,get}_return_data syscall
+2h63t332mGCCsWK2nqqqHhN4U9ayyqhLVFvczznHDoTZ | active since epoch 297  | 128304000       | update syscall base costs
+36PRUK2Dz6HWYdG9SpjeAsF5F3KxnFCakA2BZMbtMhSb | active since epoch 297  | 128304000       | use correct check for nonoverlapping regions in memcpy syscall
+9kdtFSrXHQg3hKkbXkQ6trJ3Ja1xpJ22CTFSNAciEwmL | active since epoch 297  | 128304000       | fail instructions which have native_loader as program_id directly
+CFK1hRCNy8JJuAAY8Pb2GjLFNdCThS2qwZNe3izzBMgn | active since epoch 297  | 128304000       | add add_get_processed_sibling_instruction_syscall
+HyrbKftCdJ5CrUfEti6x26Cj7rZLNe32weugk7tLcWb8 | active since epoch 346  | 149472000       | syscalls use saturated math
+GTUMCZ8LTNxVfxdrw7ZsDFTxXb7TutYkzJnFwinpE6dg | active since epoch 404  | 174528000       | disable the deprecated BPF loader
+3uRVPBpyEJRo1emLCrq38eLRFGcu6uKSpUXqGvU8T7SZ | active since epoch 439  | 189648000       | check syscall outputs do_not overlap #28600
+4UDcAfQ6EcA6bdcadkeHpkarkhZGJ7Bpq7wTAiRMjkoi | active since epoch 515  | 222480000       | disable builtin loader ownership chains #29956
+79HWsX9rpnnJBPcdNURVqygpMAfxdrAirzAGAVmf92im | active since epoch 519  | 224208000       | disable new deployments of deprecated sol_alloc_free_ syscall
+Cdkc8PPTeTNUPoZEfCY5AyetUrEdkZtNPMgz58nqyaHD | active since epoch 542  | 234144000       | switch to new ELF parser #30497
+A16q37opZdQMCbe5qJ6xpBB9usykfv8jZaMkxvZQi4GJ | active since epoch 546  | 235872000       | add alt_bn128 syscalls #27961
+8Zs9W7D9MpSEtUWSQdGniZk2cNmV22y6FLJwCx53asme | active since epoch 547  | 236304000       | enable bpf upgradeable loader ExtendProgram instruction #25234
+J4HFT8usBxpcF63y46t1upYobJgChmKyZPm5uTBRg25Z | active since epoch 552  | 238464000       | enable program redeployment cooldown #29135
+7rcw5UtqgDTBBv2EcynNfYckgdAaH1MAsCjKgXMkN7Ri | active since epoch 556  | 240192004       | enable curve25519 syscalls
+2HmTkCj9tXuPE4ueHzdD7jPeMf9JGCoZh5AsyoATiWEe | active since epoch 572  | 247104000       | stop incorrectly throwing IncorrectProgramId in bpf_loader #30747
+16FMCmgLzCNNz6eTwGanbyN2ZxvTBSLuQ6DZhgeMshg  | active since epoch 576  | 248832000       | Stop truncating strings in syscalls #31029
+5x3825XS7M2A3Ekbn5VGGkvFoAg5qrRWkTrY4bARP1GL | active since epoch 592  | 255744000       | enable bpf upgradeable loader SetAuthorityChecked instruction #28424
+7WeS1vfPRgeeoXArLh7879YcB9mgE9ktjPDtajXeWfXn | active since epoch 659  | 284688000       | disable bpf loader management instructions #34194
+JDn5q3GBeqzvUa7z67BbmVHVdE3EbUAjvFep3weR3jxX | active since epoch 714  | 308448000       | SIMD-0129: simplify alt_bn128 syscall error codes
+EJJewYSddEEtSZHiqugnvhQHiWyZKjkFDQASd7oKSagn | active since epoch 716  | 309312000       | add alt_bn128 compression syscalls
+FL9RsQA6TVUoh5xJQ9d936RHSebA1NLQqe3Zv9sXZRpr | active since epoch 719  | 310608000       | Enable Poseidon syscall
+FuS3FPfJDKSNot99ECLXtp3rueq36hMNStJkPJwWodLh | active since epoch 793  | 342576000       | SIMD-0137: Abort when elliptic curve syscalls invoked on invalid curve id
+EQUMpNFr7Nacb1sva56xn1aLfBxppEoSBH8RRVdkcD1x | active since epoch 800  | 345600000       | Disable account loader special case #3513
+CLCoTADvV64PSrnR6QXty6Fwrt9Xc6EdxSJE4wLRePjq | active since epoch 806  | 348192000       | Enable syscall for fetching Sysvar bytes #615
+FKe75t4LXxGaQnVHdUKM6DSFifVVraGZ8LyNo7oPwy1Z | active since epoch 853  | 368496000       | Enable syscall: sol_get_epoch_stake #884
+JE86WkYvTrzW8HgNmrHY7dFYpCmSptUpKupbo2AdQ9cG | active since epoch 902  | 389664000       | SIMD-0166: Enable deployment and execution of SBPFv1 programs
+F6UVKh1ujTEFK3en2SyAL3cdVnqko1FVEXWhmdLRu6WP | active since epoch 918  | 396576000       | SIMD-0173 and SIMD-0174: Enable deployment and execution of SBPFv2 programs
+2aQJYqER2aKyb3cZw22v4SL2xMX7vwXBRWfvS4pTrtED | inactive                | NA              | SIMD-0167: Enable Loader-v4
+5TuppMutoyzhUSfuYdhgzD47F92GL1g89KpCZQKqedxP | inactive                | NA              | enable the remaining_compute_units syscall
+BUwGLeF3Lxyfv1J1wY8biFHBB2hrk2QhbNftQf3VV3cC | inactive                | NA              | SIMD-0178, SIMD-0179 and SIMD-0189: Enable deployment and execution of SBPFv3 programs
+EBq48m8irRKuE7ZnMTLvLg2UuGSqhe8s8oMqnmja1fJw | inactive                | NA              | add big_mod_exp syscall #28503
+HTW2pSyErTj4BV6KBM9NZ9VBUJVxt7sacNWcf76wtzb3 | inactive                | NA              | blake3 syscall
+TestFeature11111111111111111111111111111111  | inactive                | NA              | SIMD-0161: Disables execution of SBPFv0 programs
+TestFeature21111111111111111111111111111111  | inactive                | NA              | Re-enables execution of SBPFv0 programs
+zk1snxsc6Fh3wsGNbbHAJNHiJoYgF29mMnTSusGx5EJ  | inactive                | NA              | enable Zk Token proof program and syscalls
