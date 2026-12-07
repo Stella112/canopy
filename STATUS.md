@@ -90,3 +90,7 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - **Open for acceptance:** the Perps quote needs a connected devnet wallet on screen (human to view `/perps`). Share link on another device (T2) waits for Vercel.
 - **Running processes:** Guard keeper locally (background); resolver keeper on the VPS (`resolver_t3.log`, public RPC).
 - **Next:** T4 polish, then T6 submission pack.
+
+## Mon 7 Dec 2026 22:25 WAT — T3 closed by the human ("Skip, start T4")
+- The human waived the on-screen wallet check of the Perps AMM quote. That panel is the same `BuyPanel` whose quote = received was shown in T1 (`5WeVY2eW…`), but it was not re-shown on `/perps` with a wallet.
+- Starting T4 polish.
