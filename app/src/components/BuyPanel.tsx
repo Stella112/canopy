@@ -10,7 +10,7 @@ export function BuyPanel({ m, defaultAmount = 10, onBought }: { m: CoverMarket; 
   const [amount, setAmount] = useState(String(defaultAmount));
   const [quote, setQuote] = useState<Quote | null>(null);
   const [usdc, setUsdc] = useState<bigint | null>(null);
-  const [status, setStatus] = useState<{ kind: "idle" | "quoting" | "signing" | "sending" | "done" | "error"; msg?: string; sig?: string }>({ kind: "idle" });
+  const [status, setStatus] = useState<{ kind: "idle" | "quoting" | "signing" | "sending" | "done" | "error"; msg?: string; sig?: string; quoted?: bigint; received?: bigint }>({ kind: "idle" });
   const p = pdasFromMarket(m.pmMarket);
   const raw = (() => { const v = Number(amount); return Number.isFinite(v) && v > 0 ? BigInt(Math.round(v * 1e6)) : 0n; })();
 
@@ -35,6 +35,8 @@ export function BuyPanel({ m, defaultAmount = 10, onBought }: { m: CoverMarket; 
     if (!publicKey || !signTransaction || !quote) return;
     try {
       setStatus({ kind: "signing" });
+      const yesAta = userAtas(publicKey, p).yes;
+      const yesBefore = await tokenBalance(connection, yesAta);
       const tx = buildBuyYesTx(publicKey, p, quote.payRaw, quote.minOut);
       const { blockhash, lastValidBlockHeight } = await connection.getLatestBlockhash("confirmed");
       tx.feePayer = publicKey; tx.recentBlockhash = blockhash;
@@ -43,7 +45,8 @@ export function BuyPanel({ m, defaultAmount = 10, onBought }: { m: CoverMarket; 
       const sig = await connection.sendRawTransaction(signed.serialize());
       const conf = await connection.confirmTransaction({ signature: sig, blockhash, lastValidBlockHeight }, "confirmed");
       if (conf.value.err) throw new Error(`Transaction failed on-chain: ${JSON.stringify(conf.value.err)} (${sig})`);
-      setStatus({ kind: "done", sig });
+      const received = (await tokenBalance(connection, yesAta)) - yesBefore;
+      setStatus({ kind: "done", sig, quoted: quote.yesOutRaw, received });
       onBought?.(sig);
     } catch (e) {
       setStatus({ kind: "error", msg: e instanceof Error ? e.message : String(e) });
@@ -75,7 +78,11 @@ export function BuyPanel({ m, defaultAmount = 10, onBought }: { m: CoverMarket; 
         {status.kind === "signing" ? "Approve in wallet…" : status.kind === "sending" ? "Confirming on devnet…" : "Buy cover"}
       </button>
       {status.kind === "done" && status.sig && (
-        <p className="text-sm text-canopy-700">Cover bought. <a className="underline" href={explorerTx(status.sig)} target="_blank" rel="noreferrer">Transaction {status.sig.slice(0, 8)}…</a></p>
+        <div className="rounded-lg bg-canopy-50 p-3 text-sm text-canopy-700 ring-1 ring-canopy-600/20">
+          <p className="font-medium">Cover bought.</p>
+          <p className="tabular-nums">Quoted {fmtUsdc(status.quoted ?? 0n)} YES · received {fmtUsdc(status.received ?? 0n)} YES</p>
+          <a className="underline" href={explorerTx(status.sig)} target="_blank" rel="noreferrer">View transaction {status.sig.slice(0, 8)}…</a>
+        </div>
       )}
       {status.kind === "error" && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{status.msg}</p>}
     </div>

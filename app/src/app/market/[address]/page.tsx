@@ -1,5 +1,5 @@
 "use client";
-import { use } from "react";
+import { use, useState } from "react";
 import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { BuyPanel } from "@/components/BuyPanel";
@@ -14,6 +14,7 @@ export default function MarketPage({ params }: { params: Promise<{ address: stri
   const { market: m, error } = useCoverMarket(address);
   const price = usePythPrice(m?.feed);
   const now = useNow();
+  const [bought, setBought] = useState(0);
   if (error) return <p className="rounded-lg bg-red-50 p-4 text-red-800">Could not load market: {error}</p>;
   if (m === undefined) return <p className="text-stone-500">Loading market from devnet…</p>;
   if (m === null) return <p className="rounded-lg bg-stone-100 p-4">Market not found. <Link className="underline" href="/explore">Back to explore</Link></p>;
@@ -62,8 +63,8 @@ export default function MarketPage({ params }: { params: Promise<{ address: stri
       <aside className="space-y-4 md:col-span-2">
         <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
           <h2 className="mb-3 font-semibold">{kind === "OPEN" ? "Buy cover (YES)" : "Your position"}</h2>
-          {kind === "OPEN" ? <BuyPanel m={m} /> : <ClaimPanel m={m} />}
-          {kind === "OPEN" && <div className="mt-4 border-t border-stone-100 pt-3"><ClaimPanel m={m} /></div>}
+          {kind === "OPEN" ? <BuyPanel m={m} onBought={() => setBought((n) => n + 1)} /> : <ClaimPanel m={m} />}
+          {kind === "OPEN" && <div className="mt-4 border-t border-stone-100 pt-3"><ClaimPanel m={m} refreshKey={bought} /></div>}
         </div>
         <CoverDisclosure compact />
       </aside>

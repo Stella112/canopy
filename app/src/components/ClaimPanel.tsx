@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { buildClaimTx, explorerTx, fmtUsdc, pdasFromMarket, tokenBalance, userAtas, type CoverMarket } from "@/lib/canopy";
 
-export function ClaimPanel({ m }: { m: CoverMarket }) {
+export function ClaimPanel({ m, refreshKey = 0 }: { m: CoverMarket; refreshKey?: number }) {
   const { connection } = useConnection();
   const { publicKey, signTransaction } = useWallet();
   const [bal, setBal] = useState<{ yes: bigint; no: bigint } | null>(null);
@@ -13,7 +13,7 @@ export function ClaimPanel({ m }: { m: CoverMarket }) {
     if (!publicKey) return;
     const a = userAtas(publicKey, p);
     Promise.all([tokenBalance(connection, a.yes), tokenBalance(connection, a.no)]).then(([yes, no]) => setBal({ yes, no }));
-  }, [connection, publicKey, state.sig]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [connection, publicKey, state.sig, refreshKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!publicKey) return null;
   if (!bal) return <p className="text-sm text-stone-500">Checking your position…</p>;
