@@ -103,3 +103,12 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - **Brand:** `icon.svg` favicon, generated 1200×630 OG image (`/opengraph-image`, 200 image/png, checked visually), title template, `NEXT_PUBLIC_SITE_URL` → `metadataBase` (set at deploy). `.env.example` documents app/keeper vars.
 - **Tests:** guard 7/7; `tsc --noEmit` clean.
 - **Next:** T6 submission pack (README, DEMO.md, production build + Vercel deploy — needs the human's GitHub repo and Vercel project).
+
+## Mon 7 Dec 2026 22:35 WAT — T6 (part): public repo + Vercel deploy (human: "CREATE THEM")
+- **Secret scan before push:** no `.env`/keypair files tracked or ever committed; no 64-byte key arrays; literal search for the real Telegram token and Helius key → 0 hits in tracked files and in full `git log -p`. `app/.env.local` gitignored.
+- **GitHub:** public repo https://github.com/Stella112/canopy (owner chosen by the human), `main` pushed.
+- **Production build:** `npm run build` OK locally (17 routes).
+- **Vercel:** project `canopy` (linked to the GitHub repo, Root Directory `app`, `.vercelignore` excludes `.env*`). Production: **https://canopy-six-ochre.vercel.app** (deployment `canopy-avrzvd03l…`, Ready). Smoke test: all pages, `/icon.svg`, `/opengraph-image`, `/api/phoenix`, `/api/geo` → 200; `/api/geo` returns the real `x-vercel-ip-country`. Explore loads all markets and Pyth prices over the public devnet RPC (no Helius key shipped to the browser).
+- `NEXT_PUBLIC_SITE_URL` set for Production (applies from the next deploy). Guard keeper restarted with `APP_URL` = the live site.
+- **T2 open item can now close:** Circle link on another device — https://canopy-six-ochre.vercel.app/circle?p=752g5M386e6273Tg8wqv2WNruKtp2UYmdbPathxs7Gf6&m=AVubmhL6yKWRhX2RTk4SDJjzZZ358nJmyjfqYsh98v2R
+- **Next:** README, docs/DEMO.md, submission text.
