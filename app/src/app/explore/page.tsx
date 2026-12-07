@@ -37,7 +37,7 @@ export default function ExplorePage() {
       <div className="flex flex-wrap gap-2">
         {CATEGORIES.map((c) => (
           <button key={c} onClick={() => setCat(c)}
-            className={`rounded-full px-3 py-1 text-sm ring-1 ${cat === c ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white text-stone-700 ring-stone-300 hover:bg-stone-100"}`}>
+            aria-pressed={cat === c} className={`rounded-full px-3 py-1 text-sm ring-1 ${cat === c ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white text-stone-700 ring-stone-300 hover:bg-stone-100"}`}>
             {c}
           </button>
         ))}

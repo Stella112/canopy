@@ -17,7 +17,7 @@ export function ExistingMarkets() {
         <li><b>World</b> (world.xyz) publishes a market API, but it needs an API key we don&apos;t have yet. <a className="underline" href="https://world.xyz" target="_blank" rel="noopener noreferrer">Browse World ↗</a> <span className="text-xs text-stone-400">(not available in the US, UK and other restricted countries)</span></li>
         <li><b>DFlow</b> no longer documents its prediction-market API, so we don&apos;t list its markets.</li>
       </ul>
-      <p className="mt-2 text-xs text-stone-500">Details: docs/spikes/S6.md. <Link className="underline" href="/find">Find protection</Link> shows what Canopy can cover today.</p>
+      <p className="mt-2 text-xs text-stone-500"><Link className="underline" href="/find">Find protection</Link> shows what Canopy can cover today.</p>
     </section>
   );
 }

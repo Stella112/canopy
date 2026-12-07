@@ -6,7 +6,8 @@ import { Badge } from "@/components/Badge";
 import { BuyPanel } from "@/components/BuyPanel";
 import { CoverDisclosure, GuardDisclosure } from "@/components/Disclosures";
 import { GuardLink } from "@/components/GuardLink";
-import { countdown, useCoverMarkets, useNow, usePythPrice } from "@/components/useCanopy";
+import { PriceText } from "@/components/PriceText";
+import { countdown, useCoverMarkets, useNow, usePythPriceStatus } from "@/components/useCanopy";
 import { FEEDS, comparatorWord, fmtPrice, toNum } from "@/lib/canopy";
 import { PHOENIX_FOR_FEED, fetchTraderState, flattenPositions, type PhoenixPosition } from "@/lib/phoenix";
 import { distanceText } from "@/lib/hedge";
@@ -44,7 +45,7 @@ export default function PerpsPage() {
   };
 
   const feed = live.find((f) => f.key === feedKey)!;
-  const pp = usePythPrice(feed);
+  const { price: pp, error: ppErr } = usePythPriceStatus(feed);
   const price = pp ? toNum(pp.price, pp.expo) : null;
   const liqNum = Number(liq) > 0 ? Number(liq) : null;
   const { markets } = useCoverMarkets();
@@ -82,12 +83,12 @@ export default function PerpsPage() {
           ))}
           <div className="flex flex-wrap gap-2">
             {live.map((f) => (
-              <button key={f.key} onClick={() => { setFeedKey(f.key); setSrc({ kind: "manual" }); }} className={`rounded-full px-3 py-1 text-sm ring-1 ${feedKey === f.key ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>{f.label}</button>
+              <button key={f.key} onClick={() => { setFeedKey(f.key); setSrc({ kind: "manual" }); }} aria-pressed={feedKey === f.key} className={`rounded-full px-3 py-1 text-sm ring-1 ${feedKey === f.key ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>{f.label}</button>
             ))}
           </div>
           <div className="flex gap-2">
             {(["L", "S"] as const).map((s) => (
-              <button key={s} onClick={() => { setSide(s); setSrc({ kind: "manual" }); }} className={`rounded-lg px-3 py-1.5 text-sm ring-1 ${side === s ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>{s === "L" ? "Long" : "Short"}</button>
+              <button key={s} onClick={() => { setSide(s); setSrc({ kind: "manual" }); }} aria-pressed={side === s} className={`rounded-lg px-3 py-1.5 text-sm ring-1 ${side === s ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>{s === "L" ? "Long" : "Short"}</button>
             ))}
           </div>
           <div className="grid grid-cols-3 gap-3 text-sm">
@@ -96,7 +97,7 @@ export default function PerpsPage() {
             <label>Liquidation<input inputMode="decimal" value={liq} onChange={(e) => { setLiq(e.target.value); setSrc({ kind: "manual" }); }} className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 tabular-nums" /></label>
           </div>
           <p className="text-sm text-stone-600">
-            Pyth {feed.label}: <span className="font-medium tabular-nums">{pp ? fmtPrice(pp.price, pp.expo) : "…"}</span>
+            Pyth {feed.label}: <PriceText price={pp} error={ppErr} />
             {notional != null && <> · position ≈ ${notional.toLocaleString("en-US", { maximumFractionDigits: 0 })}</>}
             {price != null && liqNum != null && <> · {distanceText(side, price, liqNum)}</>}
           </p>

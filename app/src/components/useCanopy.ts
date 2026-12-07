@@ -34,17 +34,29 @@ export function useCoverMarket(address: string, refreshMs = 5000) {
   return { market, error, reload: load };
 }
 
-export function usePythPrice(feed: Feed | undefined, refreshMs = 5000) {
+/** Pyth price with a visible error state (T4): price stays at the last good value; error is set while reads fail. */
+export function usePythPriceStatus(feed: Feed | undefined, refreshMs = 5000) {
   const { connection } = useConnection();
   const [price, setPrice] = useState<PythPrice | null>(null);
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     if (!feed) return;
     let live = true;
-    const load = async () => { try { const p = await fetchPythPrice(connection, feed); if (live) setPrice(p); } catch { /* shown as unavailable */ } };
+    const load = async () => {
+      try {
+        const p = await fetchPythPrice(connection, feed);
+        if (!live) return;
+        if (p) { setPrice(p); setError(null); } else setError("no price account");
+      } catch (e) { if (live) setError(e instanceof Error ? e.message : String(e)); }
+    };
     load(); const t = setInterval(load, refreshMs);
     return () => { live = false; clearInterval(t); };
   }, [connection, feed, refreshMs]);
-  return price;
+  return { price, error };
+}
+
+export function usePythPrice(feed: Feed | undefined, refreshMs = 5000) {
+  return usePythPriceStatus(feed, refreshMs).price;
 }
 
 export function countdown(secs: number) {

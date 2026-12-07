@@ -9,3 +9,9 @@
 }
 
 body { @apply bg-stone-50 text-stone-900 antialiased; }
+
+/* Accessibility: visible keyboard focus everywhere (T4). */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #16794a;
+  outline-offset: 2px;
+}

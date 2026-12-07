@@ -37,7 +37,7 @@ export default function LockPage() {
         <div className="space-y-4 rounded-xl border border-stone-200 bg-white p-4">
           <div className="flex flex-wrap gap-2">
             {LOCK_SYMBOLS.map((s) => (
-              <button key={s} onClick={() => setSymbol(s)} className={`rounded-full px-3 py-1 text-sm ring-1 ${symbol === s ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>
+              <button key={s} onClick={() => setSymbol(s)} aria-pressed={symbol === s} className={`rounded-full px-3 py-1 text-sm ring-1 ${symbol === s ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>
                 {markets?.find((x) => x.symbol === s)?.name ?? s}
               </button>
             ))}
@@ -48,7 +48,7 @@ export default function LockPage() {
           </label>
           <div className="flex flex-wrap gap-2">
             {(["rises", "falls"] as const).map((h) => (
-              <button key={h} onClick={() => setHurts(h)} className={`rounded-lg px-3 py-1.5 text-sm ring-1 ${hurts === h ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>It hurts me when the price {h}</button>
+              <button key={h} onClick={() => setHurts(h)} aria-pressed={hurts === h} className={`rounded-lg px-3 py-1.5 text-sm ring-1 ${hurts === h ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>It hurts me when the price {h}</button>
             ))}
           </div>
           <div className="grid grid-cols-2 gap-3 text-sm">

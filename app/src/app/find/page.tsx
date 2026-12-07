@@ -34,7 +34,7 @@ export default function FindPage() {
         </div>
         <div className="flex flex-wrap gap-2">
           {RISKS.map((r) => (
-            <button key={r.key} onClick={() => setSel(r)} className={`rounded-full px-3 py-1.5 text-sm ring-1 ${sel.key === r.key ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>{r.label}</button>
+            <button key={r.key} onClick={() => setSel(r)} aria-pressed={sel.key === r.key} className={`rounded-full px-3 py-1.5 text-sm ring-1 ${sel.key === r.key ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>{r.label}</button>
           ))}
         </div>
         <div className="space-y-3 rounded-xl border border-stone-200 bg-white p-4 text-sm">

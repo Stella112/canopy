@@ -94,3 +94,12 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 ## Mon 7 Dec 2026 22:25 WAT — T3 closed by the human ("Skip, start T4")
 - The human waived the on-screen wallet check of the Perps AMM quote. That panel is the same `BuyPanel` whose quote = received was shown in T1 (`5WeVY2eW…`), but it was not re-shown on `/perps` with a wallet.
 - Starting T4 polish.
+
+## Mon 7 Dec 2026 22:45 WAT — T4 polish (first pass)
+- **Mobile:** nav was overflowing (wallet button off-screen at 375px). Now two rows on phones (logo + wallet, then a scrollable link row), one row on desktop; `aria-current` on the active link. Checked `/`, `/explore`, `/market/…`, `/guard`, `/lock`, `/perps`, `/protect` at 375×812 and desktop.
+- **Error states:** Pyth price reads now show "loading…", "unavailable right now — retrying" or "(last known — refresh failing)" instead of a silent "…" (`usePythPriceStatus` + `PriceText` on Protect, Guard, Perps).
+- **Copy:** removed internal references shown to users ("SPEC D7", "docs/spikes/S6.md", "keeper"); Brent note rewritten in plain language.
+- **Accessibility:** `aria-pressed` on 10 toggle buttons (verified in DOM), labels on the unlabelled pool-address input, Circle link field and market select, global `:focus-visible` outline.
+- **Brand:** `icon.svg` favicon, generated 1200×630 OG image (`/opengraph-image`, 200 image/png, checked visually), title template, `NEXT_PUBLIC_SITE_URL` → `metadataBase` (set at deploy). `.env.example` documents app/keeper vars.
+- **Tests:** guard 7/7; `tsc --noEmit` clean.
+- **Next:** T6 submission pack (README, DEMO.md, production build + Vercel deploy — needs the human's GitHub repo and Vercel project).

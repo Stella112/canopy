@@ -102,7 +102,7 @@ export default function PoolPage({ params }: { params: Promise<{ address: string
           <h2 className="font-semibold">Share this pool as a Circle</h2>
           <p className="mt-1 text-stone-600">Anyone with the link sees the same pool and watchlist. No accounts, no server — the link carries everything.</p>
           <div className="mt-2 flex gap-2">
-            <input readOnly value={circleUrl} className="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 font-mono text-xs" />
+            <input aria-label="Circle link" readOnly value={circleUrl} className="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 font-mono text-xs" />
             <button onClick={() => navigator.clipboard.writeText(circleUrl)} className="rounded-lg bg-stone-800 px-3 text-white">Copy</button>
           </div>
         </div>
@@ -172,7 +172,7 @@ function ProposeBox({ pool, markets, send, busy }: { pool: Pool; markets: CoverM
   return (
     <div className="rounded-xl border border-stone-200 bg-white p-4 text-sm">
       <h2 className="font-semibold">Propose buying cover for the pool</h2>
-      <select value={sel} onChange={(e) => setSel(e.target.value)} className="mt-2 w-full rounded-lg border border-stone-300 px-3 py-2">
+      <select aria-label="Market to buy cover on" value={sel} onChange={(e) => setSel(e.target.value)} className="mt-2 w-full rounded-lg border border-stone-300 px-3 py-2">
         {markets.map((x) => <option key={x.address.toBase58()} value={x.address.toBase58()}>{x.feed?.label} {comparatorWord(x.comparator)} {fmtPrice(x.strike, x.expo)}</option>)}
       </select>
       <label className="mt-2 block">Spend from pool (test-USDC, max {fmtUsdc(pool.usdc)})

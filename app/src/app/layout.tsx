@@ -3,9 +3,13 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Nav } from "@/components/Nav";
 
+const SITE = process.env.NEXT_PUBLIC_SITE_URL;
+
 export const metadata = {
-  title: "Canopy — protection against the prices you can't control",
+  ...(SITE ? { metadataBase: new URL(SITE) } : {}),
+  title: { default: "Canopy — protection against the prices you can't control", template: "%s · Canopy" },
   description: "Conditional payout markets on Solana, settled by Pyth prices. Devnet demo.",
+  openGraph: { title: "Canopy", description: "Protection against the prices you can't control. Conditional payouts on Solana, settled by Pyth. Devnet demo.", type: "website" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

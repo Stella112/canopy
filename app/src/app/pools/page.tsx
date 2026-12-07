@@ -54,7 +54,7 @@ export default function PoolsPage() {
           <h2 className="font-semibold">Open a pool</h2>
           <p className="mt-1 text-sm text-stone-600">Got a Circle link? Just open it. Or paste a pool address:</p>
           <div className="mt-2 flex gap-2">
-            <input value={open} onChange={(e) => setOpen(e.target.value.trim())} className="w-full rounded-lg border border-stone-300 px-3 py-2 font-mono text-sm" />
+            <input aria-label="Pool address" value={open} onChange={(e) => setOpen(e.target.value.trim())} className="w-full rounded-lg border border-stone-300 px-3 py-2 font-mono text-sm" />
             <button disabled={!openValid} onClick={() => router.push(`/pool/${open}`)} className="rounded-lg bg-stone-800 px-4 text-white disabled:opacity-40">Open</button>
           </div>
         </div>

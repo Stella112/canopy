@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { GuardDisclosure } from "@/components/Disclosures";
 import { GuardLink } from "@/components/GuardLink";
-import { countdown, useCoverMarkets, useNow, usePythPrice } from "@/components/useCanopy";
+import { PriceText } from "@/components/PriceText";
+import { countdown, useCoverMarkets, useNow, usePythPriceStatus } from "@/components/useCanopy";
 import { FEEDS, comparatorWord, fmtPrice, toNum } from "@/lib/canopy";
 import { BOT_NAME, marketWatchPayload, telegramLink } from "@/lib/guard";
 
@@ -15,7 +16,7 @@ export default function GuardPage() {
   const [side, setSide] = useState<"L" | "S">("L");
   const [liq, setLiq] = useState("");
   const feed = live.find((f) => f.key === feedKey)!;
-  const p = usePythPrice(feed);
+  const { price: p, error: pErr } = usePythPriceStatus(feed);
   const price = p ? toNum(p.price, p.expo) : null;
   const liqNum = Number(liq) > 0 ? Number(liq) : null;
   const { markets } = useCoverMarkets();
@@ -35,14 +36,14 @@ export default function GuardPage() {
           <div className="flex flex-wrap gap-2">
             {live.map((f) => (
               <button key={f.key} onClick={() => setFeedKey(f.key)}
-                className={`rounded-full px-3 py-1 text-sm ring-1 ${feedKey === f.key ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>{f.label}</button>
+                aria-pressed={feedKey === f.key} className={`rounded-full px-3 py-1 text-sm ring-1 ${feedKey === f.key ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>{f.label}</button>
             ))}
           </div>
-          <p className="text-sm text-stone-600">Pyth price now: <span className="font-medium tabular-nums">{p ? fmtPrice(p.price, p.expo) : "…"}</span>
+          <p className="text-sm text-stone-600">Pyth price now: <PriceText price={p} error={pErr} />
             {p && <span className="text-stone-400"> · updated {Math.max(0, now - p.publishTime)}s ago</span>}</p>
           <div className="flex gap-2">
             {(["L", "S"] as const).map((s) => (
-              <button key={s} onClick={() => setSide(s)} className={`rounded-lg px-3 py-1.5 text-sm ring-1 ${side === s ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>
+              <button key={s} onClick={() => setSide(s)} aria-pressed={side === s} className={`rounded-lg px-3 py-1.5 text-sm ring-1 ${side === s ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>
                 {s === "L" ? "I'm long (hurts if it falls)" : "I'm short (hurts if it rises)"}
               </button>
             ))}
@@ -78,7 +79,7 @@ export default function GuardPage() {
           <p className="font-medium text-stone-800">How it works</p>
           <ol className="mt-2 list-decimal space-y-1 pl-5">
             <li>The link opens a chat with @{BOT_NAME}; pressing Start sends your alert settings (nothing else).</li>
-            <li>The Canopy keeper reads the same Pyth price accounts that settle Cover markets.</li>
+            <li>Canopy's alert service reads the same Pyth prices that settle Cover markets.</li>
             <li>It messages you only when the state changes: near, through, or back away from your level.</li>
           </ol>
           <p className="mt-2">Prices older than 10 minutes are ignored rather than alerted on.</p>

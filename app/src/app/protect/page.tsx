@@ -4,7 +4,8 @@ import Link from "next/link";
 import { BuyPanel } from "@/components/BuyPanel";
 import { CoverDisclosure } from "@/components/Disclosures";
 import { Badge } from "@/components/Badge";
-import { countdown, useCoverMarkets, useNow, usePythPrice } from "@/components/useCanopy";
+import { PriceText } from "@/components/PriceText";
+import { countdown, useCoverMarkets, useNow, usePythPriceStatus } from "@/components/useCanopy";
 import { FEEDS, comparatorWord, fmtPrice, ruleText, toNum } from "@/lib/canopy";
 
 /** Protect flow (T1): describe your exposure → Canopy recommends an open market → live AMM quote → buy. */
@@ -14,7 +15,7 @@ export default function ProtectPage() {
   const [hurtsWhen, setHurtsWhen] = useState<"falls" | "rises">("falls");
   const [level, setLevel] = useState("");
   const feed = live.find((f) => f.key === feedKey)!;
-  const price = usePythPrice(feed);
+  const { price, error: priceErr } = usePythPriceStatus(feed);
   const { markets } = useCoverMarkets();
   const now = useNow(5000);
 
@@ -41,18 +42,18 @@ export default function ProtectPage() {
             <div className="mt-2 flex flex-wrap gap-2">
               {FEEDS.map((f) => (
                 <button key={f.key} disabled={f.status !== "LIVE"} onClick={() => setFeedKey(f.key)}
-                  className={`rounded-full px-3 py-1 text-sm ring-1 disabled:cursor-not-allowed disabled:opacity-50 ${feedKey === f.key ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>
+                  aria-pressed={feedKey === f.key} className={`rounded-full px-3 py-1 text-sm ring-1 disabled:cursor-not-allowed disabled:opacity-50 ${feedKey === f.key ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>
                   {f.label}{f.status !== "LIVE" ? " (roadmap)" : ""}
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-sm text-stone-600">Pyth price now: <span className="font-medium tabular-nums">{price ? fmtPrice(price.price, price.expo) : "…"}</span></p>
+            <p className="mt-2 text-sm text-stone-600">Pyth price now: <PriceText price={price} error={priceErr} /></p>
           </li>
           <li className="rounded-xl border border-stone-200 bg-white p-4">
             <p className="text-sm font-semibold">2 · When does it hurt you?</p>
             <div className="mt-2 flex gap-2">
               {(["falls", "rises"] as const).map((h) => (
-                <button key={h} onClick={() => setHurtsWhen(h)} className={`rounded-lg px-3 py-1.5 text-sm ring-1 ${hurtsWhen === h ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>
+                <button key={h} onClick={() => setHurtsWhen(h)} aria-pressed={hurtsWhen === h} className={`rounded-lg px-3 py-1.5 text-sm ring-1 ${hurtsWhen === h ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>
                   When the price {h}
                 </button>
               ))}
