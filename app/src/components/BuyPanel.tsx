@@ -11,6 +11,7 @@ export function BuyPanel({ m, defaultAmount = 10, onBought }: { m: CoverMarket; 
   const [quote, setQuote] = useState<Quote | null>(null);
   const [usdc, setUsdc] = useState<bigint | null>(null);
   const [status, setStatus] = useState<{ kind: "idle" | "quoting" | "signing" | "sending" | "done" | "error"; msg?: string; sig?: string; quoted?: bigint; received?: bigint }>({ kind: "idle" });
+  const [receipt, setReceipt] = useState<{ sig: string; quoted: bigint; received: bigint } | null>(null);
   const p = pdasFromMarket(m.pmMarket);
   const raw = (() => { const v = Number(amount); return Number.isFinite(v) && v > 0 ? BigInt(Math.round(v * 1e6)) : 0n; })();
 
@@ -46,7 +47,8 @@ export function BuyPanel({ m, defaultAmount = 10, onBought }: { m: CoverMarket; 
       const conf = await connection.confirmTransaction({ signature: sig, blockhash, lastValidBlockHeight }, "confirmed");
       if (conf.value.err) throw new Error(`Transaction failed on-chain: ${JSON.stringify(conf.value.err)} (${sig})`);
       const received = (await tokenBalance(connection, yesAta)) - yesBefore;
-      setStatus({ kind: "done", sig, quoted: quote.yesOutRaw, received });
+      setReceipt({ sig, quoted: quote.yesOutRaw, received });
+      setStatus({ kind: "done", sig });
       onBought?.(sig);
     } catch (e) {
       setStatus({ kind: "error", msg: e instanceof Error ? e.message : String(e) });
@@ -77,11 +79,11 @@ export function BuyPanel({ m, defaultAmount = 10, onBought }: { m: CoverMarket; 
         className="w-full rounded-lg bg-canopy-600 px-4 py-2.5 font-medium text-white hover:bg-canopy-700 disabled:cursor-not-allowed disabled:opacity-50">
         {status.kind === "signing" ? "Approve in wallet…" : status.kind === "sending" ? "Confirming on devnet…" : "Buy cover"}
       </button>
-      {status.kind === "done" && status.sig && (
+      {receipt && (
         <div className="rounded-lg bg-canopy-50 p-3 text-sm text-canopy-700 ring-1 ring-canopy-600/20">
           <p className="font-medium">Cover bought.</p>
-          <p className="tabular-nums">Quoted {fmtUsdc(status.quoted ?? 0n)} YES · received {fmtUsdc(status.received ?? 0n)} YES</p>
-          <a className="underline" href={explorerTx(status.sig)} target="_blank" rel="noreferrer">View transaction {status.sig.slice(0, 8)}…</a>
+          <p className="tabular-nums">Quoted {fmtUsdc(receipt.quoted)} YES · received {fmtUsdc(receipt.received)} YES</p>
+          <a className="underline" href={explorerTx(receipt.sig)} target="_blank" rel="noreferrer">View transaction {receipt.sig.slice(0, 8)}…</a>
         </div>
       )}
       {status.kind === "error" && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{status.msg}</p>}
