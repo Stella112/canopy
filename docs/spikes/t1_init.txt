@@ -1,0 +1,14 @@
+2026-12-07T16:14:16.918Z admin 8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg SOL 0.699177675
+2026-12-07T16:14:18.133Z initialize_config: 2ULHcZhY7anMfhixEGepxUi4KDSJzoLZtiVKxeU3sL3xoEMPt6LYx4vJvjKFayVLrN5NtgXMzV28rSUzfffFbRPw
+2026-12-07T16:14:18.941Z test-USDC mint created 2sLHgXTt89g94NwZQfwMEpUJ2Q7uLESqiD1tim6wjk9X (mint authority = admin)
+2026-12-07T16:14:19.870Z funded cover_authority 2tnchiVFJpi7Uq6nHPZuoHJNEiX4V8k8BrePJYc3p42t to 0.25 SOL LH6WhynNpYCgrrR7aLGzSFqijjPJyYuUtCgJy7ynE3sYT9YheRGRpMk2Ns7JqAQeQhXrJejZGLFYtVXLym75KxG
+{
+  "_source": "docs/FACTS.md (A1, E5) and docs/spikes/S4.md",
+  "cluster": "devnet",
+  "pmAmmProgram": "8V872cTKfH1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj",
+  "coverProgram": "9rzc1Lizcmf3a7x3hrVR41ARvCbmCN3XeWNdZQEv1U29",
+  "pythReceiver": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+  "metaplexTokenMetadata": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
+  "collateralMint": "2sLHgXTt89g94NwZQfwMEpUJ2Q7uLESqiD1tim6wjk9X",
+  "collateralLabel": "Canopy test-USDC (devnet, no value)"
+}

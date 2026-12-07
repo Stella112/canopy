@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canopy-50: #effaf3;
+  --color-canopy-100: #d8f3e1;
+  --color-canopy-600: #16794a;
+  --color-canopy-700: #0f5f3a;
+  --color-canopy-900: #0b3a25;
+}
+
+body { @apply bg-stone-50 text-stone-900 antialiased; }
