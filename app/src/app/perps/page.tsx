@@ -6,6 +6,7 @@ import { Badge } from "@/components/Badge";
 import { BuyPanel } from "@/components/BuyPanel";
 import { CoverDisclosure, GuardDisclosure } from "@/components/Disclosures";
 import { GuardLink } from "@/components/GuardLink";
+import { PayoffChart } from "@/components/PayoffChart";
 import { PriceText } from "@/components/PriceText";
 import { countdown, useCoverMarkets, useNow, usePythPriceStatus } from "@/components/useCanopy";
 import { FEEDS, comparatorWord, fmtPrice, toNum } from "@/lib/canopy";
@@ -117,6 +118,13 @@ export default function PerpsPage() {
             </div>
           )}
         </div>
+
+        {rec && price != null && (
+          <div className="rounded-xl border border-stone-200 bg-white p-4">
+            <PayoffChart m={rec} side={side} size={Number(size)} entry={Number(entry) > 0 ? Number(entry) : price} liq={liqNum} spot={price} />
+            {!(Number(entry) > 0) && <p className="mt-1 text-xs text-stone-500">No entry price entered — using today&apos;s Pyth price as the entry.</p>}
+          </div>
+        )}
 
         <div className="space-y-3 rounded-xl border border-stone-200 bg-white p-4">
           <div className="flex items-center gap-2"><h2 className="font-semibold">3 · Guard alert</h2><Badge kind="LIVE (devnet)" /></div>
