@@ -47,11 +47,11 @@ Seeded from CLAUDE.md §5 on Mon 7 Dec 2026 15:00 WAT.
 | # | Fact | Status | Evidence | Verified at |
 |---|---|---|---|---|
 | X1 | Blocks US, Canada, UK; no KYC; waitlist dropped Jul 2026 (one source); commodity perps incl. gold & WTI (Jul snapshot); Solflare Perps runs on Phoenix | [R] | — | — |
-| X2 | Live market list | [V] | — | — |
-| X3 | SDK name/repo; read market data and positions without signing | [V] | — | — |
-| X4 | SDK needs access code? | [V] | — | — |
+| X2 | 115 active perp markets incl. SOL, BTC, WTIOIL, GOLD, EURUSD (pubkeys in S3 §2); mainnet only | [✓] | `GET perp-api.phoenix.trade/v1/view/exchange/markets` → s3_markets.json | Mon 16:25 |
+| X3 | SDK `@ellipsis-labs/rise` 0.13.0 (repo Ellipsis-Labs/rise-public); public HTTP `https://perp-api.phoenix.trade`; market stats + `/v1/trader/state/{authority}` readable without auth/signing | [✓] | rise README:221-222; src/api/*/client.ts; s3_phoenix_output.txt | Mon 16:25 |
+| X4 | Reads: no. Trading: exchange `gated: true`, wallet `whitelisted: false` → invite/whitelist needed (T5) | [✓] | `/v1/view/exchange/status`, `/v1/invite/check/{w}` | Mon 16:25 |
 | X5 | Delegated signing exists (T5 only) | [V] | — | — |
-| X6 | Sanctioned-jurisdiction list from Phoenix official terms | [V] | — | — |
+| X6 | Restricted: US, Canada, UK; Cuba, Iran, North Korea, Syria, Russia, Belarus, Crimea + non-govt-controlled Donetsk/Luhansk/Kherson/Zaporizhzhia; OFAC/EU/UK lists; no VPN | [✓] | phoenix.trade/terms-of-service §2.2–2.3, Last Updated Nov 23 2026 | Mon 16:35 |
 
 ## Tools
 

@@ -30,3 +30,10 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - **Not yet:** read inside a transaction (needs our program → combined with S4); oil has no devnet account (needs Pyth API key or drop).
 - **Next:** S3 Phoenix (read-only).
 - **Open for human:** Pyth API key or drop oil (D7); resolution-rule wording (D8); market opening price (D5).
+
+## Mon 7 Dec 2026 16:40 WAT — S3 Phoenix read-only: PASS
+- **Changed:** `docs/spikes/S3.md`, `s3_phoenix.sh` + outputs, SPEC D9, FACTS X2–X4, X6.
+- **Evidence:** `perp-api.phoenix.trade` public routes (paths from `@ellipsis-labs/rise` 0.13.0 source): 115 active markets; SOL mark 61.02; WTIOIL mark 83.25; `/v1/trader/state/{wallet}` readable without signing; exchange `gated: true`, our wallet not whitelisted.
+- **Geo:** list copied from phoenix.trade/terms-of-service §2.2 (Last Updated Nov 23 2026).
+- **Next:** S4 + Path A + in-tx Pyth read (one throwaway Anchor program), then S5.
+- **Open for human:** D5 opening price, D7 oil (Pyth key or drop), D8 rule wording, D9 Ukraine-region blocking.

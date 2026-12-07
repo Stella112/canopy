@@ -47,4 +47,10 @@ Draft, updated after each spike. Final version after S5, then wait for **GO T1**
 
 Push accounts keep only the latest update, so "first update after expiry" is unprovable. Proposed: resolve tx reads the feed account; accept only if `expiry ≤ publish_time ≤ expiry + window`, verification Full, `conf/price ≤ max_conf_ratio`; else UNRESOLVED and escalate. Keeper calls resolve immediately after expiry. 24/7 feeds (SOL, BTC) preferred for short demo markets; XAU and EUR/USD only resolve inside their trading hours.
 
-_Pending: S3 (Phoenix), S4 + Path A + in-tx Pyth read (one throwaway program), S5 (Telegram, wallet)._
+## D9. Phoenix (S3)
+
+- Read-only via public HTTP `https://perp-api.phoenix.trade` (routes from `@ellipsis-labs/rise` source; SDK not installed). Mainnet data, labelled **LIVE (mainnet data, read-only)**.
+- Protected Perps reads the user's Phoenix position by wallet address; falls back to user-entered position (labelled SIMULATED) when none exists.
+- Geo gate list = Phoenix terms §2.2 (S3 §4). Country header blocks US, CA, GB, CU, IR, KP, SY, RU, BY. **Occupied Ukrainian regions:** country-level header can't isolate them — proposal: block on region header if the host provides one (verify in deployment docs), else block all of UA for position-opening flows. Needs human decision. Applies only to position-opening flows (T5), which are gated by Phoenix whitelist anyway.
+
+_Pending: S4 + Path A + in-tx Pyth read (one throwaway program), S5 (Telegram, wallet)._
