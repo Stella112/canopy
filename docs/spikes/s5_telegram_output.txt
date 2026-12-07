@@ -1,0 +1,3 @@
+﻿2026-12-07T16:04:21.731Z getMe: {"id":9263332449,"is_bot":true,"username":"canopysolbot"}
+2026-12-07T16:04:22.020Z getUpdates: 0 updates, 0 /start
+NO_START: send /start to @canopysolbot in Telegram, then re-run.

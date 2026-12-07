@@ -1,0 +1,58 @@
+2026-12-07T16:14:43.472Z spot 60.91000100 (expo -8, publish 1796660060) → strike 60.91000100 raw 6091000100, BELOW, expiry 2026-12-07T16:20:13.000Z
+2026-12-07T16:14:44.540Z create_cover_market: 3d1epAm7sDoSNJFkFFVkz2xdVj4BwmhTJuyTVpKRKmzVFAiMpnRETbhNw1oyn99tcoWFvSFBsPeKEkA74xjMiCZD
+   | Program log: COVER created: market=FL1keQpHop2tqhcWvTVyLGcTAKQkBU1mS5UbbNxm3xgE feed=[239, 13, 139, 111, 218, 44, 235, 164, 29, 161, 93, 64, 149, 209, 218, 57, 42, 13, 47, 142, 208, 198, 199, 188, 15, 76, 250, 200, 194, 128, 181, 109] cmp=0 strike=6091000100 expo=-8 expiry=1796660413 window=300 max_conf_bps=50
+2026-12-07T16:14:46.592Z deposit_liquidity 200 test-USDC (Canopy seed liquidity): G1D5rXbm9J3yD3EkwaD7BpKaRxcJjGac4bU9KeJASQ4aM2E8vDP1TBNcB2bBgCpfJqLAwzi47NXWSzd3b82k7ed
+MARKET {"market":"FL1keQpHop2tqhcWvTVyLGcTAKQkBU1mS5UbbNxm3xgE","coverMarket":"FBNGit6AdCasCPjxfPW6jDdn17LAAebmqyiokBBCJCTU","feed":"SOL","cmp":"BELOW","strike":"6091000100","expo":-8,"endTs":1796660413,"createSig":"3d1epAm7sDoSNJFkFFVkz2xdVj4BwmhTJuyTVpKRKmzVFAiMpnRETbhNw1oyn99tcoWFvSFBsPeKEkA74xjMiCZD","seedSig":"G1D5rXbm9J3yD3EkwaD7BpKaRxcJjGac4bU9KeJASQ4aM2E8vDP1TBNcB2bBgCpfJqLAwzi47NXWSzd3b82k7ed"}
+2026-12-07T16:14:46.669Z QUOTE: pay 10 test-USDC → 19.691017 YES (pays $1 each if SOL < strike at expiry); premium 0.5078 per $1 payout
+2026-12-07T16:14:47.454Z BUY 5YChgSLEMrwAFLvkvh1hMGHz2zV5ZU8mrnDHvKTpDU8R61iZUGkTLqCwYdkrejTaq3tesvM6SksgsgNhxzNCbkTw → received 19.691017 YES (quote 19.691017)
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 1000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 2000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 4000ms delay...
+2026-12-07T16:14:55.200Z waiting… expiry 1796660413, now 1796660095
+2026-12-07T16:15:10.333Z waiting… expiry 1796660413, now 1796660110
+2026-12-07T16:15:25.448Z waiting… expiry 1796660413, now 1796660125
+2026-12-07T16:15:40.564Z waiting… expiry 1796660413, now 1796660140
+2026-12-07T16:15:55.678Z waiting… expiry 1796660413, now 1796660155
+2026-12-07T16:16:10.794Z waiting… expiry 1796660413, now 1796660170
+2026-12-07T16:16:25.924Z waiting… expiry 1796660413, now 1796660185
+2026-12-07T16:16:41.046Z waiting… expiry 1796660413, now 1796660201
+2026-12-07T16:16:56.162Z waiting… expiry 1796660413, now 1796660216
+2026-12-07T16:17:11.275Z waiting… expiry 1796660413, now 1796660231
+2026-12-07T16:17:26.387Z waiting… expiry 1796660413, now 1796660246
+2026-12-07T16:17:41.500Z waiting… expiry 1796660413, now 1796660261
+2026-12-07T16:17:56.615Z waiting… expiry 1796660413, now 1796660276
+2026-12-07T16:18:11.741Z waiting… expiry 1796660413, now 1796660291
+2026-12-07T16:18:26.854Z waiting… expiry 1796660413, now 1796660306
+2026-12-07T16:18:41.969Z waiting… expiry 1796660413, now 1796660321
+2026-12-07T16:18:57.080Z waiting… expiry 1796660413, now 1796660337
+2026-12-07T16:19:12.192Z waiting… expiry 1796660413, now 1796660352
+2026-12-07T16:19:27.309Z waiting… expiry 1796660413, now 1796660367
+2026-12-07T16:19:42.421Z waiting… expiry 1796660413, now 1796660382
+2026-12-07T16:19:57.532Z waiting… expiry 1796660413, now 1796660397
+2026-12-07T16:20:12.642Z waiting… expiry 1796660413, now 1796660412
+2026-12-07T16:20:28.584Z resolve SOL BELOW 60.91000100: 2AxzKPjdo7nAt8AWCUchkxfuCcZ8McM4dtQBEdYaH2hrYJZphKY12qivzmVE7KxFZ6y5DDupoi4pcJBLffNpdrNm
+   | Program log: Market 1796660083472 resolved: winning_side=Yes
+   | Program log: COVER resolved from Pyth: price=6086546595 conf=1047855 expo=-8 publish_time=1796660423 expiry=1796660413 strike=6091000100 cmp=0 -> YES
+2026-12-07T16:20:28.618Z waiting… expiry 1796660413, now 1796660428
+2026-12-07T16:20:43.734Z market RESOLVED: YES won; Pyth price 6086546595 (expo -8) publish_time 1796660423 vs strike 6091000100
+2026-12-07T16:20:44.582Z buyer claim_winnings: 3kE3Xv1UbCzaJ4Y4xLt6N7eLkULJwUXTWHMmtC8E9oeLjA5GDDHihN22gJue8mXxhY8nYTyba3CKpnLnu7bJe92K → +19.691017 test-USDC
+2026-12-07T16:20:45.554Z Canopy seed-LP claim_winnings (tokens in admin wallet only; LP pool withdrawal not included): 4V3jXgqsQuWW6cdxj8aRKWdrK51KKntXoef1Wiw8JmYAqeuk4wAh9nkcRaeLvSB4ncpQHWx6N55NGGsWtHPQv8A7 → +0.000001 test-USDC
+DEMO {
+  "market": "FL1keQpHop2tqhcWvTVyLGcTAKQkBU1mS5UbbNxm3xgE",
+  "strike": "6091000100",
+  "expo": -8,
+  "endTs": 1796660413,
+  "quotedYes": "19691017",
+  "receivedYes": "19691017",
+  "sigs": {
+    "create": "3d1epAm7sDoSNJFkFFVkz2xdVj4BwmhTJuyTVpKRKmzVFAiMpnRETbhNw1oyn99tcoWFvSFBsPeKEkA74xjMiCZD",
+    "seed": "G1D5rXbm9J3yD3EkwaD7BpKaRxcJjGac4bU9KeJASQ4aM2E8vDP1TBNcB2bBgCpfJqLAwzi47NXWSzd3b82k7ed",
+    "buy": "5YChgSLEMrwAFLvkvh1hMGHz2zV5ZU8mrnDHvKTpDU8R61iZUGkTLqCwYdkrejTaq3tesvM6SksgsgNhxzNCbkTw",
+    "yesWon": true,
+    "resolve": "2AxzKPjdo7nAt8AWCUchkxfuCcZ8McM4dtQBEdYaH2hrYJZphKY12qivzmVE7KxFZ6y5DDupoi4pcJBLffNpdrNm",
+    "buyerClaim": "3kE3Xv1UbCzaJ4Y4xLt6N7eLkULJwUXTWHMmtC8E9oeLjA5GDDHihN22gJue8mXxhY8nYTyba3CKpnLnu7bJe92K",
+    "lpClaim": "4V3jXgqsQuWW6cdxj8aRKWdrK51KKntXoef1Wiw8JmYAqeuk4wAh9nkcRaeLvSB4ncpQHWx6N55NGGsWtHPQv8A7"
+  }
+}
+DEMO_EXIT=0

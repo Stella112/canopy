@@ -51,3 +51,15 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - **Side effects:** VPS 6 GB swapfile `/canopy-swapfile` (non-persistent); C: filled during a WSL platform-tools download → WSL root read-only until `wsl --shutdown`.
 - **Next:** S5 (Telegram bot + wallet connect), then final SPEC summary and wait for GO T1.
 - **Open for human:** Telegram bot token (S5); D5 opening price; D7 oil; D8 rule wording; D9 Ukraine regions; bounty brief text.
+
+## Mon 7 Dec 2026 17:30 WAT — T1 Core Cover: built, deployed, end-to-end PASS on devnet (browser buy pending human wallet test)
+- **Go-ahead:** human said "continue building" after S4; treated as GO T1. Defaults used, pending sign-off: D5 open at 50%, D8 rule as drafted.
+- **Program:** `canopy_cover` `9rzc1Lizcmf3a7x3hrVR41ARvCbmCN3XeWNdZQEv1U29` (SBPF v3, built+deployed from VPS, deploy sig `eNXch1jo…`). Rule stored on-chain per market; `resolve` permissionless and decided by the program; `mark_unresolved` after window; `admin_resolve` only for UNRESOLVED.
+- **Tests:** `cargo test -p canopy_cover --lib` → 10 passed (below/above, equality→NO, stale/too-early, window edges, too-late, low confidence, partial verification, non-positive price, unresolved flag, comparator decoding).
+- **Init:** config `2ULHcZhY…`; test-USDC mint `2sLHgXTt89g94NwZQfwMEpUJ2Q7uLESqiD1tim6wjk9X`; cover_authority PDA `2tnchiVF…` funded.
+- **Demo run (scripts/demo-run.mjs, log docs/spikes/t1_demo_run.txt):** create `3d1epAm7…`, seed 200 `G1D5rXbm…`, buy 10 → quote 19.691017 YES = received 19.691017 (`5YChgSLE…`), resolve from Pyth 60.865 < 60.91 → YES (`2AxzKPjd…`), buyer claim +19.691017 (`3kE3Xv1U…`).
+- **Markets live (24h, seeded 300 each):** SOL<58.85, BTC<46312.62, XAU<3719.96, EUR/USD<1.08171 (docs/spikes/t1_markets_24h.txt). Risk: devnet XAU/EUR push feeds were ~47 min stale at creation → may end UNRESOLVED (escalated, not silently priced).
+- **App:** /explore (config-driven feeds, LIVE/ROADMAP labels, on-chain markets), /market/[address] (rule text, live Pyth, AMM-simulated quote, buy, claim), /portfolio, /protect (3-step flow), disclosures. Local RPC = Helius devnet (verified genesis = public devnet).
+- **Not yet shown:** a browser-wallet buy with the on-screen premium = AMM quote (needs human's Phantom on Devnet). "Quote vs repo test vectors": not applicable as built — the quote is a simulation of the exact tx against the live pm-AMM; evidence is quote == received in every run.
+- **Open for human:** Telegram /start (S5), wallet test, D5/D8 sign-off, D7 oil, D9 Ukraine regions, bounty brief.
+

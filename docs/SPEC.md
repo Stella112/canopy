@@ -29,7 +29,7 @@ Draft, updated after each spike. Final version after S5, then wait for **GO T1**
 
 **Decision:** T1 uses **A**. B stays as the documented fallback. Build note: new devnet deploys must be **SBPF v3** (SIMD-0500 active on devnet) — build with `cargo-build-sbf --arch v3 --tools-version v1.54` (S4 §2). Builds/deploys run on the human's VPS (approved).
 
-## D5. Market opening price
+## D5. Market opening price — DEFAULT IN USE: 5000 bps (50%), pending human sign-off
 
 - `initialize_market` takes `initial_price_bps`. **Open question for the human:** which probability to open each cover market at (e.g., a stated model estimate, or 50% for the near-spot demo market). The opening price is visible in the UI.
 
@@ -43,7 +43,7 @@ Draft, updated after each spike. Final version after S5, then wait for **GO T1**
 - **Oil:** no devnet push account. Options for the human: (a) get a Pyth API key → we post Brent (24/7 index) updates ourselves; (b) drop oil from LIVE scope, keep the fuel story with an oil market labelled ROADMAP. Undecided.
 - Read inside a transaction **proven in S4** (`read_price`, sig `5iiH8bcT…`; `pyth-solana-receiver-sdk` 2.0.0, SOL/USD push account).
 
-## D8. Resolution rule wording — NEEDS HUMAN SIGN-OFF
+## D8. Resolution rule wording — IMPLEMENTED AS DRAFTED (programs/canopy_cover/src/rule.rs), pending human sign-off; equality pays NO
 
 Push accounts keep only the latest update, so "first update after expiry" is unprovable. Proposed: resolve tx reads the feed account; accept only if `expiry ≤ publish_time ≤ expiry + window`, verification Full, `conf/price ≤ max_conf_ratio`; else UNRESOLVED and escalate. Keeper calls resolve immediately after expiry. 24/7 feeds (SOL, BTC) preferred for short demo markets; XAU and EUR/USD only resolve inside their trading hours.
 
