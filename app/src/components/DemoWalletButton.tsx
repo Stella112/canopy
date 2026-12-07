@@ -15,7 +15,7 @@ export function DemoWalletButton({ className = "", label = "Try instantly with a
     asked.current = false;
     setMsg("Funding your demo wallet…");
     fetch("/api/faucet", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: publicKey.toBase58(), sol: true }) })
-      .then(async (r) => { const j = await r.json(); setMsg(r.ok || r.status === 409 ? "Demo wallet ready: test-USDC and devnet SOL added. Devnet only, stored in this browser." : (j.error ?? `Faucet error ${r.status}`)); })
+      .then(async (r) => { const j = await r.json(); if (r.ok) window.dispatchEvent(new Event("canopy:funded")); setMsg(r.ok || r.status === 409 ? "Demo wallet ready: test-USDC and devnet SOL added. Devnet only, stored in this browser." : (j.error ?? `Faucet error ${r.status}`)); })
       .catch((e) => setMsg(`Faucet error: ${e instanceof Error ? e.message : String(e)}`));
   }, [isDemo, publicKey]);
 

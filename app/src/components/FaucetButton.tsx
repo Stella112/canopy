@@ -15,7 +15,7 @@ export function FaucetButton({ onDone }: { onDone?: () => void }) {
       const j = await r.json();
       if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
       setS({ sig: j.sig, amount: j.amount });
-      onDone?.();
+      onDone?.(); window.dispatchEvent(new Event("canopy:funded"));
     } catch (e) { setS({ err: e instanceof Error ? e.message : String(e) }); }
   }
   return (

@@ -19,6 +19,12 @@ export function BuyPanel({ m, defaultAmount = 10, onBought }: { m: CoverMarket; 
   const raw = (() => { const v = Number(amount); return Number.isFinite(v) && v > 0 ? BigInt(Math.round(v * 1e6)) : 0n; })();
 
   useEffect(() => {
+    const bump = () => { setRefresh((n) => n + 1); setStatus({ kind: "idle" }); };
+    window.addEventListener("canopy:funded", bump);
+    return () => window.removeEventListener("canopy:funded", bump);
+  }, []);
+
+  useEffect(() => {
     if (!publicKey) return;
     tokenBalance(connection, userAtas(publicKey, p).collateral).then(setUsdc).catch(() => setUsdc(null));
   }, [connection, publicKey, status.kind, refresh]); // eslint-disable-line react-hooks/exhaustive-deps

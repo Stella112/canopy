@@ -5,7 +5,8 @@ import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { Badge } from "@/components/Badge";
 import { DemoWalletButton } from "@/components/DemoWalletButton";
 import { countdown } from "@/components/useCanopy";
-import { buildBuyYesTx, explorerTx, fmtPrice, fmtUsdc, pdasFromMarket, quoteBuyYes, type CoverMarket, type Quote } from "@/lib/canopy";
+import { PublicKey } from "@solana/web3.js";
+import { CFG, buildBuyYesTx, explorerTx, fmtPrice, fmtUsdc, pdasFromMarket, quoteBuyYes, type CoverMarket, type Quote } from "@/lib/canopy";
 import { payoutBands } from "@/lib/ladder";
 
 /**
@@ -25,17 +26,20 @@ export function LadderPanel({ rungs, comparator, now }: { rungs: CoverMarket[]; 
 
   useEffect(() => {
     setQuotes(null);
-    if (!publicKey || perRung < 1_000n) return;
+    if (perRung < 1_000n) return;
     const t = setTimeout(async () => {
       setState({ kind: "quoting" });
       try {
         const qs: Quote[] = [];
-        for (const r of rungs) qs.push(await quoteBuyYes(connection, publicKey, pdasFromMarket(r.pmMarket), perRung));
+        // Quote from Canopy's quote wallet (funded with test-USDC) so quotes work before your wallet is funded;
+        // the AMM state is the same for any buyer, and the buy still enforces minOut on-chain.
+        const qw = new PublicKey(CFG.quoteWallet);
+        for (const r of rungs) qs.push(await quoteBuyYes(connection, qw, pdasFromMarket(r.pmMarket), perRung));
         setQuotes(qs); setState({ kind: "idle" });
       } catch (e) { setState({ kind: "error", msg: e instanceof Error ? e.message : String(e) }); }
     }, 400);
     return () => clearTimeout(t);
-  }, [connection, publicKey, perRung, key]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [connection, perRung, key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const bands = useMemo(() => (quotes ? payoutBands(rungs, quotes.map((q) => q.yesOutRaw), comparator) : null), [quotes, rungs, comparator]);
 
