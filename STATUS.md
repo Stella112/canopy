@@ -78,3 +78,15 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - **Tests:** pool math 12/12 (VPS `cargo test -p canopy_pool --lib`).
 - **Open for acceptance:** "share link opens on another device" needs a public URL — will be shown once the Vercel deploy exists (T6, human creates project).
 - **Next:** T3 Guard / Lock / Protected Perps.
+
+## Mon 7 Dec 2026 22:20 WAT — T3 Guard / Lock / Protected Perps / Find: built; S6 FAIL (discovery → ROADMAP)
+- **Spec:** adopted the updated CLAUDE.md pasted by the human (S6, DFlow/World discovery, new non-goal) — commit `000a1a9`.
+- **S6:** FAIL. DFlow docs no longer document prediction markets (dev host NXDOMAIN, prod 403). World has a documented API but every call needs an `x-api-key` (no key → 403; keys take 2–5 days). Evidence `docs/spikes/S6.md`, `s6_output.txt`. Per §7: discovery = ROADMAP panel on Explore; World = link only.
+- **Guard (LIVE devnet):** `keeper/guard.mjs` (monitor only, no keypair) + SQLite chat map + Telegram deep links. Real alerts delivered (`docs/spikes/t3_guard_alerts.txt`): msg 6 price NEAR (SOL 59.65 vs liq 57, 4.44% < 5%), msg 7 market expiring in 10 min, msg 8 expired, msg 9 **settled YES at 59.5118 (Pyth)** — VPS resolver tx `5E9C6gbD3LWGnptbZgXtm6RWYsXYnA8W6aeXMgYYzZBXXuK1ZyEtwmaVb6FaEAcFFnfXzDgVcLTm8Bbh3hn7Zq8y`. Tests: `node --test tests/guard.test.mjs` 7/7.
+- **Lock (Phoenix data LIVE mainnet read-only; orders ROADMAP):** `/lock` hedge calculator from Phoenix mark price, max leverage, taker fee (e.g. $1000 × 50% on WTIOIL @ 81.1 → LONG 6.1652, margin $250 at 2×, fee $0.18). Link-out to `www.phoenix.trade/<SYMBOL>` behind geo gate.
+- **Geo gate:** `/api/geo` (Vercel `x-vercel-ip-country`) + attestation. curl: US/GB/UA blocked, NG/DE allowed, no header → attestation only.
+- **Protected Perps:** `/perps` reads Phoenix positions by wallet (read-only; our wallets are uninitialized there) or user entry (SIMULATED). Liq 57 long → recommends SOL < 58.852 (LIVE devnet) with BuyPanel live AMM quote; Guard link built (`p_SOL_L_57_500`).
+- **Find protection:** `/find` maps risk → open Canopy market / "Canopy can create one" (ROADMAP self-serve) / honest "not yet" (inflation, NGN), plus Lock hedge link.
+- **Open for acceptance:** the Perps quote needs a connected devnet wallet on screen (human to view `/perps`). Share link on another device (T2) waits for Vercel.
+- **Running processes:** Guard keeper locally (background); resolver keeper on the VPS (`resolver_t3.log`, public RPC).
+- **Next:** T4 polish, then T6 submission pack.

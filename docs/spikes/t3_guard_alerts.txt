@@ -1,0 +1,13 @@
+# T3 Guard alerts — keeper/guard.mjs log (local, Helius devnet RPC) + VPS resolver lines. Chat = TELEGRAM_CHAT_ID (owner).
+# Watches: p_SOL_L_57_500 (price), m_AVubmhL6… (24h market, quiet: OPEN), m_7SwAET6G… (15-min market created 21:00Z, sig HYpaB9hg…, seed 5nZNLHeX…)
+2026-12-07T20:59:45.489Z guard keeper (monitor only) loop; rpc devnet.helius-rpc.com; 2 watches
+2026-12-07T20:59:58.013Z sent message 6 to chat 1742494641: ⚠️ Guard: price is close to your liquidation price
+loop error: fetch failed
+2026-12-07T21:05:20.167Z sent message 7 to chat 1742494641: ⏳ Guard: SOL / USD: pays if below 59.5219 expires in 10 min.
+loop error: fetch failed
+2026-12-07T21:15:15.905Z sent message 8 to chat 1742494641: ⌛ Guard: SOL / USD: pays if below 59.5219 has expired and is waiting for its Pyth settlement price.
+2026-12-07T21:15:50.826Z sent message 9 to chat 1742494641: 🔔 Guard: SOL / USD: pays if below 59.5219 settled YES at 59.5118 (Pyth). YES holders can claim: http://localhost:3000/market/7SwAET6GsC2NntCi4HZ2vQVzwY8kM3j3S6fm7As9ebX7
+2026-12-07T21:15:46.247Z resolve SOL BELOW 59.52188446: 5E9C6gbD3LWGnptbZgXtm6RWYsXYnA8W6aeXMgYYzZBXXuK1ZyEtwmaVb6FaEAcFFnfXzDgVcLTm8Bbh3hn7Zq8y
+   | Program log: Market 1796677215125 resolved: winning_side=Yes
+   | Program log: COVER resolved from Pyth: price=5951182422 conf=1402758 expo=-8 publish_time=1796678142 expiry=1796678115 strike=5952188446 cmp=0 -> YES
+

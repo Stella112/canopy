@@ -65,4 +65,9 @@ Push accounts keep only the latest update, so "first update after expiry" is unp
 - **Protected Perps** reads Phoenix positions by wallet (mainnet, read-only) or takes user entry (SIMULATED). Recommends the OPEN cover on the same feed (long → BELOW, short → ABOVE) with strike closest to the liquidation price; premium = live AMM quote via BuyPanel.
 - **Geo gate** on the Phoenix link-out: server `/api/geo` + attestation checkbox. Blocks US, CA, GB, CU, IR, KP, SY, RU, BY and **all of UA** (conservative default for D9 — human may narrow to regions).
 
+## D12. Existing-market discovery (S6)
+
+- S6 FAIL → DFlow discovery and DFlow buy are ROADMAP; World is links only (`https://world.xyz`). World data integration is possible later with an API key (documented API, its own wider restricted-country list — must be geo-blocked if integrated).
+- Find protection uses only verified Canopy feeds and markets; it never claims an outside market exists.
+
 _S5 passed (Telegram message + browser-signed devnet tx)._
