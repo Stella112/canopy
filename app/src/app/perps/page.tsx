@@ -133,7 +133,7 @@ export default function PerpsPage() {
         </div>
       </section>
       <aside className="space-y-4 md:col-span-2">
-        {rec && <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"><h2 className="mb-3 font-semibold">Buy this cover</h2><BuyPanel m={rec} /></div>}
+        {rec && <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"><h2 className="mb-3 font-semibold">Buy this cover</h2><BuyPanel key={rec.address.toBase58()} m={rec} /></div>}
         <CoverDisclosure />
         <GuardDisclosure />
       </aside>

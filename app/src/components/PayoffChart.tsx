@@ -47,6 +47,14 @@ export function PayoffChart({ m, side, size, entry, liq, spot }: { m: CoverMarke
   const h = hover != null ? pts[hover] : null;
   const keyRows = input ? [["Today (Pyth)", spot], ["Cover strike", strike], ...(liq ? [["Liquidation", liq]] : []), ["Entry", entry]] as [string, number][] : [];
 
+  // Vertical markers; ones closer than 28px share one label (e.g. "now / entry") so labels never collide.
+  const short: Record<string, string> = { "Today (Pyth)": "now", "Cover strike": "strike", Liquidation: "liq", Entry: "entry" };
+  const markers: { x: number; text: string }[] = [];
+  for (const [label, v] of keyRows) {
+    const x = X(v), near = markers.find((mk) => Math.abs(mk.x - x) < 28);
+    if (near) near.text += ` / ${short[label]}`; else markers.push({ x, text: short[label] });
+  }
+
   return (
     <div className="space-y-3 text-sm">
       <div className="flex flex-wrap items-center gap-2"><h2 className="font-semibold">Result at expiry: with vs without cover</h2><Badge kind="YOUR INPUT">your position numbers</Badge><Badge kind="LIVE (devnet)">cover quote</Badge></div>
@@ -70,9 +78,9 @@ export function PayoffChart({ m, side, size, entry, liq, spot }: { m: CoverMarke
                 <g key={v}><line x1={PAD.l} x2={W - PAD.r} y1={Y(v)} y2={Y(v)} stroke={v === 0 ? "#a8a29e" : "#e7e5e4"} strokeWidth="1" />
                   <text x={PAD.l - 6} y={Y(v) + 4} textAnchor="end" fontSize="11" fill="#57534e">{usd(Math.round(v))}</text></g>
               ))}
-              {keyRows.map(([label, v]) => (
-                <g key={label}><line x1={X(v)} x2={X(v)} y1={PAD.t} y2={H - PAD.b} stroke="#d6d3d1" strokeDasharray="2 3" />
-                  <text x={X(v)} y={H - 8} textAnchor="middle" fontSize="10" fill="#57534e">{label === "Today (Pyth)" ? "now" : label === "Cover strike" ? "strike" : label === "Liquidation" ? "liq" : "entry"}</text></g>
+              {markers.map(({ x, text }) => (
+                <g key={text}><line x1={x} x2={x} y1={PAD.t} y2={H - PAD.b} stroke="#d6d3d1" strokeDasharray="2 3" />
+                  <text x={x} y={H - 8} textAnchor="middle" fontSize="10" fill="#57534e">{text}</text></g>
               ))}
               <path d={path("without")} fill="none" stroke={C_WITHOUT} strokeWidth="2" strokeDasharray="6 4" />
               <path d={path("withCover")} fill="none" stroke={C_WITH} strokeWidth="2" />
