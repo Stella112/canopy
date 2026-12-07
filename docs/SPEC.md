@@ -19,15 +19,15 @@ Draft, updated after each spike. Final version after S5, then wait for **GO T1**
 - Displayed premium = **`simulateTransaction` of that exact tx** (the AMM's own result). Send with `min_out` = 99% of the quoted swap leg; show quote and executed amounts.
 - S1 evidence: pay 10 → quote 19.395940 YES, received 19.394145 YES.
 
-## D4. Settlement path — PROVISIONAL
+## D4. Settlement path — DECIDED: Path A (proven in S4)
 
 | Path | Status |
 |---|---|
 | **B** (keeper reads Pyth, wallet authority signs `resolve_market`) | **Proven mechanically in S1** (wallet authority resolved; sig `2jonEoCB…`). Needs the Pyth read (S2). Disclosure: "oracle-driven, keeper-resolved". |
-| **A** (`canopy_cover` PDA is market authority; resolves on-chain from `PriceUpdateV2` via CPI) | **Plausible, not proven.** Needs: CPI `initialize_market` with a system-owned PDA as authority+payer, then CPI `resolve_market` signed by that PDA, within 1.4M CU. Will be attempted together with S4 (same CPI work), time-boxed 45 min. |
+| **A** (`canopy_cover` PDA is market authority; resolves on-chain from `PriceUpdateV2` via CPI) | **Proven on devnet in S4**: PDA-authority `initialize_market` via CPI (`3vf5QK6m…`), `resolve_from_pyth` via CPI with window/Full/conf checks (`3xQtB7TQ…`), early resolve rejected (`OutsideResolutionWindow`). Disclosure: "resolved on-chain from Pyth by the Canopy program; a keeper only triggers the transaction". |
 | **C** (fork) | Not viable: deployed source unavailable. Off the table. |
 
-**Plan:** attempt A in S4. If A's CPI proof passes → T1 uses A. If not → T1 uses B with disclosure, and I report it.
+**Decision:** T1 uses **A**. B stays as the documented fallback. Build note: new devnet deploys must be **SBPF v3** (SIMD-0500 active on devnet) — build with `cargo-build-sbf --arch v3 --tools-version v1.54` (S4 §2). Builds/deploys run on the human's VPS (approved).
 
 ## D5. Market opening price
 
@@ -41,7 +41,7 @@ Draft, updated after each spike. Final version after S5, then wait for **GO T1**
 
 - Read Pyth **sponsored push-feed accounts on devnet** (shard 0), keyless: SOL/USD, BTC/USD, XAU/USD, EUR/USD. Verified fresh and Full (S2 §4).
 - **Oil:** no devnet push account. Options for the human: (a) get a Pyth API key → we post Brent (24/7 index) updates ourselves; (b) drop oil from LIVE scope, keep the fuel story with an oil market labelled ROADMAP. Undecided.
-- "Read inside a transaction" not yet proven → done in the combined on-chain spike (Path A + S4), using `pyth-solana-receiver-sdk` 2.0.0.
+- Read inside a transaction **proven in S4** (`read_price`, sig `5iiH8bcT…`; `pyth-solana-receiver-sdk` 2.0.0, SOL/USD push account).
 
 ## D8. Resolution rule wording — NEEDS HUMAN SIGN-OFF
 
@@ -53,4 +53,8 @@ Push accounts keep only the latest update, so "first update after expiry" is unp
 - Protected Perps reads the user's Phoenix position by wallet address; falls back to user-entered position (labelled SIMULATED) when none exists.
 - Geo gate list = Phoenix terms §2.2 (S3 §4). Country header blocks US, CA, GB, CU, IR, KP, SY, RU, BY. **Occupied Ukrainian regions:** country-level header can't isolate them — proposal: block on region header if the host provides one (verify in deployment docs), else block all of UA for position-opening flows. Needs human decision. Applies only to position-opening flows (T5), which are gated by Phoenix whitelist anyway.
 
-_Pending: S4 + Path A + in-tx Pyth read (one throwaway program), S5 (Telegram, wallet)._
+## D10. Pools (S4)
+
+- PDA-owned vault buying YES via CPI (`mint_pair` + `swap_yes_no`) and claiming via CPI proven on devnet (S4 §4). Non-zero PDA payout not yet observed (NO won in the spike) → covered by T2 tests.
+
+_Pending: S5 (Telegram, wallet)._

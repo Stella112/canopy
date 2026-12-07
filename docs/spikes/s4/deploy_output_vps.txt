@@ -1,0 +1,9 @@
+solana-cli 4.1.2 (src:182084b8; feat:c763ae0a, client:Agave)
+$ solana program deploy canopy_spike.so --program-id spike-program.json --keypair deployer.json --url devnet
+  Program 11111111111111111111111111111111 invoke [2]
+  Program 11111111111111111111111111111111 success
+  Detected sbpf_version required by the executable which are not enabled
+  Program BPFLoaderUpgradeab1e11111111111111111111111 failed: invalid account data for instruction
+
+deployer balance: 1.428385725 SOL
+Error: Dynamic program error: No default signer found, run "solana-keygen new -o /root/.config/solana/id.json" to create a new one

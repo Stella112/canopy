@@ -1,0 +1,13 @@
+
+real	0m5.728s
+user	0m3.169s
+sys	0m0.552s
+cargo build-sbf --tools-version v1.52 --manifest-path programs/canopy_spike/Cargo.toml
+   Compiling canopy_spike v0.1.0 (/root/canopy-build/s4/programs/canopy_spike)
+    Finished `release` profile [optimized] target(s) in 4.31s
+exit=0
+total 232
+drwxr-xr-x 2 root root   4096 Dec  7 16:01 .
+drwxr-xr-x 7 root root   4096 Dec  7 15:55 ..
+-rw------- 1 root root    231 Dec  7 15:53 canopy_spike-keypair.json
+-rwxr-xr-x 1 root root 221384 Dec  7 16:01 canopy_spike.so

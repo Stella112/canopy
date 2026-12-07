@@ -43,3 +43,11 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - **Evidence:** devnet deploy rejected for SBPF v0/v1/v2: "Detected sbpf_version required by the executable which are not enabled". Feature list says v1/v2 active. Buffers closed, SOL recovered (4.829).
 - **Disclosure:** active Solana CLI was switched 3.1.10 → 3.0.14 at 15:23 by anchor honouring pm-AMM's Anchor.toml pin during S1 builds (not approved). All S4 builds used it.
 - **Blocker:** need decision (see report). Path A, pool CPI, in-tx Pyth read all depend on deploying a program.
+
+## Mon 7 Dec 2026 16:40 WAT — S4 combined spike: PASS (built + deployed from VPS, approved "Build on VPS (B)")
+- **Root cause of earlier block:** devnet (Agave 4.5.0-rc.1) has SIMD-0500 active — SBPF v0/v1/v2 deploys disabled. Rebuilt `--arch v3` on the VPS.
+- **Evidence (devnet):** deploy `4cr7aCUp…` (program `65NZziF4…`); Pyth read in-tx `5iiH8bcT…`; PDA-authority create_market `3vf5QK6m…`; early resolve rejected (`OutsideResolutionWindow`); PDA vault buy `416AV9Z1…`; resolve_from_pyth `3xQtB7TQ…` (→ NO); vault claim `5USNtuHM…` (payout 0 since NO won). Full table in `docs/spikes/S4.md`.
+- **Decisions:** SPEC D4 → Path A; D7 in-tx read proven; D10 pools CPI proven.
+- **Side effects:** VPS 6 GB swapfile `/canopy-swapfile` (non-persistent); C: filled during a WSL platform-tools download → WSL root read-only until `wsl --shutdown`.
+- **Next:** S5 (Telegram bot + wallet connect), then final SPEC summary and wait for GO T1.
+- **Open for human:** Telegram bot token (S5); D5 opening price; D7 oil; D8 rule wording; D9 Ukraine regions; bounty brief text.

@@ -68,3 +68,8 @@ Seeded from CLAUDE.md §5 on Mon 7 Dec 2026 15:00 WAT.
 |---|---|---|---|---|
 | E1 | WSL2 Debian 13: solana-cli 3.1.10, anchor-cli 1.0.2, rustc 1.99.1, node v22.23.2, pnpm 12.5.1; platform-tools v1.52 cached | [✓] | `docs/spikes/S0.md` | Mon 15:05 |
 | E2 | Devnet wallet `H9WZcEbF6VYXoRjaFpMRbCiPcssTM3kiEj5TjFxp9MrX`, balance 0 SOL, airdrop rate-limited | [✓] | `docs/spikes/S0.md` | Mon 15:16 |
+| E3 | Devnet runs Agave 4.5.0-rc.1; SIMD-0500 "Disable deployment of SBPF v0, v1 and v2 programs" active since epoch 1224; SBPFv3 deploy active since epoch 1069 → new programs must be built `--arch v3` | [✓] | `docs/spikes/s4/vps_sbpf_diag.txt` (`solana feature status --display-all`, CLI 4.1.2) | Mon 16:20 |
+| E4 | VPS `optiongenome` (host `maris`): solana-cli 4.1.2, cargo-build-sbf 4.1.0, platform-tools v1.54 (rustc 1.89.0) builds SBPF v3 `canopy_spike` (e_flags 0x3) | [✓] | `docs/spikes/s4/build_output_vps_v3.txt` | Mon 16:31 |
+| E5 | Spike program `65NZziF4xSXpfnXyBXeEV7a1JxMf6KNHegouus34Wtwn` deployed on devnet (authority = VPS deployer `8VBN39V6…`) | [✓] | deploy sig `4cr7aCUp…`, `docs/spikes/s4/deploy_output_vps_v3.txt` | Mon 16:32 |
+| P10 | Pyth `PriceUpdateV2` read inside an on-chain tx on devnet (SOL/USD push acct, Full) | [✓] | S4 `read_price` sig `5iiH8bcT…` | Mon 16:32 |
+| A11 | pm-AMM `initialize_market` / `resolve_market` / `mint_pair` / `swap_yes_no` / `claim_winnings` are CPI-callable with a PDA signer (authority, payer, trader) | [✓] | S4 §4 sigs `3vf5QK6m…`, `3xQtB7TQ…`, `416AV9Z1…`, `5USNtuHM…` | Mon 16:39 |

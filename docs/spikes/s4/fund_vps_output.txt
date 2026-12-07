@@ -1,0 +1,7 @@
+solana version: solana-cli 3.0.14 (src:f516a892; feat:3604001754, client:Agave)
+Rent-exempt minimum: 0.5703934 SOL
+
+Signature: 4C6xJTees6oYcxbhrdCw8a8TsdvApmeCFd1pJWzSDvW4Tim5pUYomoc8nn5uh8bBkuoEfWZdDANjyA8En3RYBJUA
+
+our balance: 2.829099425 SOL
+deployer balance: 2 SOL

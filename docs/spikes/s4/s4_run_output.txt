@@ -1,0 +1,88 @@
+2026-12-07T15:32:50.958Z spike program 65NZziF4xSXpfnXyBXeEV7a1JxMf6KNHegouus34Wtwn cover_authority PDA EogLFBofPyXQNpyV8kmpx3CcPrvJGQZVDZ4Gk2nmiy8K pool_vault PDA 7qkjRUqzPa7ARKPKbhDe1NBEi8KMWLproPSZygZwwufv
+2026-12-07T15:32:51.079Z payer SOL 1.490482025
+2026-12-07T15:32:52.466Z read_price (Pyth SOL/USD in-tx): 5iiH8bcTUo7PoDKCGyUJwFDMEfC3oBigXFneyauDJxmZ8zvh5EgMLuWc5umst2qmvYES45Ft62rKxeTQMkay8pR5
+   | Program log: Instruction: ReadPrice
+   | Program log: PYTH read: price=6134768812 conf=1428612 expo=-8 publish_time=1796657568 now=1796657571
+2026-12-07T15:32:53.309Z fund EogLFBofPyXQNpyV8kmpx3CcPrvJGQZVDZ4Gk2nmiy8K 0.15 SOL 3eVBqA2ZMWdK1qdihJBqQgk1AUu9TSZaJD8ZBwgC7d3qCCkh9FDLjz7T6iyEWyDqGTBAuuJLNrywief8DNbAAoKA
+2026-12-07T15:32:54.348Z fund 7qkjRUqzPa7ARKPKbhDe1NBEi8KMWLproPSZygZwwufv 0.01 SOL 7cStMA4pMq6Sny7qaMbCPDFUVS5j96tpz5VBVAa41H1PhAguGo2GYZm1rqs5dz7Vi28NfdGXUiCPXxFX81p2ecD
+2026-12-07T15:32:58.788Z test-USDC 9x5WCEzR5twBrFURugqyoDuH5hpWM7JuuoefppTr3JHA vault USDC ATA FTaqKTqaXcV6XR3YCQ5dNKMpqHsYcXwENqsjgVeitEfd
+2026-12-07T15:32:58.810Z SOL spot at creation 6134768812 (expo -8) → strike 6134768812, comparator BELOW, end_ts 1796657908
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 1000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 2000ms delay...
+2026-12-07T15:33:03.330Z create_market (CPI initialize_market, PDA authority): 3vf5QK6mp5e1cnVJMu1CbqR3w5T6rvqdbmBfQMWJ8D55frYuRHgxfwBCXek1WV623vdk9WFxgLY6sqFL5rGJjo6k
+   | Program log: Instruction: CreateMarket
+   | Program log: Instruction: InitializeMarket
+2026-12-07T15:33:03.352Z market CHKRz5LHbpiegiuV4RJxqjipWGW1nq2Xgbzz9ZbW7sWV authority EogLFBofPyXQNpyV8kmpx3CcPrvJGQZVDZ4Gk2nmiy8K == cover_authority PDA? true
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+2026-12-07T15:33:06.903Z deposit_liquidity 100 4zpxc1X3LmvLE8KqFrGeAddVFnKKnQZkoQmQX5ev8rmTqJKk8qCjD6MUErnP4JDkN9XfVCUpkE1NoHDCwk75cJnv
+2026-12-07T15:33:06.928Z resolve_from_pyth BEFORE expiry (negative test): failed as expected → Program log: AnchorError thrown in programs/canopy_spike/src/lib.rs:104. Error Code: OutsideResolutionWindow. Error Number: 6001. Error Message: Pyth publish_time outside [expiry, expiry + window].
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 1000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 1000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+2026-12-07T15:33:13.297Z vault_buy_yes 10 (CPI mint_pair + swap_yes_no, PDA signer): 416AV9Z1qBinAceH3jcfwk18DZD1erKZcxkQUNxDr6pG6YvTwp7VaKBSuu68K1Wt5UNNtcZHHYSJwPBjyAhR7fEF
+   | Program log: Instruction: VaultBuyYes
+   | Program log: Instruction: MintPair
+   | Program log: Instruction: SwapYesNo
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+2026-12-07T15:33:14.428Z vault holds 19.395025 YES, 10.000000 test-USDC
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+2026-12-07T15:33:15.572Z waiting… chain 1796657594, push publish_time 1796657591, end_ts 1796657908
+2026-12-07T15:33:30.655Z waiting… chain 1796657610, push publish_time 1796657604, end_ts 1796657908
+2026-12-07T15:33:45.736Z waiting… chain 1796657625, push publish_time 1796657617, end_ts 1796657908
+2026-12-07T15:34:00.820Z waiting… chain 1796657640, push publish_time 1796657630, end_ts 1796657908
+2026-12-07T15:34:15.906Z waiting… chain 1796657655, push publish_time 1796657643, end_ts 1796657908
+2026-12-07T15:34:30.981Z waiting… chain 1796657670, push publish_time 1796657665, end_ts 1796657908
+2026-12-07T15:34:46.068Z waiting… chain 1796657685, push publish_time 1796657669, end_ts 1796657908
+2026-12-07T15:35:01.159Z waiting… chain 1796657700, push publish_time 1796657689, end_ts 1796657908
+2026-12-07T15:35:16.248Z waiting… chain 1796657715, push publish_time 1796657689, end_ts 1796657908
+2026-12-07T15:35:31.335Z waiting… chain 1796657730, push publish_time 1796657722, end_ts 1796657908
+2026-12-07T15:35:46.422Z waiting… chain 1796657745, push publish_time 1796657738, end_ts 1796657908
+2026-12-07T15:36:01.512Z waiting… chain 1796657760, push publish_time 1796657753, end_ts 1796657908
+2026-12-07T15:36:16.590Z waiting… chain 1796657775, push publish_time 1796657768, end_ts 1796657908
+2026-12-07T15:36:31.660Z waiting… chain 1796657790, push publish_time 1796657783, end_ts 1796657908
+2026-12-07T15:36:46.737Z waiting… chain 1796657805, push publish_time 1796657798, end_ts 1796657908
+2026-12-07T15:37:01.824Z waiting… chain 1796657821, push publish_time 1796657813, end_ts 1796657908
+2026-12-07T15:37:16.891Z waiting… chain 1796657836, push publish_time 1796657827, end_ts 1796657908
+2026-12-07T15:37:31.972Z waiting… chain 1796657851, push publish_time 1796657842, end_ts 1796657908
+2026-12-07T15:37:47.048Z waiting… chain 1796657866, push publish_time 1796657860, end_ts 1796657908
+2026-12-07T15:38:02.141Z waiting… chain 1796657881, push publish_time 1796657872, end_ts 1796657908
+2026-12-07T15:38:17.218Z waiting… chain 1796657896, push publish_time 1796657887, end_ts 1796657908
+2026-12-07T15:38:32.304Z waiting… chain 1796657911, push publish_time 1796657901, end_ts 1796657908
+2026-12-07T15:38:47.385Z push publish_time 1796657916 ≥ end_ts 1796657908; price 6187500127
+2026-12-07T15:38:47.903Z resolve_from_pyth AFTER expiry (CPI resolve_market, PDA signer): 3xQtB7TQCLRpStJ9nYvifcZivsY45nEhCyKteEM5anfAiMwojXHw6muF1nhqufk5yCorfWkeyCyxVXQ4EsxJNwfV
+   | Program log: Instruction: ResolveFromPyth
+   | Program log: RESOLVE from Pyth: price=6187500127 conf=1546875 expo=-8 publish_time=1796657916 end_ts=1796657908 strike=6134768812 above=false -> NO
+   | Program log: Instruction: ResolveMarket
+   | Program log: Market 1796657578788 resolved: winning_side=No
+2026-12-07T15:38:47.919Z market resolved=true winning_side=2 (1=Yes, 2=No)
+2026-12-07T15:38:48.712Z vault_claim (CPI claim_winnings, PDA signer): 5USNtuHMtUnncv2tyAn5mzyVCeWY2CsdTEQgKASuSAL5DdGqnJex6dP5tMTmBabKXW6bAk1gAzt2vis5eY9pjQh3
+   | Program log: Instruction: VaultClaim
+   | Program log: Instruction: ClaimWinnings
+2026-12-07T15:38:48.726Z vault test-USDC 10.000000 → 10.000000 (paid 10 for cover)
+RESULT {
+  "spikeProgram": "65NZziF4xSXpfnXyBXeEV7a1JxMf6KNHegouus34Wtwn",
+  "coverAuthority": "EogLFBofPyXQNpyV8kmpx3CcPrvJGQZVDZ4Gk2nmiy8K",
+  "poolVault": "7qkjRUqzPa7ARKPKbhDe1NBEi8KMWLproPSZygZwwufv",
+  "market": "CHKRz5LHbpiegiuV4RJxqjipWGW1nq2Xgbzz9ZbW7sWV",
+  "strike": "6134768812",
+  "endTs": 1796657908,
+  "sigs": {
+    "readPrice": "5iiH8bcTUo7PoDKCGyUJwFDMEfC3oBigXFneyauDJxmZ8zvh5EgMLuWc5umst2qmvYES45Ft62rKxeTQMkay8pR5",
+    "createMarket": "3vf5QK6mp5e1cnVJMu1CbqR3w5T6rvqdbmBfQMWJ8D55frYuRHgxfwBCXek1WV623vdk9WFxgLY6sqFL5rGJjo6k",
+    "deposit": "4zpxc1X3LmvLE8KqFrGeAddVFnKKnQZkoQmQX5ev8rmTqJKk8qCjD6MUErnP4JDkN9XfVCUpkE1NoHDCwk75cJnv",
+    "resolveEarly": null,
+    "vaultBuyYes": "416AV9Z1qBinAceH3jcfwk18DZD1erKZcxkQUNxDr6pG6YvTwp7VaKBSuu68K1Wt5UNNtcZHHYSJwPBjyAhR7fEF",
+    "resolveFromPyth": "3xQtB7TQCLRpStJ9nYvifcZivsY45nEhCyKteEM5anfAiMwojXHw6muF1nhqufk5yCorfWkeyCyxVXQ4EsxJNwfV",
+    "vaultClaim": "5USNtuHMtUnncv2tyAn5mzyVCeWY2CsdTEQgKASuSAL5DdGqnJex6dP5tMTmBabKXW6bAk1gAzt2vis5eY9pjQh3"
+  }
+}
+SPIKE_EXIT=0

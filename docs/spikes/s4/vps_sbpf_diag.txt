@@ -1,0 +1,9 @@
+pm_amm_devnet.so e_machine=0x0107 e_flags=0x00000000
+canopy_spike.so e_machine=0x0107 e_flags=0x00000000
+JE86WkYvTrzW8HgNmrHY7dFYpCmSptUpKupbo2AdQ9cG | active since epoch 902  | 389664000       | SIMD-0166: Enable deployment and execution of SBPFv1 programs
+F6UVKh1ujTEFK3en2SyAL3cdVnqko1FVEXWhmdLRu6WP | active since epoch 918  | 396576000       | SIMD-0173 and SIMD-0174: Enable deployment and execution of SBPFv2 programs
+5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC | active since epoch 1069 | 461808000       | SIMD-0178, SIMD-0189 and SIMD-0377: Enable deployment and execution of SBPFv3 programs
+B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g | active since epoch 1224 | 528768000       | SIMD-0500: Disable deployment of SBPF v0, v1 and v2 programs
+TestFeature11111111111111111111111111111111  | inactive                | NA              | SIMD-0161: Disables execution of SBPFv0 programs
+TestFeature21111111111111111111111111111111  | inactive                | NA              | Re-enables execution of SBPFv0 programs
+4.5.0-rc.1

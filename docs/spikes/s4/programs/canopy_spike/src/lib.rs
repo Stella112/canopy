@@ -14,7 +14,7 @@
 use anchor_lang::prelude::*;
 use pyth_solana_receiver_sdk::price_update::{get_feed_id_from_hex, PriceUpdateV2, VerificationLevel};
 
-declare_id!("wicnmqFk7GakJMgVDJikgttsejVuhiPiwwSyeWRNizG");
+declare_id!("65NZziF4xSXpfnXyBXeEV7a1JxMf6KNHegouus34Wtwn");
 
 declare_program!(pm_amm);
 use pm_amm::accounts::Market as PmMarket;

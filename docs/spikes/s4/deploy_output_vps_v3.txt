@@ -1,0 +1,18 @@
+7Zdr4rHLnidDs41J45PMFTvVcnvyjoUTiCjiUVb7YMHv | 8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg | 0.506010675 SOL
+
+$ solana program deploy s4/target/deploy/canopy_spike.so --program-id spike-program.json --keypair deployer.json --url devnet
+Program Id: 65NZziF4xSXpfnXyBXeEV7a1JxMf6KNHegouus34Wtwn
+
+Signature: 4cr7aCUphjktwP3dGfoNbFY7g2jf6UZ4PrW4hgC3LV7LTPeNwzm872XHtqfd8SJgHa23dVecrzHAxshkfkfNj5YJ
+
+deployer balance: 1.490482025 SOL
+
+Program Id: 65NZziF4xSXpfnXyBXeEV7a1JxMf6KNHegouus34Wtwn
+Owner: BPFLoaderUpgradeab1e11111111111111111111111
+ProgramData Address: HpUa3pXx8AHp3Lj5VYTfPNyt1iWDq1dW2tQ4yX9rsAZi
+Authority: 8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg
+Last Deployed In Slot: 530508231
+Data Length: 196336 (0x2fef0) bytes
+Balance: 0.506010675 SOL
+
+DEPLOY_DONE

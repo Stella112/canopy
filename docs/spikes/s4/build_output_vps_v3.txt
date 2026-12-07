@@ -1,0 +1,42 @@
+$ cargo-build-sbf --version
+cargo-build-sbf 4.1.0
+platform-tools v1.54
+rustc 1.89.0
+$ nice -n 19 cargo-build-sbf --arch v3 --tools-version v1.54 --jobs 1 --manifest-path programs/canopy_spike/Cargo.toml
+   Compiling anchor-attribute-account v1.2.2
+   Compiling solana-stable-layout v4.0.0
+   Compiling solana-feature-gate-interface v3.1.0
+   Compiling solana-epoch-stake v3.0.1
+   Compiling anchor-derive-space v1.2.2
+   Compiling anchor-attribute-access-control v1.2.2
+   Compiling anchor-derive-serde v1.2.2
+   Compiling anchor-attribute-constant v1.2.2
+   Compiling solana-big-mod-exp v4.0.0
+   Compiling solana-keccak-hasher v3.1.0
+   Compiling solana-blake3-hasher v3.1.0
+   Compiling solana-borsh v3.0.2
+   Compiling hex v0.4.3
+   Compiling solana-serde-varint v3.0.1
+   Compiling keccak v0.1.6
+   Compiling ieee754 v0.2.6
+   Compiling base64 v0.21.7
+   Compiling solana-short-vec v3.3.0
+   Compiling solana-native-token v3.0.0
+   Compiling solana-program v6.0.0
+   Compiling anchor-lang v1.2.2
+   Compiling fast-math v0.1.1
+   Compiling sha3 v0.10.9
+   Compiling pyth-sdk v0.5.0
+   Compiling slow_primes v0.1.14
+   Compiling byteorder v1.5.1
+   Compiling pythnet-sdk v3.0.0
+   Compiling pyth-solana-receiver-sdk v2.0.0
+   Compiling canopy_spike v0.1.0 (/root/canopy-deploy/s4/programs/canopy_spike)
+    Finished `release` profile [optimized] target(s) in 3m 22s
+
+real	3m26.815s
+user	2m52.495s
+sys	0m16.695s
+exit=0
+built e_machine=0x00f7 e_flags=0x00000003 size=196336 sha256=e63de5d059ca520a
+BUILD_DONE
