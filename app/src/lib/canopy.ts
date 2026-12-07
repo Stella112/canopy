@@ -3,7 +3,7 @@
 // against idls/pm_amm.json for the pm-AMM ones. Account orders copied from idls/pm_amm.json (Sprint 20).
 import { Buffer } from "buffer";
 import {
-  ComputeBudgetProgram, Connection, PublicKey, Transaction, TransactionInstruction, type AccountMeta,
+  ComputeBudgetProgram, Connection, PublicKey, SYSVAR_RENT_PUBKEY, SystemProgram, Transaction, TransactionInstruction, type AccountMeta,
 } from "@solana/web3.js";
 import {
   AccountLayout, TOKEN_PROGRAM_ID, createAssociatedTokenAccountIdempotentInstruction, getAssociatedTokenAddressSync,
@@ -24,6 +24,9 @@ const D = {
   claimWinnings: [161, 215, 24, 59, 14, 236, 242, 221],
   accCoverMarket: [218, 0, 52, 133, 138, 239, 201, 161],
   accMarket: [219, 190, 213, 55, 0, 227, 198, 154],
+  // sha256("global:<name>")[0..8]; deposit_liquidity matches idls/pm_amm.json.
+  createUserMarket: [16, 0, 177, 66, 40, 233, 1, 252],
+  depositLiquidity: [245, 99, 59, 25, 151, 71, 233, 249],
 };
 const u8 = (n: number) => Buffer.from([n]);
 const u64 = (n: bigint | number) => { const b = Buffer.alloc(8); b.writeBigUInt64LE(BigInt(n)); return b; };
@@ -247,4 +250,64 @@ function bs58encode(buf: Buffer): string {
   while (n > 0n) { out = B58[Number(n % 58n)] + out; n /= 58n; }
   for (const b of buf) { if (b === 0) out = "1" + out; else break; }
   return out;
+}
+
+// ---- User-created markets (canopy_cover.create_user_market) + seeding (pm-AMM deposit_liquidity) ----
+const METAPLEX = new PublicKey(CFG.metaplexTokenMetadata);
+const i32 = (n: number) => { const b = Buffer.alloc(4); b.writeInt32LE(n); return b; };
+const i64 = (n: bigint | number) => { const b = Buffer.alloc(8); b.writeBigInt64LE(BigInt(n)); return b; };
+const u16 = (n: number) => { const b = Buffer.alloc(2); b.writeUInt16LE(n); return b; };
+const str = (s: string) => { const d = Buffer.from(s, "utf8"); const l = Buffer.alloc(4); l.writeUInt32LE(d.length); return Buffer.concat([l, d]); };
+
+export interface NewMarket { feed: Feed; comparator: 0 | 1; strike: bigint; expo: number; endTs: number; initialPriceBps: number }
+
+/** Market creation tx, signed by any wallet (creator pays all rent). Window 300s / max conf 50 bps are fixed on-chain. */
+export function buildCreateUserMarketTx(creator: PublicKey, n: NewMarket): { tx: Transaction; market: PublicKey; coverMarket: PublicKey } {
+  const id = new Uint8Array(8); crypto.getRandomValues(id);
+  const idLe = Buffer.from(id);
+  const market = pda([Buffer.from("market"), idLe], PM);
+  const p = pdasFromMarket(market);
+  const md = (mint: PublicKey) => pda([Buffer.from("metadata"), METAPLEX.toBuffer(), mint.toBuffer()], METAPLEX);
+  const coverMarket = pda([Buffer.from("cover"), market.toBuffer()], COVER);
+  const coverAuthority = pda([Buffer.from("cover_authority")], COVER);
+  const strikeText = fmtPrice(n.strike, n.expo).replace(/,/g, "");
+  const word = n.comparator === 0 ? "BELOW" : "ABOVE";
+  const label = `${n.feed.key} ${word} ${strikeText}`.slice(0, 32);
+  const name = `Canopy Cover: ${n.feed.label} ${word.toLowerCase()} ${strikeText}`.slice(0, 64);
+  const data = Buffer.concat([
+    Buffer.from(D.createUserMarket), idLe, i64(n.endTs), str(name), u16(n.initialPriceBps),
+    Buffer.from(n.feed.feedId.replace(/^0x/, ""), "hex"), u8(n.comparator), i64(n.strike), i32(n.expo), str(label),
+  ]);
+  const keys = [
+    m(creator, true, true), m(coverMarket, true), m(coverAuthority, true), m(market, true), m(collateralMint()),
+    m(p.yesMint, true), m(p.noMint, true), m(p.vault, true), m(p.poolYes, true), m(p.poolNo, true),
+    m(md(p.yesMint), true), m(md(p.noMint), true), m(METAPLEX), m(SystemProgram.programId), m(TOKEN_PROGRAM_ID),
+    m(SYSVAR_RENT_PUBKEY), m(PM), m(new PublicKey(n.feed.pushAccount!)),
+  ];
+  const tx = new Transaction().add(
+    ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }),
+    new TransactionInstruction({ programId: COVER, keys, data }),
+  );
+  return { tx, market, coverMarket };
+}
+
+/** Seed liquidity into a pm-AMM market from the caller's own test-USDC (LP; at 0% fees an LP is expected to lose on average). */
+export function buildDepositTx(owner: PublicKey, market: PublicKey, amountRaw: bigint): Transaction {
+  const p = pdasFromMarket(market);
+  const a = userAtas(owner, p);
+  const lp = pda([Buffer.from("lp"), market.toBuffer(), owner.toBuffer()], PM);
+  return new Transaction().add(
+    ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }),
+    createAssociatedTokenAccountIdempotentInstruction(owner, a.yes, owner, p.yesMint),
+    createAssociatedTokenAccountIdempotentInstruction(owner, a.no, owner, p.noMint),
+    pmIx(D.depositLiquidity, [m(owner, true, true), m(market, true), m(collateralMint()), m(p.yesMint, true), m(p.noMint, true),
+      m(p.vault, true), m(p.poolYes, true), m(p.poolNo, true), m(a.collateral, true), m(a.yes, true), m(a.no, true),
+      m(lp, true), m(SystemProgram.programId), m(TOKEN_PROGRAM_ID)], Buffer.concat([u64(amountRaw), u64(amountRaw)])),
+  );
+}
+
+/** True if Canopy's admin wallet has a pm-AMM LP account in this market (i.e. Canopy provided seed liquidity). */
+export async function canopySeeded(conn: Connection, market: PublicKey): Promise<boolean> {
+  const lp = pda([Buffer.from("lp"), market.toBuffer(), new PublicKey(CFG.admin).toBuffer()], PM);
+  return (await conn.getAccountInfo(lp)) !== null;
 }

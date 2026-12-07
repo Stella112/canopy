@@ -1,0 +1,10 @@
+
+2026-12-07T21:51:05.876Z minted 100 test-USDC to DxRivZHeKvzGjC1aQcCQE2FTMP5tyjnEQHmrfoqyVPTb (ATA 9uvtQEaxCgfXbuRJBtc4dJH5zRzMDeVwXmaGMNuRUDei) 4aszHsQjvuikB4ao62DyfpScR7mpSKGvufEo6VWLwqu3vt9AbiC2pMYAgYvpNBSWMMFLKyYqN18AGxVfySBVfvQh
+2026-12-07T21:51:07.142Z creator DxRivZHeKvzGjC1aQcCQE2FTMP5tyjnEQHmrfoqyVPTb (config admin is 8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg)
+2026-12-07T21:51:07.143Z spot 59.26951610 → strike 59.26951610 BELOW, expiry 2026-12-07T22:06:07.000Z
+2026-12-07T21:51:08.603Z create_user_market: 5KgjCwhCYTswEtdFZFSGECcCP3PjJWjnEVMihZoEXMwgwEYAcZoFDRXntcDkE41xYhNDAwKtQnj8SHBj8CVsHdaT
+   | Program log: COVER created by user DxRivZHeKvzGjC1aQcCQE2FTMP5tyjnEQHmrfoqyVPTb: market=GDxDFG1hVACHCezumhTWt1ZYD18dg2wRBcXuCPcGKFvu feed=[239, 13, 139, 111, 218, 44, 235, 164, 29, 161, 93, 64, 149, 209, 218, 57, 42, 13, 47, 142, 208, 198, 199, 188, 15, 76, 250, 200, 194, 128, 181, 109] cmp=0 strike=5926951610 expo=-8 expiry=1796681167 window=300 max_conf_bps=50 pda_refund=28765300
+2026-12-07T21:51:08.620Z cover_authority lamports before 48642900 after 48642900 (delta 0; 0 = creator refunded the PDA)
+2026-12-07T21:51:09.568Z deposit_liquidity 50 test-USDC from the creator: 5vyCxAXphUd7HMWWCg1MpGGgNj7QqCk1UtuZS971BGacb4ocbxLXRNH6YxtNXmwj9EonhnM2CJ2gLY7Wk24TRN5d
+USER_MARKET {"market":"GDxDFG1hVACHCezumhTWt1ZYD18dg2wRBcXuCPcGKFvu","coverMarket":"Dj7UHnw68aEidaTwefD96sAoFFevmXj4QKwhe8afJRhV","label":"SOL BELOW 59.26951610","window":300,"maxConfBps":50,"status":"OPEN","createSig":"5KgjCwhCYTswEtdFZFSGECcCP3PjJWjnEVMihZoEXMwgwEYAcZoFDRXntcDkE41xYhNDAwKtQnj8SHBj8CVsHdaT","seedSig":"5vyCxAXphUd7HMWWCg1MpGGgNj7QqCk1UtuZS971BGacb4ocbxLXRNH6YxtNXmwj9EonhnM2CJ2gLY7Wk24TRN5d","pdaDelta":0}
+2026-12-07T21:51:55.700Z minted 1000000 test-USDC to 8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg (ATA 7ifGcdbZpCFVy9ix5nA1KmUhNZr7H8Bwfd5RUAn6ceTq) 2Ctrz2iUMvZhJPqF51EdVVuYoZoJithzbGLmVv8nhUu9VXTUzncEfbWmdN7PzxGHKky1uXUNQQYTu51YSphfLtFW

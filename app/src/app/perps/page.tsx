@@ -71,7 +71,7 @@ export default function PerpsPage() {
         <div className="space-y-3 rounded-xl border border-stone-200 bg-white p-4">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="font-semibold">1 · Your position</h2>
-            {src.kind === "phoenix" ? <Badge kind="LIVE (mainnet data)">Read from Phoenix (mainnet, read-only)</Badge> : <Badge kind="SIMULATED">Entered by you</Badge>}
+            {src.kind === "phoenix" ? <Badge kind="LIVE (mainnet data)">Read from Phoenix (mainnet, read-only)</Badge> : <Badge kind="YOUR INPUT">Your position, entered by you (not read from Phoenix)</Badge>}
           </div>
           {!publicKey && <p className="text-sm text-stone-500">Connect a wallet to look up your Phoenix positions, or enter one below.</p>}
           {phxErr && <p className="text-sm text-red-700">Phoenix lookup failed: {phxErr}</p>}

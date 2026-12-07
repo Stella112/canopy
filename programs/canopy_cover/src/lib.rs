@@ -12,6 +12,7 @@
 #![allow(unexpected_cfgs)]
 
 use anchor_lang::prelude::*;
+use anchor_lang::system_program;
 use pyth_solana_receiver_sdk::price_update::{PriceUpdateV2, VerificationLevel};
 
 pub mod rule;
@@ -29,10 +30,71 @@ pub const CONFIG_SEED: &[u8] = b"config";
 pub const COVER_SEED: &[u8] = b"cover";
 pub const MAX_LABEL_LEN: usize = 32;
 
+/// Fixed rule parameters for user-created markets (same defaults the admin scripts use).
+pub const USER_WINDOW_SECS: i64 = 300;
+pub const USER_MAX_CONF_BPS: u64 = 50;
+pub const USER_MIN_LEAD_SECS: i64 = 120;
+pub const USER_MAX_LEAD_SECS: i64 = 30 * 86_400;
+/// User-created markets must use Canopy's devnet test-USDC (app/src/config/devnet.json `collateralMint`).
+pub const USER_COLLATERAL_MINT: Pubkey = pubkey!("2sLHgXTt89g94NwZQfwMEpUJ2Q7uLESqiD1tim6wjk9X");
+
 pub const STATUS_OPEN: u8 = 0;
 pub const STATUS_RESOLVED: u8 = 1;
 pub const STATUS_UNRESOLVED: u8 = 2;
 pub const STATUS_ADMIN_RESOLVED: u8 = 3;
+
+/// pm-AMM initialize_market CPI signed by our PDA. Works for any accounts struct with these field names.
+macro_rules! cpi_init_market {
+    ($a:expr, $bump:expr, $market_id:expr, $end_ts:expr, $name:expr, $price_bps:expr) => {{
+        let signer: &[&[&[u8]]] = &[&[AUTH_SEED, &[$bump]]];
+        pm_amm::cpi::initialize_market(
+            CpiContext::new_with_signer(
+                $a.pm_amm_program.key(),
+                pm_amm::cpi::accounts::InitializeMarket {
+                    authority: $a.cover_authority.to_account_info(),
+                    market: $a.market.to_account_info(),
+                    collateral_mint: $a.collateral_mint.to_account_info(),
+                    yes_mint: $a.yes_mint.to_account_info(),
+                    no_mint: $a.no_mint.to_account_info(),
+                    vault: $a.vault.to_account_info(),
+                    pool_yes: $a.pool_yes.to_account_info(),
+                    pool_no: $a.pool_no.to_account_info(),
+                    yes_metadata: $a.yes_metadata.to_account_info(),
+                    no_metadata: $a.no_metadata.to_account_info(),
+                    token_metadata_program: $a.token_metadata_program.to_account_info(),
+                    system_program: $a.system_program.to_account_info(),
+                    token_program: $a.token_program.to_account_info(),
+                    rent: $a.rent.to_account_info(),
+                },
+                signer,
+            ),
+            $market_id,
+            $end_ts,
+            $name,
+            $price_bps,
+        )
+    }};
+}
+
+#[allow(clippy::too_many_arguments)]
+fn write_cover(cm: &mut CoverMarket, pm_market: Pubkey, feed_id: [u8; 32], comparator: u8, strike: i64, expo: i32,
+               expiry: i64, window_secs: i64, max_conf_bps: u64, label: String, bump: u8) {
+    cm.pm_market = pm_market;
+    cm.feed_id = feed_id;
+    cm.comparator = comparator;
+    cm.strike = strike;
+    cm.expo = expo;
+    cm.expiry = expiry;
+    cm.window_secs = window_secs;
+    cm.max_conf_bps = max_conf_bps;
+    cm.status = STATUS_OPEN;
+    cm.yes_won = false;
+    cm.resolved_price = 0;
+    cm.resolved_conf = 0;
+    cm.resolved_publish_time = 0;
+    cm.label = label;
+    cm.bump = bump;
+}
 
 #[program]
 pub mod canopy_cover {
@@ -68,55 +130,68 @@ pub mod canopy_cover {
         require!(window_secs > 0 && window_secs <= 3_600, CoverError::BadWindow);
         require!(max_conf_bps > 0 && max_conf_bps <= 1_000, CoverError::BadConf);
 
-        let bump = ctx.bumps.cover_authority;
-        let signer: &[&[&[u8]]] = &[&[AUTH_SEED, &[bump]]];
         let a = &ctx.accounts;
-        pm_amm::cpi::initialize_market(
-            CpiContext::new_with_signer(
-                a.pm_amm_program.key(),
-                pm_amm::cpi::accounts::InitializeMarket {
-                    authority: a.cover_authority.to_account_info(),
-                    market: a.market.to_account_info(),
-                    collateral_mint: a.collateral_mint.to_account_info(),
-                    yes_mint: a.yes_mint.to_account_info(),
-                    no_mint: a.no_mint.to_account_info(),
-                    vault: a.vault.to_account_info(),
-                    pool_yes: a.pool_yes.to_account_info(),
-                    pool_no: a.pool_no.to_account_info(),
-                    yes_metadata: a.yes_metadata.to_account_info(),
-                    no_metadata: a.no_metadata.to_account_info(),
-                    token_metadata_program: a.token_metadata_program.to_account_info(),
-                    system_program: a.system_program.to_account_info(),
-                    token_program: a.token_program.to_account_info(),
-                    rent: a.rent.to_account_info(),
-                },
-                signer,
-            ),
-            market_id,
-            end_ts,
-            name,
-            initial_price_bps,
-        )?;
-
+        cpi_init_market!(a, ctx.bumps.cover_authority, market_id, end_ts, name, initial_price_bps)?;
+        let pm_market = ctx.accounts.market.key();
         let cm = &mut ctx.accounts.cover_market;
-        cm.pm_market = ctx.accounts.market.key();
-        cm.feed_id = feed_id;
-        cm.comparator = comparator;
-        cm.strike = strike;
-        cm.expo = expo;
-        cm.expiry = end_ts;
-        cm.window_secs = window_secs;
-        cm.max_conf_bps = max_conf_bps;
-        cm.status = STATUS_OPEN;
-        cm.yes_won = false;
-        cm.resolved_price = 0;
-        cm.resolved_conf = 0;
-        cm.resolved_publish_time = 0;
-        cm.label = label;
-        cm.bump = ctx.bumps.cover_market;
+        write_cover(cm, pm_market, feed_id, comparator, strike, expo, end_ts, window_secs, max_conf_bps, label, ctx.bumps.cover_market);
         msg!(
             "COVER created: market={} feed={:?} cmp={} strike={} expo={} expiry={} window={} max_conf_bps={}",
             cm.pm_market, feed_id, comparator, strike, expo, end_ts, window_secs, max_conf_bps
+        );
+        Ok(())
+    }
+
+    /// Permissionless: any wallet creates a market with the fixed user rule (5-min window, 0.5% conf).
+    /// The creator pays for the cover record and refunds, in this same instruction, every lamport our PDA
+    /// spent creating the pm-AMM accounts — so user markets can never drain the PDA.
+    #[allow(clippy::too_many_arguments)]
+    pub fn create_user_market(
+        ctx: Context<CreateUserMarket>,
+        market_id: u64,
+        end_ts: i64,
+        name: String,
+        initial_price_bps: u16,
+        feed_id: [u8; 32],
+        comparator: u8,
+        strike: i64,
+        expo: i32,
+        label: String,
+    ) -> Result<()> {
+        require!(Comparator::from_u8(comparator).is_some(), CoverError::BadComparator);
+        require!(label.len() <= MAX_LABEL_LEN, CoverError::LabelTooLong);
+        require!(strike > 0, CoverError::BadStrike);
+        require!((100..=9_900).contains(&initial_price_bps), CoverError::BadOpenPrice);
+        // The feed must be a real Pyth feed whose exponent matches the strike, so the market can settle as labelled.
+        let p = ctx.accounts.price_update.get_price_unchecked(&feed_id)?;
+        require!(p.exponent == expo, CoverError::ExponentMismatch);
+        let now = Clock::get()?.unix_timestamp;
+        require!(
+            end_ts >= now + USER_MIN_LEAD_SECS && end_ts <= now + USER_MAX_LEAD_SECS,
+            CoverError::BadExpiry
+        );
+
+        let before = ctx.accounts.cover_authority.lamports();
+        let a = &ctx.accounts;
+        cpi_init_market!(a, ctx.bumps.cover_authority, market_id, end_ts, name, initial_price_bps)?;
+        let spent = before.saturating_sub(ctx.accounts.cover_authority.lamports());
+        if spent > 0 {
+            system_program::transfer(
+                CpiContext::new(ctx.accounts.system_program.key(), system_program::Transfer {
+                    from: ctx.accounts.creator.to_account_info(),
+                    to: ctx.accounts.cover_authority.to_account_info(),
+                }),
+                spent,
+            )?;
+        }
+
+        let pm_market = ctx.accounts.market.key();
+        let creator = ctx.accounts.creator.key();
+        let cm = &mut ctx.accounts.cover_market;
+        write_cover(cm, pm_market, feed_id, comparator, strike, expo, end_ts, USER_WINDOW_SECS, USER_MAX_CONF_BPS, label, ctx.bumps.cover_market);
+        msg!(
+            "COVER created by user {}: market={} feed={:?} cmp={} strike={} expo={} expiry={} window={} max_conf_bps={} pda_refund={}",
+            creator, pm_market, feed_id, comparator, strike, expo, end_ts, USER_WINDOW_SECS, USER_MAX_CONF_BPS, spent
         );
         Ok(())
     }
@@ -305,6 +380,57 @@ pub struct CreateCoverMarket<'info> {
     pub pm_amm_program: Program<'info, PmAmm>,
 }
 
+/// Same accounts as CreateCoverMarket, but any signer may create (no config / admin check).
+#[derive(Accounts)]
+pub struct CreateUserMarket<'info> {
+    #[account(mut)]
+    pub creator: Signer<'info>,
+    #[account(
+        init, payer = creator, space = 8 + CoverMarket::INIT_SPACE,
+        seeds = [COVER_SEED, market.key().as_ref()], bump
+    )]
+    pub cover_market: Account<'info, CoverMarket>,
+    #[account(mut, seeds = [AUTH_SEED], bump)]
+    pub cover_authority: SystemAccount<'info>,
+    /// CHECK: validated by pm-AMM (PDA init)
+    #[account(mut)]
+    pub market: UncheckedAccount<'info>,
+    /// CHECK: must be Canopy's test-USDC; further validated by pm-AMM
+    #[account(address = USER_COLLATERAL_MINT @ CoverError::WrongCollateral)]
+    pub collateral_mint: UncheckedAccount<'info>,
+    /// CHECK: validated by pm-AMM
+    #[account(mut)]
+    pub yes_mint: UncheckedAccount<'info>,
+    /// CHECK: validated by pm-AMM
+    #[account(mut)]
+    pub no_mint: UncheckedAccount<'info>,
+    /// CHECK: validated by pm-AMM
+    #[account(mut)]
+    pub vault: UncheckedAccount<'info>,
+    /// CHECK: validated by pm-AMM
+    #[account(mut)]
+    pub pool_yes: UncheckedAccount<'info>,
+    /// CHECK: validated by pm-AMM
+    #[account(mut)]
+    pub pool_no: UncheckedAccount<'info>,
+    /// CHECK: Metaplex PDA, validated by Metaplex
+    #[account(mut)]
+    pub yes_metadata: UncheckedAccount<'info>,
+    /// CHECK: Metaplex PDA, validated by Metaplex
+    #[account(mut)]
+    pub no_metadata: UncheckedAccount<'info>,
+    /// CHECK: address checked by pm-AMM
+    pub token_metadata_program: UncheckedAccount<'info>,
+    pub system_program: Program<'info, System>,
+    /// CHECK: address checked by pm-AMM
+    pub token_program: UncheckedAccount<'info>,
+    /// CHECK: rent sysvar, checked by pm-AMM
+    pub rent: UncheckedAccount<'info>,
+    pub pm_amm_program: Program<'info, PmAmm>,
+    /// Pyth price update for `feed_id` (feed id checked by the SDK, exponent checked against `expo`).
+    pub price_update: Account<'info, PriceUpdateV2>,
+}
+
 #[derive(Accounts)]
 pub struct Resolve<'info> {
     #[account(mut, seeds = [COVER_SEED, market.key().as_ref()], bump = cover_market.bump,
@@ -375,6 +501,12 @@ pub enum CoverError {
     BadWindow,
     #[msg("max_conf_bps must be 1..=1000")]
     BadConf,
+    #[msg("Opening price must be 1%..99%")]
+    BadOpenPrice,
+    #[msg("Expiry must be 2 minutes to 30 days from now")]
+    BadExpiry,
+    #[msg("User markets must use Canopy test-USDC as collateral")]
+    WrongCollateral,
 }
 
 impl From<RuleError> for CoverError {

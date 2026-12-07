@@ -2,6 +2,7 @@ const STYLES = {
   "LIVE (devnet)": "bg-canopy-100 text-canopy-700 ring-canopy-600/30",
   "LIVE (mainnet data)": "bg-indigo-100 text-indigo-800 ring-indigo-600/30",
   SIMULATED: "bg-amber-100 text-amber-800 ring-amber-600/30",
+  "YOUR INPUT": "bg-stone-100 text-stone-700 ring-stone-400/40",
   ROADMAP: "bg-stone-200 text-stone-600 ring-stone-500/30",
   OPEN: "bg-sky-100 text-sky-800 ring-sky-600/30",
   RESOLVED: "bg-canopy-100 text-canopy-700 ring-canopy-600/30",

@@ -6,7 +6,9 @@ import { CoverDisclosure } from "@/components/Disclosures";
 import { Badge } from "@/components/Badge";
 import { PriceText } from "@/components/PriceText";
 import { countdown, useCoverMarkets, useNow, usePythPriceStatus } from "@/components/useCanopy";
+import { ExposureQuote } from "@/components/ExposureQuote";
 import { FEEDS, comparatorWord, fmtPrice, ruleText, toNum } from "@/lib/canopy";
+import { lossAt } from "@/lib/sizing";
 
 /** Protect flow (T1): describe your exposure → Canopy recommends an open market → live AMM quote → buy. */
 export default function ProtectPage() {
@@ -14,6 +16,9 @@ export default function ProtectPage() {
   const [feedKey, setFeedKey] = useState(live[0].key);
   const [hurtsWhen, setHurtsWhen] = useState<"falls" | "rises">("falls");
   const [level, setLevel] = useState("");
+  const [expMode, setExpMode] = useState<"hold" | "spend">("hold");
+  const [expAmt, setExpAmt] = useState("");
+  const [payAmt, setPayAmt] = useState(10);
   const feed = live.find((f) => f.key === feedKey)!;
   const { price, error: priceErr } = usePythPriceStatus(feed);
   const { markets } = useCoverMarkets();
@@ -28,6 +33,11 @@ export default function ProtectPage() {
     const ref = Number.isFinite(target) && target > 0 ? target : price ? toNum(price.price, price.expo) : 0;
     return [...open].sort((a, b) => Math.abs(toNum(a.strike, a.expo) - ref) - Math.abs(toNum(b.strike, b.expo) - ref) || a.expiry - b.expiry)[0];
   }, [markets, feedKey, hurtsWhen, level, price, now]);
+
+  const spot = price ? toNum(price.price, price.expo) : 0;
+  const exposureUsd = (() => { const v = Number(expAmt); return Number.isFinite(v) && v > 0 ? (expMode === "hold" ? v * spot : v) : 0; })();
+  const feared = Number(level) > 0 ? Number(level) : rec ? toNum(rec.strike, rec.expo) : 0;
+  const loss = lossAt(exposureUsd, spot, feared, hurtsWhen);
 
   return (
     <div className="grid gap-6 md:grid-cols-5">
@@ -63,12 +73,31 @@ export default function ProtectPage() {
               <input inputMode="decimal" value={level} onChange={(e) => setLevel(e.target.value)} placeholder={price ? fmtPrice(price.price, price.expo).replace(/,/g, "") : ""}
                 className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 tabular-nums" />
             </label>
+            <div className="mt-3 text-sm">
+              <p>How big is your exposure? (optional — sizes the cover for you)</p>
+              <div className="mt-1 flex gap-2">
+                {(["hold", "spend"] as const).map((k) => (
+                  <button key={k} onClick={() => setExpMode(k)} aria-pressed={expMode === k} className={`rounded-lg px-3 py-1.5 text-sm ring-1 ${expMode === k ? "bg-canopy-600 text-white ring-canopy-600" : "bg-white ring-stone-300"}`}>
+                    {k === "hold" ? `I hold units of ${feed.key}` : "I spend an amount on it (USD)"}
+                  </button>
+                ))}
+              </div>
+              <input inputMode="decimal" value={expAmt} onChange={(e) => setExpAmt(e.target.value)} aria-label="Exposure amount"
+                placeholder={expMode === "hold" ? "e.g. 100 units" : "e.g. 2000 USD per month"} className="mt-2 w-full rounded-lg border border-stone-300 px-3 py-2 tabular-nums" />
+              {exposureUsd > 0 && feared > 0 && (
+                <p className="mt-2 text-stone-600">
+                  {loss > 0
+                    ? <>If {feed.label} {hurtsWhen === "falls" ? "falls" : "rises"} to {feared.toLocaleString("en-US", { maximumFractionDigits: 6 })}, that costs you about <span className="font-semibold tabular-nums">${loss.toLocaleString("en-US", { maximumFractionDigits: 2 })}</span> (your ${exposureUsd.toLocaleString("en-US", { maximumFractionDigits: 2 })} × the move from today&apos;s price).</>
+                    : <>At {feared.toLocaleString("en-US", { maximumFractionDigits: 6 })} the price hasn&apos;t moved against you yet — enter the level you worry about above.</>}
+                </p>
+              )}
+            </div>
           </li>
           <li className="rounded-xl border border-stone-200 bg-white p-4">
             <p className="text-sm font-semibold">3 · Recommended cover</p>
             {!markets && <p className="mt-2 text-sm text-stone-500">Loading markets…</p>}
             {markets && !rec && (
-              <p className="mt-2 text-sm text-stone-600">No open {feed.label} market pays when the price {hurtsWhen} right now. <Link className="underline" href="/explore">Browse all markets</Link>.</p>
+              <p className="mt-2 text-sm text-stone-600">No open {feed.label} market pays when the price {hurtsWhen} right now. <Link className="underline" href="/find">Create one yourself</Link> or <Link className="underline" href="/explore">browse all markets</Link>.</p>
             )}
             {rec && (
               <div className="mt-2 space-y-2 text-sm">
@@ -76,13 +105,15 @@ export default function ProtectPage() {
                 <p className="text-base font-medium">Pays if {feed.label} is {comparatorWord(rec.comparator)} {fmtPrice(rec.strike, rec.expo)} at expiry.</p>
                 <p className="text-stone-600">{ruleText(rec)}</p>
                 <Link className="text-canopy-700 underline" href={`/market/${rec.address.toBase58()}`}>Market details</Link>
+                {loss > 0 && <ExposureQuote m={rec} lossUsd={loss} onPay={setPayAmt} />}
+                {loss > 0 && <p className="text-xs text-stone-500">All-or-nothing: the payout is fixed. It pays the full amount if the condition is true at expiry and nothing otherwise; a bigger move is not paid extra.</p>}
               </div>
             )}
           </li>
         </ol>
       </section>
       <aside className="space-y-4 md:col-span-2">
-        {rec && <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"><h2 className="mb-3 font-semibold">Buy this cover</h2><BuyPanel m={rec} /></div>}
+        {rec && <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"><h2 className="mb-3 font-semibold">Buy this cover</h2><BuyPanel key={`${rec.address.toBase58()}-${payAmt}`} m={rec} defaultAmount={payAmt} /></div>}
         <CoverDisclosure />
       </aside>
     </div>

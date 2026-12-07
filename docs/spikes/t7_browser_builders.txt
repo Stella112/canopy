@@ -1,0 +1,9 @@
+create (valid) OK units 181075
+   | Program log: COVER created by user DxRivZHeKvzGjC1aQcCQE2FTMP5tyjnEQHmrfoqyVPTb: market=DCbuztLTaCnjvHbHvzohcV7Ez8a91eAoKhUFLe67UrU5 feed=[239, 13, 139, 111, 218, 44, 235, 164, 29, 161, 93, 64, 149, 209, 218, 57, 42, 13, 47, 142, 208, 198, 199, 188, 15, 76, 250, 200, 194, 128, 181, 109] cmp=0 strike=5937821565 expo=-8 expiry=1796684171 window=300 max_conf_bps=50 pda_refund=28765300
+create (wrong exponent, expect ExponentMismatch) ERR {"InstructionError":[1,{"Custom":6005}]} units 15723
+   | Program log: AnchorError thrown in programs/canopy_cover/src/lib.rs:167. Error Code: ExponentMismatch. Error Number: 6005. Error Message: Price exponent differs from the market's strike exponent.
+   | Program 9rzc1Lizcmf3a7x3hrVR41ARvCbmCN3XeWNdZQEv1U29 failed: custom program error: 0x1775
+create (expiry in 30s, expect BadExpiry) ERR {"InstructionError":[1,{"Custom":6018}]} units 18848
+   | Program log: AnchorError thrown in programs/canopy_cover/src/lib.rs:169. Error Code: BadExpiry. Error Number: 6018. Error Message: Expiry must be 2 minutes to 30 days from now.
+   | Program 9rzc1Lizcmf3a7x3hrVR41ARvCbmCN3XeWNdZQEv1U29 failed: custom program error: 0x1782
+deposit 10 test-USDC into existing user market OK units 774435

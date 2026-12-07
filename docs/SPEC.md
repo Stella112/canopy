@@ -70,4 +70,12 @@ Push accounts keep only the latest update, so "first update after expiry" is unp
 - S6 FAIL → DFlow discovery and DFlow buy are ROADMAP; World is links only (`https://world.xyz`). World data integration is possible later with an API key (documented API, its own wider restricted-country list — must be geo-blocked if integrated).
 - Find protection uses only verified Canopy feeds and markets; it never claims an outside market exists.
 
+## D13. Self-serve markets, exposure sizing, no SIMULATED labels (human: "BUILD WHAT IS LEFT")
+
+- `canopy_cover.create_user_market` (permissionless): same pm-AMM CPI as the admin path, signed by the `cover_authority` PDA; the creator refunds every lamport the PDA spent in the same instruction (verified: PDA delta 0). Fixed rule: window 300 s, max confidence 50 bps, expiry 2 min–30 days ahead, open price 1–99%. The program requires the Pyth `PriceUpdateV2` for `feed_id` and checks its exponent equals `expo`, and requires Canopy test-USDC as collateral. `CoverMarket` layout unchanged; the resolver settles user markets like any other.
+- Exposure sizing (Protect): loss at the feared price = exposure × move / spot (user's own numbers). Cost = pm-AMM simulation of the exact buy; we only search the pay amount whose simulated YES output reaches the target. Simulations use a public quote wallet (`quoteWallet` in `config/devnet.json`, holds test-USDC, never signs from the app).
+- Market page states who seeded the liquidity, from on-chain data (does Canopy's admin LP account exist for this market?).
+- Protected Perps: a typed-in position is labelled "entered by you (not read from Phoenix)", not SIMULATED — it is the user's own real input, not invented data.
+- Not built: oil cover (needs a Pyth API key — human), World/DFlow (keys/approval), mainnet (no `APPROVE MAINNET`). No public test-USDC faucet: a faucet would put a mint key on the server and needs the human's approval.
+
 _S5 passed (Telegram message + browser-signed devnet tx)._

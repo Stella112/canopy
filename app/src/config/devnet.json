@@ -8,5 +8,9 @@
   "collateralMint": "2sLHgXTt89g94NwZQfwMEpUJ2Q7uLESqiD1tim6wjk9X",
   "collateralLabel": "Canopy test-USDC (devnet, no value)",
   "poolProgram": "HFA2b2KFk9ys4x6G7GYzbprLtJ9mNvLQE8DksGGTzbY4",
-  "telegramBot": "canopysolbot"
+  "telegramBot": "canopysolbot",
+  "quoteWallet": "8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg",
+  "_quoteWallet": "Public address used only as the fee payer in simulateTransaction quotes for sizing (holds devnet test-USDC; never signs from the app).",
+  "admin": "8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg",
+  "_admin": "canopy_cover config admin (on-chain Config.admin, read 2026-12-07 in docs/spikes/t7_user_market.txt)"
 }

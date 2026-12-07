@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { CoverDisclosure } from "@/components/Disclosures";
+import { CreateMarketPanel } from "@/components/CreateMarketPanel";
 import { countdown, useCoverMarkets, useNow } from "@/components/useCanopy";
 import { FEEDS, comparatorWord, fmtPrice } from "@/lib/canopy";
 
@@ -54,12 +55,8 @@ export default function FindPage() {
               </ul>
             </div>
           )}
-          {feed?.status === "LIVE" && markets && open.length === 0 && (
-            <div>
-              <div className="flex items-center gap-2"><p className="font-medium">No open market right now — Canopy can create one</p><Badge kind="ROADMAP">Self-serve creation: ROADMAP</Badge></div>
-              <p className="mt-1 text-stone-600">The {feed.label} Pyth feed is verified, so a new pm-AMM market can be created for it. On this devnet demo, Canopy&apos;s admin creates markets; asking for one in-app is on the roadmap.</p>
-            </div>
-          )}
+          {feed?.status === "LIVE" && markets && open.length === 0 && <p className="font-medium">No open {feed.label} market right now — create one below.</p>}
+          {feed?.status === "LIVE" && <div className="border-t border-stone-100 pt-3"><CreateMarketPanel key={feed.key} feed={feed} /></div>}
           {feed && feed.status !== "LIVE" && (
             <div>
               <div className="flex items-center gap-2"><p className="font-medium">Canopy cover for this risk</p><Badge kind="ROADMAP" /></div>

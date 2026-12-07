@@ -127,6 +127,22 @@ export function ixCreateCoverMarket(admin, collateralMint, a) {
   return { ix: new TransactionInstruction({ programId: COVER, keys, data }), pdas: p };
 }
 
+// Permissionless: any wallet creates a Cover market (creator pays rent; window 300s / max conf 50 bps are fixed on-chain).
+export function ixCreateUserMarket(creator, collateralMint, a) {
+  const p = marketPdas(a.marketId);
+  const keys = [
+    meta(creator, true, true), meta(coverMarketPda(p.market), true), meta(coverAuthority(), true),
+    meta(p.market, true), meta(collateralMint), meta(p.yesMint, true), meta(p.noMint, true), meta(p.vault, true),
+    meta(p.poolYes, true), meta(p.poolNo, true), meta(p.yesMeta, true), meta(p.noMeta, true), meta(METAPLEX),
+    meta(SystemProgram.programId), meta(TOKEN_PROGRAM_ID), meta(SYSVAR_RENT_PUBKEY), meta(PM), meta(new PublicKey(a.pushAccount)),
+  ];
+  const data = Buffer.concat([
+    disc("create_user_market"), p.idLe, i64(a.endTs), str(a.name), u16(a.initialPriceBps),
+    feedIdBytes(a.feedId), u8(a.comparator), i64(a.strike), i32(a.expo), str(a.label),
+  ]);
+  return { ix: new TransactionInstruction({ programId: COVER, keys, data }), pdas: p };
+}
+
 export function ixResolve(market, pushAccount) {
   return new TransactionInstruction({
     programId: COVER,

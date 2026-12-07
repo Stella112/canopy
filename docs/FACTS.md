@@ -82,4 +82,7 @@ Seeded from CLAUDE.md §5 on Mon 7 Dec 2026 15:00 WAT.
 | T9 | Phoenix market page `https://www.phoenix.trade/<SYMBOL>` (308 from phoenix.trade); trader-state schema + `TokenAmount {value, decimals, ui}` from `@ellipsis-labs/rise@0.13.0` source | [✓] | curl + unpkg (`t3_facts.txt` #3–4) | Mon 21:55 |
 | W1 | World documented API: Metadata `https://api.world.xyz`, Order `https://quote-api.world.xyz`; every request needs `x-api-key` (no key → 403); key via form, 2–5 days. Restricted-country list at `docs.world.xyz/countries.md` | [✓] | `docs/spikes/S6.md`, `s6_output.txt` | Mon 22:10 |
 | D1 | DFlow official docs (pond.dflow.net) no longer document prediction markets; `dev-prediction-markets-api.dflow.net` NXDOMAIN; `prediction-markets-api.dflow.net` 403 | [✓] | `docs/spikes/S6.md`, `s6_output.txt` | Mon 22:10 |
+| U1 | `canopy_cover` upgraded with `create_user_market` (slot 530602820, sig `5bWsZ2H8…`); discriminator sha256("global:create_user_market")[0..8] = [16,0,177,66,40,233,1,252]; `deposit_liquidity` = [245,99,59,25,151,71,233,249] (matches `idls/pm_amm.json`) | [✓] | VPS build/deploy log; `node -e` hash + IDL read | Mon 22:55 |
+| U2 | Non-admin creation works; creator pays ≈0.0295 SOL (29,542,800 lamports incl. fee); PDA delta 0; wrong exponent → `ExponentMismatch` 6005; expiry <2 min → `BadExpiry` 6018 | [✓] | `docs/spikes/t7_user_market.txt`, `t7_browser_builders.txt` | Mon 22:58 |
+| U3 | Config admin = `8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg` (Config account bytes 8..40) | [✓] | `t7_user_market.txt` | Mon 22:51 |
 

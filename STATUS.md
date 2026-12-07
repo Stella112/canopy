@@ -118,3 +118,11 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - `docs/DEMO.md`: 3-minute shot list with pre-flight checklist (fresh 5-min market, keepers, Telegram) and backup plan.
 - `docs/SUBMISSION.md`: paste-ready form text; video link to add after recording.
 - Human items left: record the video, paste the pm-AMM bounty brief, press Submit. (Circle-on-phone check for T2 still unconfirmed.)
+
+## Mon 7 Dec 2026 23:05 WAT — "BUILD WHAT IS LEFT": self-serve markets, exposure sizing, no SIMULATED labels
+- **Program:** `canopy_cover.create_user_market` — any wallet creates a Cover market; creator refunds the PDA's rent in the same instruction; rule fixed on-chain (300 s window, 50 bps confidence, 2 min–30 days); requires the Pyth account for the feed with a matching exponent and Canopy test-USDC as collateral. Built on VPS (SBPF v3, `e_flags=0x3`, rule tests 10/10), upgraded on devnet: sig `5bWsZ2H8Xcn9k6ak4MYRj1DMsx5FEQvFdC2ELvstDEvxjMr8MQ1MgRBA8UoPQQuc4CfxoCprhsSJdUdpszkTNga7`.
+- **Proof (non-admin wallet `DxRivZHe…`):** create `5KgjCwhC…`, PDA delta 0, seed 50 test-USDC `5vyCxAXp…` (`docs/spikes/t7_user_market.txt`). App builders simulated on devnet: create OK, wrong exponent → ExponentMismatch, expiry 30 s → BadExpiry, deposit OK (`docs/spikes/t7_browser_builders.txt`).
+- **App:** Find → "Create a market yourself" (feed, above/below, level, 10 min–7 days, then seed). Protect → exposure ("I hold N" / "I spend $X") → loss at the feared price → live pm-AMM cost of that payout (checked: 100 SOL, fear 55 at spot 59.429 → $442.94; quote 286.98 test-USDC for 442.62 YES). Market page says from on-chain data whether Canopy or a user seeded it. Perps typed-in position: "entered by you (not read from Phoenix)" instead of SIMULATED.
+- Quote wallet (public, test-USDC only) funded with 1,000,000 test-USDC: `2Ctrz2iU…`.
+- `tsc` clean; `npm run build` OK.
+- **Not built:** oil cover (needs your Pyth API key), World/DFlow (keys), mainnet (no APPROVE MAINNET). No public test-USDC faucet (would need a mint key on the server — your call).

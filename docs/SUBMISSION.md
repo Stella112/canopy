@@ -14,7 +14,7 @@
 People and businesses are exposed to prices they cannot control: a transport operator in Lagos to diesel, a family to gold, a business to the euro, a holder to SOL. Hedging tools are built for traders. Canopy makes protection something you can buy in plain language.
 
 - **Cover:** buy a payout that pays if a price is past a threshold at expiry. Each market runs on the open-source **pm-AMM** and **settles on-chain from Pyth**: our `canopy_cover` program reads the Pyth price update inside the settlement transaction, checks it was published after expiry, inside the window and within a confidence limit, and only then resolves the market. If no valid price arrives, the market is flagged UNRESOLVED; nobody picks a price.
-- **Protect / Find protection:** say what hurts you; Canopy recommends an open market and shows the **real AMM quote** for your exact transaction, or says honestly that no cover exists yet.
+- **Protect / Find protection:** say what hurts you and how big your exposure is ("I hold 100 SOL", "I spend $2,000 a month on it"); Canopy works out the payout you'd need at the price you fear and shows its **real cost from the AMM** (a simulation of the exact buy). If no market fits, **anyone can create one** from the app and seed it with their own test-USDC; the settlement rule is fixed on-chain.
 - **Pools & Circles:** a family or co-op funds one non-custodial vault, votes by share to buy cover, and withdraws pro-rata after settlement. A Circle is a link that opens the pool and watchlist with no accounts.
 - **Guard:** Telegram alerts when the Pyth price nears your liquidation level, when a market is about to expire and when it settles. Monitor only.
 - **Lock / Protected Perps:** size a perp hedge from live Phoenix market data and see your position, matching cover and alert on one screen.
@@ -23,11 +23,11 @@ People and businesses are exposed to prices they cannot control: a transport ope
 
 ## What is live and what is not
 
-| Live (devnet) | Live (mainnet data, read-only) | Simulated | Roadmap |
-|---|---|---|---|
-| Cover markets on SOL, BTC, gold, EUR/USD; Pyth settlement; buy/claim; Protect; Find; Pools & Circles; Guard alerts | Phoenix market data in Lock and Protected Perps | Perp positions you type in (when none is read from Phoenix) | Oil cover (no Pyth oil feed on devnet), World/DFlow market discovery, live perp orders, mainnet |
+| Live (devnet) | Live (mainnet data, read-only) | Roadmap |
+|---|---|---|
+| Cover markets on SOL, BTC, gold, EUR/USD; Pyth settlement; buy/claim; Protect with exposure sizing (live AMM cost); anyone can create and seed a market; Find; Pools & Circles; Guard alerts | Phoenix market data in Lock and Protected Perps (a position you type in is labelled as yours, not Phoenix's) | Oil cover (no Pyth oil feed on devnet), World/DFlow market discovery, live perp orders, mainnet |
 
-Evidence (devnet transaction signatures, run logs, test results) is linked from the README. All funds are a Canopy test-USDC with no value; the counterparty liquidity is Canopy's own seed. No user or volume numbers are claimed.
+Evidence (devnet transaction signatures, run logs, test results) is linked from the README. All funds are a Canopy test-USDC with no value; the counterparty liquidity is Canopy's own seed, or the creator's own test-USDC for user-created markets (the market page says which). No user or volume numbers are claimed.
 
 ## Built during the hackathon vs reused
 

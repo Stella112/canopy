@@ -1,5 +1,6 @@
 "use client";
-import { use, useState } from "react";
+import { use, useEffect, useState } from "react";
+import { useConnection } from "@solana/wallet-adapter-react";
 import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { BuyPanel } from "@/components/BuyPanel";
@@ -7,7 +8,7 @@ import { ClaimPanel } from "@/components/ClaimPanel";
 import { CoverDisclosure } from "@/components/Disclosures";
 import { statusKind } from "@/components/MarketCard";
 import { countdown, useCoverMarket, useNow, usePythPrice } from "@/components/useCanopy";
-import { comparatorWord, explorerAddr, fmtPrice, ruleText } from "@/lib/canopy";
+import { canopySeeded, comparatorWord, explorerAddr, fmtPrice, ruleText } from "@/lib/canopy";
 
 export default function MarketPage({ params }: { params: Promise<{ address: string }> }) {
   const { address } = use(params);
@@ -15,6 +16,10 @@ export default function MarketPage({ params }: { params: Promise<{ address: stri
   const price = usePythPrice(m?.feed);
   const now = useNow();
   const [bought, setBought] = useState(0);
+  const { connection } = useConnection();
+  const [byCanopy, setByCanopy] = useState<boolean | null>(null);
+  const pm = m?.pmMarket.toBase58();
+  useEffect(() => { if (pm) canopySeeded(connection, m!.pmMarket).then(setByCanopy).catch(() => setByCanopy(null)); }, [connection, pm]); // eslint-disable-line react-hooks/exhaustive-deps
   if (error) return <p className="rounded-lg bg-red-50 p-4 text-red-800">Could not load market: {error}</p>;
   if (m === undefined) return <p className="text-stone-500">Loading market from devnet…</p>;
   if (m === null) return <p className="rounded-lg bg-stone-100 p-4">Market not found. <Link className="underline" href="/explore">Back to explore</Link></p>;
@@ -58,7 +63,10 @@ export default function MarketPage({ params }: { params: Promise<{ address: stri
             pm-AMM market <a className="underline" href={explorerAddr(m.pmMarket.toBase58())} target="_blank" rel="noreferrer">{m.pmMarket.toBase58().slice(0, 8)}…</a>
           </p>
         </div>
-        <p className="text-xs text-stone-500">Liquidity on the other side of this market is seed liquidity provided by Canopy (test-USDC), not other users.</p>
+        <p className="text-xs text-stone-500">
+          {byCanopy === true && "Liquidity on the other side of this market is seed liquidity provided by Canopy (test-USDC), not other users."}
+          {byCanopy === false && "This market was created and seeded by a Canopy user, not by Canopy. Liquidity is that user's test-USDC."}
+        </p>
       </section>
       <aside className="space-y-4 md:col-span-2">
         <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
