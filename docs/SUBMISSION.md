@@ -36,6 +36,6 @@ Evidence (devnet transaction signatures, run logs, test results) is linked from 
 ## Built during the hackathon vs reused
 
 Built during the hackathon: the `canopy_cover` and `canopy_pool` Anchor programs, the Pyth resolution rule, the web app, the settlement and Guard keepers, scripts, tests and docs.
-Reused: the **pm-AMM** by Mattdgn (https://github.com/Mattdgn/pm-amm, MIT; Paradigm pm-AMM paper by Moallemi & Robinson), used unmodified through its devnet deployment; **Pyth** price feeds; the **Phoenix** public API (read-only); Solana wallet adapter, Anchor, Next.js.
+Reused: the **pm-AMM** by Mattdgn (https://github.com/Mattdgn/pm-amm, MIT; Paradigm pm-AMM paper by Moallemi & Robinson), used unmodified through its devnet deployment; **Pyth** price feeds; the **Phoenix** public API (read-only); Solana wallet adapter, Anchor, Next.js. Infrastructure: **Helius** devnet RPC (hackathon developer plan) for our scripts, settlement checks and Telegram alert service.
 
 **Disclosures:** Canopy Cover is a conditional payout market. It is not insurance and not financial advice. Payouts depend on the price at expiry and do not prevent liquidation before expiry. Devnet demo, test funds only. Guard monitors and alerts; it cannot guarantee that liquidation is avoided.

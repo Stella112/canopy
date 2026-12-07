@@ -124,6 +124,8 @@ Why the pm-AMM, how deeply Canopy uses it, and the real (devnet) traction number
 - **Pyth Network** price feeds and the Pyth Solana receiver.
 - **Phoenix** public market API (read-only), Solana wallet adapter, Next.js, Anchor.
 
+Infrastructure: **Helius** devnet RPC (hackathon developer plan) powers our scripts, settlement checks and the Telegram alert service.
+
 ## Limits and honest notes
 
 - Devnet only. Test-USDC has no value. Liquidity is Canopy's own seed.
