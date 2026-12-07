@@ -14,3 +14,5 @@ faucet 4nrqCZ2XmvkUrKrQV6kX8gEWFC6U22HqPMEce4WVfGKu
 {"error":"You already have 100 test-USDC. The faucet tops wallets up to 100."}
 == LIVE site, fresh wallet ARPTPFfFzFXwCZR6LWnpDa3FS592XYt8jaLT3Vdvip2
 {"sig":"5ikyNm4fKY2mkLoUh4GHePMg1dQcZxvEm3ftd1mMFFzdL5zBgpx5K36GKyktyh5YaRxCDdZTC4jm8Tfw6ojjM3N3","amount":100}
+Signature: 4vUHqe9M4BSdo9a7pxCbCD8BYjVfbXYgs1hpZ7atqu6dJ4ur18ddMPDzMg2WZt2b5Dp6Xn1GREUhAGi1RMncEH7J
+1.24848105 SOL

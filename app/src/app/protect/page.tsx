@@ -9,6 +9,8 @@ import { countdown, useCoverMarkets, useNow, usePythPriceStatus } from "@/compon
 import { ExposureQuote } from "@/components/ExposureQuote";
 import { FEEDS, comparatorWord, fmtPrice, ruleText, toNum } from "@/lib/canopy";
 import { lossAt } from "@/lib/sizing";
+import { findLadder } from "@/lib/ladder";
+import { LadderPanel } from "@/components/LadderPanel";
 
 /** Protect flow (T1): describe your exposure → Canopy recommends an open market → live AMM quote → buy. */
 export default function ProtectPage() {
@@ -34,6 +36,8 @@ export default function ProtectPage() {
     return [...open].sort((a, b) => Math.abs(toNum(a.strike, a.expo) - ref) - Math.abs(toNum(b.strike, b.expo) - ref) || a.expiry - b.expiry)[0];
   }, [markets, feedKey, hurtsWhen, level, price, now]);
 
+  const cmp: 0 | 1 = hurtsWhen === "falls" ? 0 : 1;
+  const ladder = useMemo(() => findLadder(markets ?? [], feedKey, cmp, now), [markets, feedKey, cmp, now]);
   const spot = price ? toNum(price.price, price.expo) : 0;
   const exposureUsd = (() => { const v = Number(expAmt); return Number.isFinite(v) && v > 0 ? (expMode === "hold" ? v * spot : v) : 0; })();
   const feared = Number(level) > 0 ? Number(level) : rec ? toNum(rec.strike, rec.expo) : 0;
@@ -109,6 +113,12 @@ export default function ProtectPage() {
                 {loss > 0 && <p className="text-xs text-stone-500">All-or-nothing: the payout is fixed. It pays the full amount if the condition is true at expiry and nothing otherwise; a bigger move is not paid extra.</p>}
               </div>
             )}
+          </li>
+          <li className="rounded-xl border border-stone-200 bg-white p-4">
+            <p className="text-sm font-semibold">Or: a Smart Cover ladder (bigger move, bigger payout)</p>
+            {ladder.length >= 2
+              ? <div className="mt-2"><LadderPanel rungs={ladder} comparator={cmp} now={now} /></div>
+              : <p className="mt-2 text-sm text-stone-600">No ladder is available for {feed.label} when the price {hurtsWhen} — it needs at least two open markets at different strikes with the same expiry.</p>}
           </li>
         </ol>
       </section>
