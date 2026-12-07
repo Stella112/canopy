@@ -8,3 +8,12 @@ export function CoverDisclosure({ compact = false }: { compact?: boolean }) {
     </div>
   );
 }
+
+export function GuardDisclosure() {
+  return (
+    <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
+      <p className="font-medium">Guard monitors and alerts. It cannot guarantee that liquidation is avoided.</p>
+      <p className="mt-1">Canopy never trades for you. Alerts are sent by the Canopy keeper, which runs locally for this devnet demo.</p>
+    </div>
+  );
+}

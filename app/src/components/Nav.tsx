@@ -10,6 +10,9 @@ const LINKS = [
   { href: "/protect", label: "Protect" },
   { href: "/explore", label: "Explore" },
   { href: "/pools", label: "Pools" },
+  { href: "/perps", label: "Perps" },
+  { href: "/guard", label: "Guard" },
+  { href: "/lock", label: "Lock" },
   { href: "/portfolio", label: "Portfolio" },
 ];
 

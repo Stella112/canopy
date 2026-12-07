@@ -20,7 +20,7 @@ export const PM_IDL = JSON.parse(fs.readFileSync(path.join(ROOT, "idls/pm_amm.js
 export const PM = new PublicKey(CFG.pmAmmProgram);
 export const COVER = new PublicKey(CFG.coverProgram);
 export const METAPLEX = new PublicKey(CFG.metaplexTokenMetadata);
-export { TOKEN_PROGRAM_ID, SystemProgram, SYSVAR_RENT_PUBKEY };
+export { TOKEN_PROGRAM_ID, SystemProgram, SYSVAR_RENT_PUBKEY, PublicKey };
 
 export const log = (...a) => console.log(new Date().toISOString(), ...a);
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

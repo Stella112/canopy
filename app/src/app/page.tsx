@@ -2,12 +2,13 @@ import Link from "next/link";
 import { CoverDisclosure } from "@/components/Disclosures";
 import { Badge } from "@/components/Badge";
 
-const MODULES: { name: string; desc: string; label: "LIVE (devnet)" | "SIMULATED" | "ROADMAP"; href?: string }[] = [
+const MODULES: { name: string; desc: string; label: "LIVE (devnet)" | "LIVE (mainnet data)" | "SIMULATED" | "ROADMAP"; href?: string }[] = [
   { name: "Cover", desc: "Buy a payout that triggers if a price crosses your threshold at expiry. Settled on-chain from Pyth.", label: "LIVE (devnet)", href: "/explore" },
   { name: "Protect", desc: "Describe your exposure; get a recommended cover with a live AMM quote.", label: "LIVE (devnet)", href: "/protect" },
   { name: "Pools & Circles", desc: "Share protection with family or a co-op through a non-custodial pooled vault and a shareable link.", label: "LIVE (devnet)", href: "/pools" },
-  { name: "Guard", desc: "Telegram alerts when price nears your liquidation level or a market settles.", label: "ROADMAP" },
-  { name: "Lock", desc: "Hedge calculator and read-only Phoenix perp markets.", label: "ROADMAP" },
+  { name: "Guard", desc: "Telegram alerts when price nears your liquidation level or a market settles.", label: "LIVE (devnet)", href: "/guard" },
+  { name: "Lock", desc: "Hedge calculator with read-only Phoenix perp market data (mainnet). You place trades on Phoenix yourself.", label: "LIVE (mainnet data)", href: "/lock" },
+  { name: "Protected Perps", desc: "Your perp position, a recommended cover with a live quote, and a Guard alert on one screen.", label: "LIVE (devnet)", href: "/perps" },
 ];
 
 export default function Home() {

@@ -1,0 +1,18 @@
+T3 fact checks — Mon 7 Dec 2026 ~18:20 WAT (curl from this machine)
+
+1. Telegram deep links — https://core.telegram.org/bots/features (fetched, 117106 bytes):
+   "A-Z, a-z, 0-9, _ and - are allowed. ... The parameter can be up to 64 characters long."
+   "https://t.me/your_bot?start=airplane ... you will receive: /start airplane"
+2. Vercel geo headers — https://vercel.com/docs/headers/request-headers:
+   x-vercel-ip-country: "ISO 3166-1 country code for the country associated with the location of the requester's public IP address."
+   x-vercel-ip-country-region: "ISO 3166-2 code for the first level region ..."
+3. Phoenix market pages: https://phoenix.trade/<SYMBOL> -> 308 -> https://www.phoenix.trade/<SYMBOL> -> 200.
+   Homepage links markets by symbol (href="/ZEC", "/TSLA", ... and "/markets"). Note: unknown symbols also return 200 (SPA),
+   so we only link symbols present in /v1/view/exchange/markets.
+4. Phoenix trader state shape — @ellipsis-labs/rise@0.13.0 src/api/traders/traderState.ts (unpkg):
+   TraderStateSnapshotResponse { authority, traderPdaIndex, slot, slotIndex, snapshot: { subaccounts: TraderStateSubaccountSnapshot[] } }
+   Subaccount { positions: { symbol, basePositionLots, basePositionUnits?, entryPriceUsd?, ... }[], margin?: { positions: Record<string, { liquidationPrice: TokenAmount, positionValue, ... }> } }
+   TokenAmount { value: number, decimals: number, ui: string }  (src/primitives/TokenAmount/types.ts)
+   Live sample /v1/trader/state/H9WZ…9MrX: {"authority":...,"snapshot":{"version":1,"capabilities":{"state":"uninitialized",...},"subaccounts":[]}}
+5. Phoenix stats route returns mark_price/spot_price/open_interest only (s3_stats.json) — no funding rate field, so Canopy shows no funding estimate.
+6. Hermes /v2/updates/price/latest needs an API key (FACTS P8) — Guard reads devnet Pyth push accounts on-chain instead.
