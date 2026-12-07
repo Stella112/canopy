@@ -69,3 +69,12 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - **Fixes:** position refreshes after buy; receipt "Quoted X · received Y" persists (was overwritten by quote refresh).
 - **S5:** Telegram message delivered to human chat (message_id 3, chat 1742494641); wallet connect + devnet signing from the browser proven by the buys above. S5 PASS pending human confirming the Telegram message was seen.
 - **Next:** T2 Pools + Circles.
+
+## Mon 7 Dec 2026 18:05 WAT — T2 Pools: deployed + two-wallet end-to-end PASS on devnet
+- **Deployed:** `canopy_pool` `HFA2b2KFk9ys4x6G7GYzbprLtJ9mNvLQE8DksGGTzbY4`, deploy sig `51EcsRrERBeaVPa1zHyD3MkPTwYeZiS9gJvceiHcBRMpD3F6BWJ54qfZE6XLrqetpFaLJ4fZNHCBdxhkpKF2daJW` (`docs/spikes/t2_deploy_pool.txt`). Deployer funded from the WSL wallet: `3ABnSSrZrNVmEyx9AuwcdjbqV7x35PGsxkpFEp5d4nrmbKX21tKMSxjsXsQw2W3xTicuJyS4FjQ9Yj3oZCSFSx1h`.
+- **Run (`scripts/pool-run.mjs`, log `docs/spikes/t2_pool_run.txt`):** pool `752g5M386e6273Tg8wqv2WNruKtp2UYmdbPathxs7Gf6`, threshold >60%. A (AXhBTL…) deposits 60, B (DxRivZ…) deposits 40. A proposes buy 50 on SOL<60.1806 (5-min market). Rejected as designed: B withdraw during proposal (`NotIdle`), A double vote (`CannotVote`), execute at exactly 60% (`ThresholdNotMet`). B votes → execute (PDA-signed CPI mint_pair+swap): `NbZw6wd8…`. Resolved from Pyth (59.691 < 60.181 → YES): `4Sb98yk5…`. Pool claim → vault: `5L2Zov3y…`. Withdrawals: A 85.792999 (60.0000%) `ScFgj4Xi…`, B 57.195334 (40.0000%) `nGXrKs1k…`. Pool ends IDLE, 0 shares, 0 USDC.
+- **Note:** vault received 92.988333 YES vs simulated quote 93.017089 (−0.03%, inside the 3% min_out). Quote and execute were ~4 s apart; I have not proven the cause, so the UI shows quote and received separately.
+- **UI:** `/pool/752g5M…` decodes the live pool (HOLDING, 2 members, 50.00 USDC, >60%); `/circle?p=…&m=…` renders pool + 4-market watchlist from the URL alone.
+- **Tests:** pool math 12/12 (VPS `cargo test -p canopy_pool --lib`).
+- **Open for acceptance:** "share link opens on another device" needs a public URL — will be shown once the Vercel deploy exists (T6, human creates project).
+- **Next:** T3 Guard / Lock / Protected Perps.

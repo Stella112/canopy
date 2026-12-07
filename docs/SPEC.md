@@ -56,5 +56,6 @@ Push accounts keep only the latest update, so "first update after expiry" is unp
 ## D10. Pools (S4)
 
 - PDA-owned vault buying YES via CPI (`mint_pair` + `swap_yes_no`) and claiming via CPI proven on devnet (S4 §4). Non-zero PDA payout not yet observed (NO won in the spike) → covered by T2 tests.
+- **T2 (Mon 18:05 WAT):** non-zero PDA payout observed: vault claimed 92.988333 USDC for YES and paid members 60/40 exactly (`docs/spikes/t2_pool_run.txt`). Threshold rule = strictly greater than `threshold_bps` of total shares; deposits/withdrawals only while IDLE; no admin instruction exists.
 
 _Pending: S5 (Telegram, wallet)._

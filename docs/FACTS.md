@@ -74,6 +74,7 @@ Seeded from CLAUDE.md §5 on Mon 7 Dec 2026 15:00 WAT.
 | P10 | Pyth `PriceUpdateV2` read inside an on-chain tx on devnet (SOL/USD push acct, Full) | [✓] | S4 `read_price` sig `5iiH8bcT…` | Mon 16:32 |
 | A11 | pm-AMM `initialize_market` / `resolve_market` / `mint_pair` / `swap_yes_no` / `claim_winnings` are CPI-callable with a PDA signer (authority, payer, trader) | [✓] | S4 §4 sigs `3vf5QK6m…`, `3xQtB7TQ…`, `416AV9Z1…`, `5USNtuHM…` | Mon 16:39 |
 | E6 | `canopy_cover` deployed on devnet `9rzc1Lizcmf3a7x3hrVR41ARvCbmCN3XeWNdZQEv1U29`; test-USDC mint `2sLHgXTt89g94NwZQfwMEpUJ2Q7uLESqiD1tim6wjk9X` (authority = VPS deployer) | [✓] | `docs/spikes/t1_deploy_cover.txt`, `docs/spikes/t1_init.txt` | Mon 17:14 |
+| E7 | `canopy_pool` deployed on devnet `HFA2b2KFk9ys4x6G7GYzbprLtJ9mNvLQE8DksGGTzbY4` (upgrade authority = VPS deployer `8VBN39V6…`, SBPF v3) | [✓] | `docs/spikes/t2_deploy_pool.txt` | Mon 17:55 |
 | T5 | Helius devnet RPC (`devnet.helius-rpc.com`, key in `.env` only) serves the same cluster as public devnet (genesis `EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG`, version 4.5.0-rc.1) | [✓] | getGenesisHash on both endpoints | Mon 17:22 |
 | T6 | Telegram bot `@canopysolbot` (id 9263332449) token valid via getMe | [✓] | `docs/spikes/s5_telegram_output.txt` | Mon 16:49 |
 

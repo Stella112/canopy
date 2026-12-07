@@ -1,0 +1,16 @@
+$ solana program deploy ws/target/deploy/canopy_pool.so --program-id pool-program.json --keypair deployer.json --url devnet
+Program Id: HFA2b2KFk9ys4x6G7GYzbprLtJ9mNvLQE8DksGGTzbY4
+
+Signature: 51EcsRrERBeaVPa1zHyD3MkPTwYeZiS9gJvceiHcBRMpD3F6BWJ54qfZE6XLrqetpFaLJ4fZNHCBdxhkpKF2daJW
+
+
+Program Id: HFA2b2KFk9ys4x6G7GYzbprLtJ9mNvLQE8DksGGTzbY4
+Owner: BPFLoaderUpgradeab1e11111111111111111111111
+ProgramData Address: GksTC9NwZciW6mGtupdWs2c3k5NNDTMABabbM2redJ4r
+Authority: 8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg
+Last Deployed In Slot: 530528468
+Data Length: 266512 (0x41110) bytes
+Balance: 0.686713875 SOL
+
+deployer balance: 1.793908975 SOL
+DEPLOY_DONE

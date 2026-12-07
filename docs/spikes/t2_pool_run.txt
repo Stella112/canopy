@@ -1,0 +1,90 @@
+2026-12-07T16:55:43.245Z member A AXhBTLrrbcyQEQokSsUbQD2GRJh1GfHPGssbcr4pTx3o member B DxRivZHeKvzGjC1aQcCQE2FTMP5tyjnEQHmrfoqyVPTb
+2026-12-07T16:55:43.262Z spot 60.18062200 (expo -8, publish 1796662529) → strike 60.18062200 raw 6018062200, BELOW, expiry 2026-12-07T17:01:13.000Z
+2026-12-07T16:55:44.226Z create_cover_market: 2emtcE7FWsFzXPEwRMt4qNXARw7tMCjdme6eqFUTiZfLTaqrPZiTyrpeLu2mzkanZmeN8ef3DnCESYgZ67fqTU7J
+   | Program log: COVER created: market=5yna5981KUt5mBfQjbeNoQT3yigVs6kjNwBj8GhXAcHq feed=[239, 13, 139, 111, 218, 44, 235, 164, 29, 161, 93, 64, 149, 209, 218, 57, 42, 13, 47, 142, 208, 198, 199, 188, 15, 76, 250, 200, 194, 128, 181, 109] cmp=0 strike=6018062200 expo=-8 expiry=1796662873 window=300 max_conf_bps=50
+2026-12-07T16:55:46.049Z deposit_liquidity 200 test-USDC (Canopy seed liquidity): 5LTfwwXXpRuWJL19ub7GmEKZE8JaoiaS1TW99UzQz58LXZUUtLYVja59XsPUALEsoTNeSuc6LhEVoBqfJpYxfCip
+MARKET {"market":"5yna5981KUt5mBfQjbeNoQT3yigVs6kjNwBj8GhXAcHq","coverMarket":"85Wzw4jpxYnCTkaRrJ2JRpw2b5GmTpWuUUGd3bjXmGgX","feed":"SOL","cmp":"BELOW","strike":"6018062200","expo":-8,"endTs":1796662873,"createSig":"2emtcE7FWsFzXPEwRMt4qNXARw7tMCjdme6eqFUTiZfLTaqrPZiTyrpeLu2mzkanZmeN8ef3DnCESYgZ67fqTU7J","seedSig":"5LTfwwXXpRuWJL19ub7GmEKZE8JaoiaS1TW99UzQz58LXZUUtLYVja59XsPUALEsoTNeSuc6LhEVoBqfJpYxfCip"}
+2026-12-07T16:55:47.021Z create_pool (threshold 60%): 5sYhbNsq78TNSKpj9tPAKb4Aft9xWAmGRqdVnbLZ92dCQGk8HSAk1SB95sE8VubFSfzVJAhdmYjGXuqWYvVDiZPW
+   | Program log: POOL created: 752g5M386e6273Tg8wqv2WNruKtp2UYmdbPathxs7Gf6 threshold_bps=6000
+2026-12-07T16:55:47.022Z pool 752g5M386e6273Tg8wqv2WNruKtp2UYmdbPathxs7Gf6 vault_auth FNu8BbrzzRtm1R8gh3wNcm2R6mJLiN92TbWku4wy58Kc
+2026-12-07T16:55:55.537Z A join + deposit 60: 4NtcaquK6jeqnA2rnFbCrqgp5RCzwk8AmL6RaxrpY9RERLLeXaxyRg49zek6k9Fzb7HFxHTaCroaio11C2yV1SPC
+   | Program log: POOL deposit: 60000000 usdc → 60000000 shares (total 60000000 shares / 60000000 usdc)
+2026-12-07T16:55:56.528Z B join + deposit 40: 319ieSiqNU7pEB4tmntYxWpxetyfpDN6u1wcg566nVYqfwSDDG7oQ8KNNPCdAe8THPbdrNQZqU7JG4QARN1xoxia
+   | Program log: POOL deposit: 40000000 usdc → 40000000 shares (total 100000000 shares / 100000000 usdc)
+2026-12-07T16:55:56.570Z QUOTE for vault: 50 test-USDC → 93.017089 YES; min_out (swap leg, 3% tol) 41.726576
+2026-12-07T16:55:57.417Z A propose buy 50: 2PBWXx1SMksXuVnDA7UcrUxSuM3za8raQrtiRw4fPuLg7scoifxYLZKBvC5d3jQEBr7NZ9GWf2eR6Z5XBEYvfvWe
+   | Program log: POOL proposal #1: buy YES 50000000 usdc on 5yna5981KUt5mBfQjbeNoQT3yigVs6kjNwBj8GhXAcHq (min_out 41726576), yes 60000000/100000000
+2026-12-07T16:55:57.445Z NEG: B withdraw during proposal: failed as expected → Program log: AnchorError occurred. Error Code: NotIdle. Error Number: 6007. Error Message: Pool must be idle (no open proposal or position).
+2026-12-07T16:55:57.467Z NEG: A double vote: failed as expected → Program log: AnchorError thrown in programs/canopy_pool/src/lib.rs:139. Error Code: CannotVote. Error Number: 6012. Error Message: Already voted, no shares, or no open proposal.
+2026-12-07T16:55:58.438Z NEG: execute at 60% (needs >60%): failed as expected → Program log: AnchorError thrown in programs/canopy_pool/src/lib.rs:160. Error Code: ThresholdNotMet. Error Number: 6014. Error Message: Approval threshold not met.
+2026-12-07T16:55:59.409Z B vote YES: 5qC5o223SXZ5cyCKtmYZqDTe4YKVbFaJP4cpCsoh2Ft3zMUDpZxvqr783ucm3ifATXb8H6YEKTJXx118XBhLy9Zq
+   | Program log: POOL vote on #1: +40000000 → yes 100000000/100000000
+2026-12-07T16:56:00.292Z execute (CPI mint_pair + swap, vault_auth signer): NbZw6wd8drtMM6PEJQa9ShqSnPjxd1GgACvRAAFRdPcZrxgjVhpp5GTRRaFR5DVcyZ1gZvr6qe98N3mcBLFddWA
+   | Program log: POOL executed #1: bought YES with 50000000 usdc on 5yna5981KUt5mBfQjbeNoQT3yigVs6kjNwBj8GhXAcHq
+2026-12-07T16:56:00.331Z vault now holds 92.988333 YES (quote 93.017089); pool state HOLDING
+2026-12-07T16:56:00.415Z waiting… expiry 1796662873, now 1796662560
+2026-12-07T16:56:15.532Z waiting… expiry 1796662873, now 1796662575
+2026-12-07T16:56:30.655Z waiting… expiry 1796662873, now 1796662590
+2026-12-07T16:56:45.775Z waiting… expiry 1796662873, now 1796662605
+2026-12-07T16:57:00.910Z waiting… expiry 1796662873, now 1796662620
+2026-12-07T16:57:16.036Z waiting… expiry 1796662873, now 1796662636
+2026-12-07T16:57:31.171Z waiting… expiry 1796662873, now 1796662651
+2026-12-07T16:57:46.302Z waiting… expiry 1796662873, now 1796662666
+2026-12-07T16:58:01.427Z waiting… expiry 1796662873, now 1796662681
+2026-12-07T16:58:16.546Z waiting… expiry 1796662873, now 1796662696
+2026-12-07T16:58:31.667Z waiting… expiry 1796662873, now 1796662711
+2026-12-07T16:58:46.787Z waiting… expiry 1796662873, now 1796662726
+2026-12-07T16:59:01.946Z waiting… expiry 1796662873, now 1796662741
+2026-12-07T16:59:17.064Z waiting… expiry 1796662873, now 1796662757
+2026-12-07T16:59:32.168Z waiting… expiry 1796662873, now 1796662772
+2026-12-07T16:59:47.286Z waiting… expiry 1796662873, now 1796662787
+2026-12-07T17:00:02.403Z waiting… expiry 1796662873, now 1796662802
+2026-12-07T17:00:17.513Z waiting… expiry 1796662873, now 1796662817
+2026-12-07T17:00:32.637Z waiting… expiry 1796662873, now 1796662832
+2026-12-07T17:00:47.759Z waiting… expiry 1796662873, now 1796662847
+2026-12-07T17:01:02.889Z waiting… expiry 1796662873, now 1796662862
+2026-12-07T17:01:17.989Z SOL BELOW 60.18062200: waiting for a Pyth update at/after expiry (latest 1796662841 < 1796662873)
+2026-12-07T17:01:18.026Z waiting… expiry 1796662873, now 1796662878
+2026-12-07T17:01:33.902Z resolve SOL BELOW 60.18062200: 4Sb98yk5RSna7Zp1jbQseAP3jQy6iy44fG6CFhHagV13Wd7odGsdeUtonNsBgK29kATrXiqQhZZBEFQezHaPJ7mG
+   | Program log: Market 1796662543262 resolved: winning_side=Yes
+   | Program log: COVER resolved from Pyth: price=5969106264 conf=1393733 expo=-8 publish_time=1796662887 expiry=1796662873 strike=6018062200 cmp=0 -> YES
+2026-12-07T17:01:33.944Z waiting… expiry 1796662873, now 1796662893
+2026-12-07T17:01:49.067Z market RESOLVED: YES won (Pyth 5969106264 vs strike 6018062200)
+2026-12-07T17:01:49.885Z pool claim (CPI claim_winnings → vault): 5L2Zov3ywVtVvAWLtXyC5MW3U365RR7VFXVvXEH8yYmoqHQrYGne8Uz3UhRimTuWt2Jyh97vP5hnabTSA5ZRmDiq
+   | Program log: POOL claimed: +92988333 usdc → pool 142988333 usdc / 100000000 shares
+2026-12-07T17:01:49.901Z pool after claim: IDLE, 142.988333 test-USDC, 100.000000 shares
+2026-12-07T17:01:50.774Z A withdraw all 60.000000 shares: ScFgj4XiLZdsKNCcWZo4uq3WPsx5hS1AEhKEmfrUs5b8zN7qbpbsiKfkwymVNduU3gaH2dASGUp49BLEjWZ8rc3
+   | Program log: POOL withdraw: 60000000 shares → 85792999 usdc (total 40000000 shares / 57195334 usdc)
+2026-12-07T17:01:50.792Z A received 85.792999 test-USDC
+2026-12-07T17:01:51.734Z B withdraw all 40.000000 shares: nGXrKs1kd8YypQKD53ZsGoRj2Kr42sXGbiUYvNy6vhCssAsxvkSdTeWbS3bR6LAChMqEJuLGUTBK79tf9R6bkZM
+   | Program log: POOL withdraw: 40000000 shares → 57195334 usdc (total 0 shares / 0 usdc)
+2026-12-07T17:01:51.750Z B received 57.195334 test-USDC
+2026-12-07T17:01:51.750Z pro-rata check: A 85.792999 (60.0000%), B 57.195334 (40.0000%), expected 60% / 40%
+POOLRUN {
+  "pool": "752g5M386e6273Tg8wqv2WNruKtp2UYmdbPathxs7Gf6",
+  "market": "5yna5981KUt5mBfQjbeNoQT3yigVs6kjNwBj8GhXAcHq",
+  "quotedYes": "93017089",
+  "vaultYes": "92988333",
+  "withdrawA": "85792999",
+  "withdrawB": "57195334",
+  "poolEnd": {
+    "usdc": "0",
+    "shares": "0",
+    "state": "IDLE"
+  },
+  "sigs": {
+    "createPool": "5sYhbNsq78TNSKpj9tPAKb4Aft9xWAmGRqdVnbLZ92dCQGk8HSAk1SB95sE8VubFSfzVJAhdmYjGXuqWYvVDiZPW",
+    "joinDepositA": "4NtcaquK6jeqnA2rnFbCrqgp5RCzwk8AmL6RaxrpY9RERLLeXaxyRg49zek6k9Fzb7HFxHTaCroaio11C2yV1SPC",
+    "joinDepositB": "319ieSiqNU7pEB4tmntYxWpxetyfpDN6u1wcg566nVYqfwSDDG7oQ8KNNPCdAe8THPbdrNQZqU7JG4QARN1xoxia",
+    "propose": "2PBWXx1SMksXuVnDA7UcrUxSuM3za8raQrtiRw4fPuLg7scoifxYLZKBvC5d3jQEBr7NZ9GWf2eR6Z5XBEYvfvWe",
+    "negWithdraw": null,
+    "negDoubleVote": null,
+    "negExecute": null,
+    "voteB": "5qC5o223SXZ5cyCKtmYZqDTe4YKVbFaJP4cpCsoh2Ft3zMUDpZxvqr783ucm3ifATXb8H6YEKTJXx118XBhLy9Zq",
+    "execute": "NbZw6wd8drtMM6PEJQa9ShqSnPjxd1GgACvRAAFRdPcZrxgjVhpp5GTRRaFR5DVcyZ1gZvr6qe98N3mcBLFddWA",
+    "yesWon": true,
+    "claim": "5L2Zov3ywVtVvAWLtXyC5MW3U365RR7VFXVvXEH8yYmoqHQrYGne8Uz3UhRimTuWt2Jyh97vP5hnabTSA5ZRmDiq",
+    "withdrawA": "ScFgj4XiLZdsKNCcWZo4uq3WPsx5hS1AEhKEmfrUs5b8zN7qbpbsiKfkwymVNduU3gaH2dASGUp49BLEjWZ8rc3",
+    "withdrawB": "nGXrKs1kd8YypQKD53ZsGoRj2Kr42sXGbiUYvNy6vhCssAsxvkSdTeWbS3bR6LAChMqEJuLGUTBK79tf9R6bkZM"
+  }
+}
