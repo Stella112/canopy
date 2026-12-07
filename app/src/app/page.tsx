@@ -8,6 +8,8 @@ const MODULES: { name: string; desc: string; label: "LIVE (devnet)" | "LIVE (mai
   { name: "Pools & Circles", desc: "Share protection with family or a co-op through a non-custodial pooled vault and a shareable link.", label: "LIVE (devnet)", href: "/pools" },
   { name: "Guard", desc: "Telegram alerts when price nears your liquidation level or a market settles.", label: "LIVE (devnet)", href: "/guard" },
   { name: "Lock", desc: "Hedge calculator with read-only Phoenix perp market data (mainnet). You place trades on Phoenix yourself.", label: "LIVE (mainnet data)", href: "/lock" },
+  { name: "Find protection", desc: "Say what worries you; see open markets, what Canopy can create, or an honest \"not yet\".", label: "LIVE (devnet)", href: "/find" },
+  { name: "Existing-market discovery", desc: "List inflation and rate markets from other venues (World). Needs an API key.", label: "ROADMAP" },
   { name: "Protected Perps", desc: "Your perp position, a recommended cover with a live quote, and a Guard alert on one screen.", label: "LIVE (devnet)", href: "/perps" },
 ];
 

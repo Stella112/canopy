@@ -77,4 +77,9 @@ Seeded from CLAUDE.md §5 on Mon 7 Dec 2026 15:00 WAT.
 | E7 | `canopy_pool` deployed on devnet `HFA2b2KFk9ys4x6G7GYzbprLtJ9mNvLQE8DksGGTzbY4` (upgrade authority = VPS deployer `8VBN39V6…`, SBPF v3) | [✓] | `docs/spikes/t2_deploy_pool.txt` | Mon 17:55 |
 | T5 | Helius devnet RPC (`devnet.helius-rpc.com`, key in `.env` only) serves the same cluster as public devnet (genesis `EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG`, version 4.5.0-rc.1) | [✓] | getGenesisHash on both endpoints | Mon 17:22 |
 | T6 | Telegram bot `@canopysolbot` (id 9263332449) token valid via getMe | [✓] | `docs/spikes/s5_telegram_output.txt` | Mon 16:49 |
+| T7 | Telegram deep link `t.me/<bot>?start=<param>`: param `A-Z a-z 0-9 _ -`, max 64 chars; bot receives `/start <param>` | [✓] | core.telegram.org/bots/features (`docs/spikes/t3_facts.txt` #1) | Mon 21:50 |
+| T8 | Vercel `x-vercel-ip-country` = ISO 3166-1 country of requester IP; `x-vercel-ip-country-region` = ISO 3166-2 first-level region | [✓] | vercel.com/docs/headers/request-headers (`t3_facts.txt` #2) | Mon 21:50 |
+| T9 | Phoenix market page `https://www.phoenix.trade/<SYMBOL>` (308 from phoenix.trade); trader-state schema + `TokenAmount {value, decimals, ui}` from `@ellipsis-labs/rise@0.13.0` source | [✓] | curl + unpkg (`t3_facts.txt` #3–4) | Mon 21:55 |
+| W1 | World documented API: Metadata `https://api.world.xyz`, Order `https://quote-api.world.xyz`; every request needs `x-api-key` (no key → 403); key via form, 2–5 days. Restricted-country list at `docs.world.xyz/countries.md` | [✓] | `docs/spikes/S6.md`, `s6_output.txt` | Mon 22:10 |
+| D1 | DFlow official docs (pond.dflow.net) no longer document prediction markets; `dev-prediction-markets-api.dflow.net` NXDOMAIN; `prediction-markets-api.dflow.net` 403 | [✓] | `docs/spikes/S6.md`, `s6_output.txt` | Mon 22:10 |
 

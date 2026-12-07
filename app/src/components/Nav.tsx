@@ -7,6 +7,7 @@ import dynamic from "next/dynamic";
 const WalletMultiButton = dynamic(() => import("@solana/wallet-adapter-react-ui").then((m) => m.WalletMultiButton), { ssr: false });
 
 const LINKS = [
+  { href: "/find", label: "Find" },
   { href: "/protect", label: "Protect" },
   { href: "/explore", label: "Explore" },
   { href: "/pools", label: "Pools" },

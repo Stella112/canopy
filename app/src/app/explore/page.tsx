@@ -1,4 +1,5 @@
 "use client";
+import { ExistingMarkets } from "@/components/ExistingMarkets";
 import { useState } from "react";
 import { FEEDS, fmtPrice } from "@/lib/canopy";
 import { Badge } from "@/components/Badge";
@@ -56,6 +57,7 @@ export default function ExplorePage() {
         )}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{shown.map((m) => <MarketCard key={m.address.toBase58()} m={m} />)}</div>
       </section>
+      <ExistingMarkets />
     </div>
   );
 }

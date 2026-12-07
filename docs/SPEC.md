@@ -58,4 +58,11 @@ Push accounts keep only the latest update, so "first update after expiry" is unp
 - PDA-owned vault buying YES via CPI (`mint_pair` + `swap_yes_no`) and claiming via CPI proven on devnet (S4 §4). Non-zero PDA payout not yet observed (NO won in the spike) → covered by T2 tests.
 - **T2 (Mon 18:05 WAT):** non-zero PDA payout observed: vault claimed 92.988333 USDC for YES and paid members 60/40 exactly (`docs/spikes/t2_pool_run.txt`). Threshold rule = strictly greater than `threshold_bps` of total shares; deposits/withdrawals only while IDLE; no admin instruction exists.
 
-_Pending: S5 (Telegram, wallet)._
+## D11. Guard, Lock, Protected Perps (T3)
+
+- **Guard** = `keeper/guard.mjs`, monitor only (no keypair). Subscriptions via Telegram deep link payloads (`p_<FEED>_<L|S>_<liq>_<distBps>`, `m_<coverMarket>`), stored in local SQLite `keeper/data/guard.sqlite` (gitignored; chat id → payload → last state). Prices from devnet Pyth push accounts (Hermes latest needs a key, P8); prices older than 10 min are skipped. Messages only on state change (FAR/NEAR/BREACHED; OPEN/EXPIRING(≤10 min)/EXPIRED/SETTLED/UNRESOLVED).
+- **Lock** = hedge calculator (exposure × ratio ÷ Phoenix mark; margin = notional ÷ leverage ≤ market max; open fee = notional × taker fee). Funding not estimated (no rate in public stats). Link-out to Phoenix only; no orders.
+- **Protected Perps** reads Phoenix positions by wallet (mainnet, read-only) or takes user entry (SIMULATED). Recommends the OPEN cover on the same feed (long → BELOW, short → ABOVE) with strike closest to the liquidation price; premium = live AMM quote via BuyPanel.
+- **Geo gate** on the Phoenix link-out: server `/api/geo` + attestation checkbox. Blocks US, CA, GB, CU, IR, KP, SY, RU, BY and **all of UA** (conservative default for D9 — human may narrow to regions).
+
+_S5 passed (Telegram message + browser-signed devnet tx)._

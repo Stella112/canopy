@@ -1,0 +1,30 @@
+== DFlow docs index (pond.dflow.net/llms.txt): prediction-market pages?
+0
+== DFlow docs endpoints page (Trading API only):
+| Trading API | `https://dev-quote-api.dflow.net` |
+| Trading API WebSocket | `wss://dev-quote-api.dflow.net` |
+| Equities Submit API | `https://submit.dev-equities-api.dflow.net` |
+| Trading API | `https://quote-api.dflow.net` |
+| Trading API WebSocket | `wss://quote-api.dflow.net` |
+| Equities Submit API | `https://submit.equities-api.dflow.net` |
+== DFlow Metadata API hosts from CLAUDE.md §5 [R]:
+dev-prediction-markets-api.dflow.net  HTTP 000
+(no response)
+prediction-markets-api.dflow.net  HTTP 403
+Address:  10.2.0.1
+
+== World docs (docs.world.xyz/llms.txt): API pages
+- [Restricted Countries](https://docs.world.xyz/countries.md): Countries and territories where the World Prediction Markets Services are not available
+- [API keys](https://docs.world.xyz/api-access/api-keys.md): How to request an API key
+- [Endpoints](https://docs.world.xyz/api-access/endpoints.md): World endpoints for Trading and Metadata APIs
+- [Authenticating Requests](https://docs.world.xyz/recipes/authenticating-requests.md): How to authenticate requests with World API keys
+- [Discover Markets](https://docs.world.xyz/recipes/discover-markets.md): Ways to find World markets and the outcome mints you trade against.
+== World endpoints page:
+> World endpoints for Trading and Metadata APIs
+Every request [passes an API key as the `x-api-key` header](https://docs.world.xyz/recipes/authenticating-requests).
+| Order API | `https://quote-api.world.xyz` |
+| Metadata API | `https://api.world.xyz` |
+== World API without a key:
+events HTTP 403
+== World API key process:
+To access World's endpoints, request an API key using the form below. We will get back to you within 2-5 days.
