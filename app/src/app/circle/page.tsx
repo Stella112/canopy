@@ -4,11 +4,24 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useConnection } from "@solana/wallet-adapter-react";
 import { PublicKey } from "@solana/web3.js";
+import { Buffer } from "buffer";
 import { Badge } from "@/components/Badge";
 import { MarketCard } from "@/components/MarketCard";
 import { useCoverMarkets } from "@/components/useCanopy";
-import { fmtUsdc } from "@/lib/canopy";
+import { COVER, fmtUsdc } from "@/lib/canopy";
+import { BOT_NAME, marketWatchPayload, telegramLink } from "@/lib/guard";
 import { fetchPool, type Pool } from "@/lib/pool";
+
+/** Telegram deep link: the Guard keeper alerts this chat before the market expires and when it settles. */
+function AlertLink({ coverMarket, label }: { coverMarket: string; label: string }) {
+  const link = telegramLink(marketWatchPayload(coverMarket));
+  if (!link) return null;
+  return (
+    <a href={link} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex rounded-lg bg-sky-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-sky-700">
+      {label} (@{BOT_NAME})
+    </a>
+  );
+}
 
 /** Circles: a shareable link = pool id (p) + market watchlist (m, comma-separated). No backend, no accounts. */
 function CircleView() {
@@ -38,13 +51,25 @@ function CircleView() {
               <p className="text-sm text-stone-600">{pool.memberCount} members · {fmtUsdc(pool.usdc)} test-USDC · {pool.state.toLowerCase()} → open pool</p>
             </Link>
           ) : <p className="mt-1 text-sm text-stone-500">Loading pool…</p>}
+          {pool && pool.state === "HOLDING" && (
+            <AlertLink label="Alert me when the pool's cover settles"
+              coverMarket={PublicKey.findProgramAddressSync([Buffer.from("cover"), pool.positionMarket.toBuffer()], COVER)[0].toBase58()} />
+          )}
         </div>
       )}
       {watch.length > 0 && (
         <section>
           <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-stone-500">Watchlist</h2>
           {!markets && <p className="text-stone-500">Loading…</p>}
-          <div className="grid gap-3 sm:grid-cols-2">{watched.map((x) => <MarketCard key={x.address.toBase58()} m={x} />)}</div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {watched.map((x) => (
+              <div key={x.address.toBase58()}>
+                <MarketCard m={x} />
+                {x.status === "OPEN" && <AlertLink coverMarket={x.address.toBase58()} label="Get alerts for this market" />}
+              </div>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-stone-500">Everyone who opens this link can turn on the same Telegram alerts: before expiry and when the market settles. Guard monitors and alerts; it never trades.</p>
         </section>
       )}
       {!poolKey && watch.length === 0 && (

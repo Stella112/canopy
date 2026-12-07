@@ -1,7 +1,7 @@
 // T2 acceptance run (devnet): two wallets join one pool, approve a cover purchase by share-weighted vote,
 // the purchase executes via CPI, the market settles from Pyth, the pool claims, and each wallet withdraws
 // its pro-rata share. Negative tests: withdraw during proposal, double vote, execute below threshold.
-// Usage (VPS): ADMIN_KEYPAIR=... MEMBER_A=... MEMBER_B=... KEEPER_KEYPAIR=... node scripts/pool-run.mjs [--duration 330]
+// Usage (VPS): ADMIN_KEYPAIR=... MEMBER_A=... MEMBER_B=... KEEPER_KEYPAIR=... node scripts/pool-run.mjs [--duration 330] [--auto-claim]
 import { PublicKey, Transaction, LAMPORTS_PER_SOL, SystemProgram, TransactionMessage, VersionedTransaction, sendAndConfirmTransaction } from "@solana/web3.js";
 import { getOrCreateAssociatedTokenAccount, mintTo, createAssociatedTokenAccountIdempotentInstruction, getAccount, AccountLayout } from "@solana/spl-token";
 import {
@@ -88,7 +88,15 @@ for (;;) {
   log(`waiting… expiry ${mk.endTs}, now ${Math.floor(Date.now() / 1000)}`);
   await sleep(15_000);
 }
-sigs.claim = await send(conn, [A], [ixPoolClaim(cp.pool, mint, p)], "pool claim (CPI claim_winnings → vault)");
+if (process.argv.includes("--auto-claim")) {
+  // No member acts: the keeper's own loop (tick → claimPools) must claim the payout into the vault.
+  for (let ps = await poolState(cp.pool); ps.stateName === "HOLDING"; ps = await poolState(cp.pool)) {
+    log("pool still HOLDING — waiting for the keeper to claim"); await tick(); await sleep(10_000);
+  }
+  log("pool claimed by the KEEPER (no member signed)");
+} else {
+  sigs.claim = await send(conn, [A], [ixPoolClaim(cp.pool, mint, p)], "pool claim (CPI claim_winnings → vault)");
+}
 const ps = await poolState(cp.pool);
 log(`pool after claim: ${ps.stateName}, ${fmt6(ps.usdc)} test-USDC, ${fmt6(ps.totalShares)} shares`);
 

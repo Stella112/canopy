@@ -91,7 +91,7 @@ export default function PoolPage({ params }: { params: Promise<{ address: string
                 )}
               </>
             ) : <p>Loading market…</p>}
-            <p className="mt-2 text-xs text-stone-500">Deposits and withdrawals reopen after the pool claims.</p>
+            <p className="mt-2 text-xs text-stone-500">After settlement Canopy&apos;s keeper claims the payout into the pool automatically (anyone may trigger it; the money can only go to this pool&apos;s vault). Deposits and withdrawals reopen after the claim.</p>
           </div>
         )}
 

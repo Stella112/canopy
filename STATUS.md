@@ -132,3 +132,9 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - `POST /api/faucet` tops a wallet up to 100 test-USDC (transfer; faucet pays the token-account rent); 5/IP/hour best effort. "Get test-USDC" button in the buy panel (balance < 100) and in Create-market when liquidity exceeds balance.
 - Evidence (`docs/spikes/t8_faucet.txt`): fresh wallet received 100 (`4SSoNFCu…`); repeat refused; bad address → 400.
 - `FAUCET_KEYPAIR` set on Vercel Production as a sensitive env var; locally in gitignored `app/.env.local`.
+
+## Mon 7 Dec 2026 23:30 WAT — Description gaps closed (human: "Yes, build them")
+- **Pool auto-claim:** keeper (`keeper/resolver.mjs` → `claimPools`) claims settled pool positions. Proof `docs/spikes/t9_pool_autoclaim.txt`: pool `5zduXaEW…` held 92.997960 YES; no member signed; keeper resolved (YES) and claimed `AV2wLHMn…`; A/B withdrew 85.798776 / 57.199184 = 60.0000% / 40.0000%. VPS keeper restarted with the new code.
+- **Circles alerts:** "Get alerts for this market" (and "when the pool's cover settles") Telegram links on the Circle page; checked in browser (link `t.me/canopysolbot?start=m_61hRLo4A…`, pool-derived address matches the market). Pressing Start in Telegram is a human step — not re-tested here (same payload as T3 market alerts).
+- **Explore Inflation** category with honest empty state (checked in browser).
+- Found: pm-AMM minimum market duration is >300 s (first proof attempt with 240 s → InvalidDuration; rerun with 330 s).

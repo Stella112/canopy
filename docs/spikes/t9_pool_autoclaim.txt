@@ -1,0 +1,101 @@
+2026-12-07T22:18:15.185Z member A AXhBTLrrbcyQEQokSsUbQD2GRJh1GfHPGssbcr4pTx3o member B DxRivZHeKvzGjC1aQcCQE2FTMP5tyjnEQHmrfoqyVPTb
+2026-12-07T22:18:15.215Z spot 59.23295883 (expo -8, publish 1796681890) → strike 59.23295883 raw 5923295883, BELOW, expiry 2026-12-07T22:23:45.000Z
+2026-12-07T22:18:16.110Z create_cover_market: 29kucctzWrJwiSp3VZBVF2BP74RYjWokcoFeC24hjBnKvm7JidTLQ9vpiZdDmjJVnmF8V6CqDbGge4jd8A2wXg1Q
+   | Program log: COVER created: market=AkyPG2u2mHohdKspmyFnBo1dmyaKjboTCk3jDse217g6 feed=[239, 13, 139, 111, 218, 44, 235, 164, 29, 161, 93, 64, 149, 209, 218, 57, 42, 13, 47, 142, 208, 198, 199, 188, 15, 76, 250, 200, 194, 128, 181, 109] cmp=0 strike=5923295883 expo=-8 expiry=1796682225 window=300 max_conf_bps=50
+2026-12-07T22:18:18.060Z deposit_liquidity 200 test-USDC (Canopy seed liquidity): 3hMqAVme3VLg9SB63yonAaQrJmGxuf5wnVmUSiXMmptSdmSpyfz5YTnwkZJyDH55MdY8GKkCeeS5XLrrnN3K6Lsg
+MARKET {"market":"AkyPG2u2mHohdKspmyFnBo1dmyaKjboTCk3jDse217g6","coverMarket":"61hRLo4AS7FXqdoqm3c3GLWKiDW5kPVkJ9ohREuxZku7","feed":"SOL","cmp":"BELOW","strike":"5923295883","expo":-8,"endTs":1796682225,"createSig":"29kucctzWrJwiSp3VZBVF2BP74RYjWokcoFeC24hjBnKvm7JidTLQ9vpiZdDmjJVnmF8V6CqDbGge4jd8A2wXg1Q","seedSig":"3hMqAVme3VLg9SB63yonAaQrJmGxuf5wnVmUSiXMmptSdmSpyfz5YTnwkZJyDH55MdY8GKkCeeS5XLrrnN3K6Lsg"}
+2026-12-07T22:18:19.019Z create_pool (threshold 60%): NPgDoFxHhpFYKZKpgX7F4o3JELcpU5umiiNuScutxfac917WDYcmWfKnc52sRCdUC8Ksj2ciPyLtZPF2yQhQ4Ry
+   | Program log: POOL created: 5zduXaEWYE5KLK2rxn2ZuCkX3gYSu45JdiHGtF98AzcS threshold_bps=6000
+2026-12-07T22:18:19.020Z pool 5zduXaEWYE5KLK2rxn2ZuCkX3gYSu45JdiHGtF98AzcS vault_auth CC3HjEJsb2RYFBBck6VTJmxw5SAY9WwkJdxPXPCF9D4u
+2026-12-07T22:18:20.001Z A join + deposit 60: Uum17zCYuk7gPmcmNjag3u2AZfgsfVikxBSzarCgYsGuVYhSASYfLxMA76Yh5pJsU4pgfRK1DMQqSquNrbhbk1n
+   | Program log: POOL deposit: 60000000 usdc → 60000000 shares (total 60000000 shares / 60000000 usdc)
+2026-12-07T22:18:20.898Z B join + deposit 40: 3uT3AmW3qzSibTmQoSNuyQBQtroo76CfHYL2wD8bS3TrHkpyLZYXRJzRMGMfvhgMtsvLczWWXecDrpr19vhkyHEX
+   | Program log: POOL deposit: 40000000 usdc → 40000000 shares (total 100000000 shares / 100000000 usdc)
+2026-12-07T22:18:20.947Z QUOTE for vault: 50 test-USDC → 93.091987 YES; min_out (swap leg, 3% tol) 41.799227
+2026-12-07T22:18:21.887Z A propose buy 50: 35xawE3fazvPEEs4t3ejWQeTCHzZzd5tPhD4HGVjdS1kpDBauTC2cUbBWA3urnpYTPwnADjucxUBbfHEiZX1tGay
+   | Program log: POOL proposal #1: buy YES 50000000 usdc on AkyPG2u2mHohdKspmyFnBo1dmyaKjboTCk3jDse217g6 (min_out 41799227), yes 60000000/100000000
+2026-12-07T22:18:21.945Z NEG: B withdraw during proposal: failed as expected → Program log: AnchorError occurred. Error Code: NotIdle. Error Number: 6007. Error Message: Pool must be idle (no open proposal or position).
+2026-12-07T22:18:21.976Z NEG: A double vote: failed as expected → Program log: AnchorError thrown in programs/canopy_pool/src/lib.rs:139. Error Code: CannotVote. Error Number: 6012. Error Message: Already voted, no shares, or no open proposal.
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 1000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 1000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 1000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 2000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 2000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 2000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 4000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 4000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 4000ms delay...
+2026-12-07T22:18:30.467Z NEG: execute at 60% (needs >60%): failed as expected → Program log: AnchorError thrown in programs/canopy_pool/src/lib.rs:160. Error Code: ThresholdNotMet. Error Number: 6014. Error Message: Approval threshold not met.
+2026-12-07T22:18:31.585Z B vote YES: 2mLAVdSrRHioubmbvFjvmSM57umWgEomgGectyXveC79NCuFeAGS2fptNoRktkKv2Quj4mRB4oFBiCZXkNwSgiPU
+   | Program log: POOL vote on #1: +40000000 → yes 100000000/100000000
+2026-12-07T22:18:32.285Z execute (CPI mint_pair + swap, vault_auth signer): 46JCGAYmaKnYHuLhCy8MdhaX8A7pxrJCoaXtetEAYntib5fjeWzhCSCnBRrNFC9nAJbM8HsLptErRyrDnwaw96Tp
+   | Program log: POOL executed #1: bought YES with 50000000 usdc on AkyPG2u2mHohdKspmyFnBo1dmyaKjboTCk3jDse217g6
+2026-12-07T22:18:32.317Z vault now holds 92.997960 YES (quote 93.091987); pool state HOLDING
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+2026-12-07T22:18:33.566Z waiting… expiry 1796682225, now 1796681913
+2026-12-07T22:18:48.754Z waiting… expiry 1796682225, now 1796681928
+2026-12-07T22:19:03.946Z waiting… expiry 1796682225, now 1796681943
+2026-12-07T22:19:19.134Z waiting… expiry 1796682225, now 1796681959
+2026-12-07T22:19:34.324Z waiting… expiry 1796682225, now 1796681974
+2026-12-07T22:19:49.514Z waiting… expiry 1796682225, now 1796681989
+2026-12-07T22:20:04.724Z waiting… expiry 1796682225, now 1796682004
+2026-12-07T22:20:19.910Z waiting… expiry 1796682225, now 1796682019
+2026-12-07T22:20:35.107Z waiting… expiry 1796682225, now 1796682035
+2026-12-07T22:20:50.307Z waiting… expiry 1796682225, now 1796682050
+2026-12-07T22:21:05.496Z waiting… expiry 1796682225, now 1796682065
+2026-12-07T22:21:20.694Z waiting… expiry 1796682225, now 1796682080
+2026-12-07T22:21:35.899Z waiting… expiry 1796682225, now 1796682095
+2026-12-07T22:21:51.082Z waiting… expiry 1796682225, now 1796682111
+2026-12-07T22:22:06.268Z waiting… expiry 1796682225, now 1796682126
+2026-12-07T22:22:21.449Z waiting… expiry 1796682225, now 1796682141
+2026-12-07T22:22:36.636Z waiting… expiry 1796682225, now 1796682156
+2026-12-07T22:22:51.822Z waiting… expiry 1796682225, now 1796682171
+2026-12-07T22:23:07.003Z waiting… expiry 1796682225, now 1796682187
+2026-12-07T22:23:22.197Z waiting… expiry 1796682225, now 1796682202
+2026-12-07T22:23:37.372Z waiting… expiry 1796682225, now 1796682217
+2026-12-07T22:23:52.471Z SOL BELOW 59.23295883: waiting for a Pyth update at/after expiry (latest 1796682192 < 1796682225)
+2026-12-07T22:23:52.573Z waiting… expiry 1796682225, now 1796682232
+2026-12-07T22:24:07.763Z market RESOLVED: YES won (Pyth 5912480134 vs strike 5923295883)
+2026-12-07T22:24:07.779Z pool claimed by the KEEPER (no member signed)
+2026-12-07T22:24:07.795Z pool after claim: IDLE, 142.997960 test-USDC, 100.000000 shares
+2026-12-07T22:24:08.828Z A withdraw all 60.000000 shares: xKjH9JxX3qc7eWuvsHUdTEVLNTRNvMcfYg1o6J2qDqC9UtmHmS3mzYyxiY5riXDzLW6qu7DaN8Sev1WXtcU8BYw
+   | Program log: POOL withdraw: 60000000 shares → 85798776 usdc (total 40000000 shares / 57199184 usdc)
+2026-12-07T22:24:08.844Z A received 85.798776 test-USDC
+2026-12-07T22:24:09.814Z B withdraw all 40.000000 shares: 2f8xoDiSK9hPxtHnwiHLhu4KiLhKzaB6eSBXPbwXFkqt7KjscQVU8GnDUcLo445UJnc771yhqxPLqiqDRa1P55w1
+   | Program log: POOL withdraw: 40000000 shares → 57199184 usdc (total 0 shares / 0 usdc)
+2026-12-07T22:24:09.831Z B received 57.199184 test-USDC
+2026-12-07T22:24:09.831Z pro-rata check: A 85.798776 (60.0000%), B 57.199184 (40.0000%), expected 60% / 40%
+POOLRUN {
+  "pool": "5zduXaEWYE5KLK2rxn2ZuCkX3gYSu45JdiHGtF98AzcS",
+  "market": "AkyPG2u2mHohdKspmyFnBo1dmyaKjboTCk3jDse217g6",
+  "quotedYes": "93091987",
+  "vaultYes": "92997960",
+  "withdrawA": "85798776",
+  "withdrawB": "57199184",
+  "poolEnd": {
+    "usdc": "0",
+    "shares": "0",
+    "state": "IDLE"
+  },
+  "sigs": {
+    "createPool": "NPgDoFxHhpFYKZKpgX7F4o3JELcpU5umiiNuScutxfac917WDYcmWfKnc52sRCdUC8Ksj2ciPyLtZPF2yQhQ4Ry",
+    "joinDepositA": "Uum17zCYuk7gPmcmNjag3u2AZfgsfVikxBSzarCgYsGuVYhSASYfLxMA76Yh5pJsU4pgfRK1DMQqSquNrbhbk1n",
+    "joinDepositB": "3uT3AmW3qzSibTmQoSNuyQBQtroo76CfHYL2wD8bS3TrHkpyLZYXRJzRMGMfvhgMtsvLczWWXecDrpr19vhkyHEX",
+    "propose": "35xawE3fazvPEEs4t3ejWQeTCHzZzd5tPhD4HGVjdS1kpDBauTC2cUbBWA3urnpYTPwnADjucxUBbfHEiZX1tGay",
+    "negWithdraw": null,
+    "negDoubleVote": null,
+    "negExecute": null,
+    "voteB": "2mLAVdSrRHioubmbvFjvmSM57umWgEomgGectyXveC79NCuFeAGS2fptNoRktkKv2Quj4mRB4oFBiCZXkNwSgiPU",
+    "execute": "46JCGAYmaKnYHuLhCy8MdhaX8A7pxrJCoaXtetEAYntib5fjeWzhCSCnBRrNFC9nAJbM8HsLptErRyrDnwaw96Tp",
+    "yesWon": true,
+    "withdrawA": "xKjH9JxX3qc7eWuvsHUdTEVLNTRNvMcfYg1o6J2qDqC9UtmHmS3mzYyxiY5riXDzLW6qu7DaN8Sev1WXtcU8BYw",
+    "withdrawB": "2f8xoDiSK9hPxtHnwiHLhu4KiLhKzaB6eSBXPbwXFkqt7KjscQVU8GnDUcLo445UJnc771yhqxPLqiqDRa1P55w1"
+  }
+}
+== keeper log (resolver_t3.log)
+2026-12-07T22:24:05.936Z pool claim "Lagos Transport Co-op" (5zduXaEWYE5KLK2rxn2ZuCkX3gYSu45JdiHGtF98AzcS): AV2wLHMnqNeZSarUtaVrJgTpzWcEsuzuZz53RVvFkS8bqwyRVU4Mh1fXoMJqkpELWk8oT1ByVyzhq9UHLpjvXfh
+   | Program log: POOL claimed: +92997960 usdc → pool 142997960 usdc / 100000000 shares

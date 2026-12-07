@@ -78,4 +78,11 @@ Push accounts keep only the latest update, so "first update after expiry" is unp
 - Protected Perps: a typed-in position is labelled "entered by you (not read from Phoenix)", not SIMULATED — it is the user's own real input, not invented data.
 - Not built: oil cover (needs a Pyth API key — human), World/DFlow (keys/approval), mainnet (no `APPROVE MAINNET`). Test-USDC faucet (human approved "Yes, add faucet"): `POST /api/faucet` tops a wallet up to 100 test-USDC by **transfer** from a dedicated faucet wallet `4nrqCZ2XmvkUrKrQV6kX8gEWFC6U22HqPMEce4WVfGKu`. Its key (`FAUCET_KEYPAIR`, Vercel secret env + gitignored `app/.env.local`) is neither the mint authority nor the program upgrade authority, so a leak can only drain test-USDC. Limits: top-up to 100 per wallet, 5 requests per IP per hour (in-memory, best effort).
 
+## D14. Description gaps closed (human: "Yes, build them")
+
+- Pools: the settlement keeper also sends `canopy_pool.claim` for any pool HOLDING a position in a settled market. `claim` has no signer (Trade accounts) and pays only into the pool's own vault, so a keeper trigger is safe. Members can still press the button themselves.
+- Circles: each OPEN watched market (and a pool's held position) gets a Telegram deep link `m_<coverMarket>` — the payload the Guard keeper already serves (expiry-soon + settled alerts).
+- Explore: "Inflation" category, with an honest empty state (no verified Pyth inflation feed; outside venues not listed).
+- Known limit: pm-AMM requires market duration > 300 s (`vendor/pm-amm/.../initialize_market.rs:97`, MIN_DURATION_SECS). `create_user_market` allows ≥120 s, so 2–5 min requests fail inside the pm-AMM with InvalidDuration; the app's shortest choice is 10 min.
+
 _S5 passed (Telegram message + browser-signed devnet tx)._

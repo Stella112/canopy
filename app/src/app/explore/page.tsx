@@ -7,7 +7,7 @@ import { MarketCard } from "@/components/MarketCard";
 import { useCoverMarkets, usePythPrice } from "@/components/useCanopy";
 import type { Feed } from "@/lib/canopy";
 
-const CATEGORIES = ["All", "Energy", "Currency", "Metals", "Crypto"] as const;
+const CATEGORIES = ["All", "Energy", "Inflation", "Currency", "Metals", "Crypto"] as const;
 
 function FeedTile({ f }: { f: Feed }) {
   const p = usePythPrice(f.status === "LIVE" ? f : undefined, 10000);
@@ -53,6 +53,7 @@ export default function ExplorePage() {
         {markets && shown.length === 0 && (
           <p className="rounded-lg border border-dashed border-stone-300 p-6 text-center text-stone-500">
             No {cat === "All" ? "" : cat.toLowerCase() + " "}markets yet.{cat === "Energy" ? " Oil is on the roadmap: no Pyth oil feed is posted on devnet." : ""}
+            {cat === "Inflation" ? " Canopy can't create inflation markets: there is no verified Pyth inflation feed. Other venues may list inflation markets; Canopy can't list them yet — see below." : ""}
           </p>
         )}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{shown.map((m) => <MarketCard key={m.address.toBase58()} m={m} />)}</div>

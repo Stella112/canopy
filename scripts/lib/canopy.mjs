@@ -290,6 +290,10 @@ export function decodePool(d) {
   return { creator, poolId, collateralMint, vaultUsdc, name, thresholdBps, state, stateName: ["IDLE", "PROPOSED", "HOLDING"][state], totalShares, usdc, memberCount,
     proposalId, proposer, propMarket, propAmount, propMinOut, propYesShares, positionMarket };
 }
+export async function fetchPools(conn) {
+  const accs = await conn.getProgramAccounts(POOL, { filters: [{ memcmp: { offset: 0, bytes: (await import("bs58")).default.encode(accDisc("Pool")) } }] });
+  return accs.map((a) => ({ address: a.pubkey, ...decodePool(a.account.data) })).filter((x) => x.creator);
+}
 export function decodeMember(d) {
   if (Buffer.compare(d.subarray(0, 8), accDisc("Member")) !== 0) return null;
   return { pool: new PublicKey(d.subarray(8, 40)), wallet: new PublicKey(d.subarray(40, 72)), shares: d.readBigUInt64LE(72), lastVoted: d.readBigUInt64LE(80) };
