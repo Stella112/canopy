@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# S2: latest Hermes prices for candidate feeds (IDs from Hermes catalogue, docs/spikes/s2_feeds_catalogue.txt)
+cd "/mnt/c/canopy solana"
+export IDS=0xef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d,0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43,0xf33ce961935076ef4dc98be75cf2126046eac1bffdcd7a0fa05ccf18b746fda6,0xf2464139c45f26097e0173b03207c4a490dbd8bf1b72dfbf064eeb832c7c2933,0x67784f72e95ac01337edb7d7bd5bbd1c03669101b7068a620df228ed4e52ef14,0x765d2ba906dbc32ca17cc11f5310a89e9ee1f6420508c63861f2f8ba4ee34bb2,0xa995d00bb36a63cef7fd2c287dc105fc8f3d93779f062f09551b0af3e81ec30b,0xc7feb6665b0906fd7db8872e556382c92fcca92dd45bfc7c7dd7dfaf159fa0e9
+node scripts/spikes/s2_feeds.mjs | sed -n '/getLatestPriceUpdates/,$p'

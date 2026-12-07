@@ -23,3 +23,10 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - **Disclosure:** `cargo build-sbf` downloaded platform-tools v1.51 into WSL `~/.cache/solana` (not pre-approved).
 - **Next:** S2 Pyth.
 - **Open for human:** market opening price policy (D5). Devnet SOL left: 4.83.
+
+## Mon 7 Dec 2026 16:10 WAT — S2 Pyth: PARTIAL PASS
+- **Changed:** `docs/spikes/S2.md`, SPEC D7–D8, FACTS P1–P9, scripts `s2_feeds.mjs`, `s2_push_feeds.mjs`.
+- **Evidence:** devnet push accounts read keyless — SOL/USD 60.7616 ±0.0186 (age 7s), BTC/USD 46573.73, XAU/USD 3766.3, EUR/USD 1.08633, all `verification "full"`, feedId self-check true. Hermes `/v2/updates/price/latest` → 401 unauthorized.
+- **Not yet:** read inside a transaction (needs our program → combined with S4); oil has no devnet account (needs Pyth API key or drop).
+- **Next:** S3 Phoenix (read-only).
+- **Open for human:** Pyth API key or drop oil (D7); resolution-rule wording (D8); market opening price (D5).

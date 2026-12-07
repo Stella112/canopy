@@ -31,15 +31,16 @@ Seeded from CLAUDE.md §5 on Mon 7 Dec 2026 15:00 WAT.
 
 | # | Fact | Status | Evidence | Verified at |
 |---|---|---|---|---|
-| P1 | Solana receiver program `rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ` | [R] → [V] re-confirm in docs | — | — |
-| P2 | Price feed program `pythWSnswVUd12oZpeFP8e9CVaEqJg25g1Vtc2biRsT` | [R] → [V] re-confirm in docs | — | — |
+| P1 | Solana receiver program `rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ`; wormhole `HDwcJBJXjL9FpJ7UBsYBtaDjsBUhuLCUYoz3zr8SWWaQ`; executable on devnet | [✓] | `@pythnetwork/pyth-solana-receiver@0.17.0` dist/cjs/address.cjs:46-47; `solana account --url devnet` (S2 §1) | Mon 15:50 |
+| P2 | Push oracle program `pythWSnswVUd12oZpeFP8e9CVaEqJg25g1Vtc2biRsT`; feed PDA = `[shard u16 LE, feedId]` | [✓] | address.cjs:48; PythSolanaReceiver.cjs getPriceFeedAccountForProgram | Mon 15:58 |
+| P3b | Rust `pyth-solana-receiver-sdk` 2.0.0 requires `anchor-lang ^1.0.2` | [✓] | crates.io API | Mon 16:08 |
 | P3 | Packages `@pythnetwork/hermes-client`, `@pythnetwork/pyth-solana-receiver`; crate `pyth-solana-receiver-sdk` (`PriceUpdateV2`, `get_feed_id_from_hex`, `get_price_no_older_than`) | [R] | — | — |
 | P4 | BTC/USD feed ID `0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43` | [R] | — | — |
-| P5 | All other feed IDs (SOL/USD, WTI/Brent, XAU/USD, EUR/USD) — from official list only | [V] | — | — |
+| P5 | Feed IDs SOL, BTC, XAU, EUR/USD, Brent idx, WTI1M, PYTHOIL — see S2 §3 | [✓] | Hermes `/v2/price_feeds` catalogue (s2_feeds_catalogue.txt) | Mon 15:52 |
 | P6 | News: WTI & Brent indices live 17 Jun 2026; EUR/USD, GBP/USD, USD/JPY 18 Jun; gold & silver 24 Jun. Older WTI1M/USOILSPOT/UKOILSPOT from Dec 2024 | [R] | — | — |
-| P7 | Which feeds have Solana price accounts / Hermes updates; devnet availability | [V] | — | — |
-| P8 | Current Hermes endpoint; API key required? | [V] | — | — |
-| P9 | No NGN feed found → no NGN market unless verified | [R] | — | — |
+| P7 | Devnet push accounts (keyless, fresh, Full): SOL, BTC, XAU, EUR/USD. **None for any oil feed** or EUR 24/7 idx | [✓] | s2_devnet_push_feeds.txt | Mon 16:03 |
+| P8 | `hermes.pyth.network`: catalogue 200 keyless; `/v2/updates/price/latest` **401 unauthorized**. Docs: Pyth Pro API key (free Pyth Terminal acct, app.pyth.com), host `pyth.dourolabs.app/hermes` | [✓] | curl 14:41:39 GMT; docs.pyth.network fetch (S2 §2) | Mon 16:05 |
+| P9 | No NGN feed | [✓] | `getPriceFeeds({query:'NGN',assetType:'fx'})` → 0 | Mon 15:52 |
 
 ## Phoenix
 

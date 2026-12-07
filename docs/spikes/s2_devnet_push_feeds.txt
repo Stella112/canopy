@@ -1,0 +1,17 @@
+cluster https://api.devnet.solana.com, local now 1796654598
+shard 0 SOL/USD              7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE owner=receiver feedId_match=true price 60.76160591 ± 0.01859719 (0.0306%) expo -8 publish_time 1796654591 age 7s verification "full" postedSlot 530495969
+shard 0 BTC/USD              4cSM2e6rvbGQUFiJbqytoVMi5GgghSMr8LwVrT9VPSPo owner=receiver feedId_match=true price 46573.72624099 ± 19.48709733 (0.0418%) expo -8 publish_time 1796654591 age 7s verification "full" postedSlot 530495974
+shard 0 BRENT/USD 24/7 idx   3SFasfAHqamRS49CkLuVDg5DjwUbUAs8aNrfpmEqp4Bp  — no account
+shard 0 WTI1M/USD 23/5 idx   9MWouZQyeC82KVGh1xnGTZH3PSinwiTwezhdrV7tBoU7  — no account
+shard 0 PYTHOIL/USD 24/7     8Spmq7F5YitBCTrDEYU4ve1trfkVfG6XUrTJcjCKJniu  — no account
+shard 0 XAU/USD              2uPQGpm8X4ZkxMHxrAW1QuhXcse1AHEgPih6Xp9NuEWW owner=receiver feedId_match=true price 3766.3 ± 0.34 (0.0090%) expo -3 publish_time 1796654475 age 123s verification "full" postedSlot 530495478
+shard 0 EUR/USD              Fu76ChamBDjE8UuGLV6GP2AcPPSU6gjhkNhAyuoPm7ny owner=receiver feedId_match=true price 1.0863299999999998 ± 0.000029999999999999997 (0.0028%) expo -5 publish_time 1796654475 age 123s verification "full" postedSlot 530495484
+shard 0 EUR/USD 24/7 idx     4JMdmjGQzsCBKBJxgJGo5TjZbBkuHRvCHxap9EEkBgnp  — no account
+shard 1 SOL/USD              6bWEn5B8eJCRAek5acd3R7d4Sx3e7JWvt84srqqfYgt owner=receiver feedId_match=true price 60.790638890000004 ± 0.015441120000000001 (0.0254%) expo -8 publish_time 1796654585 age 13s verification "full" postedSlot 530495954
+shard 1 BTC/USD              CQanas4srymHLigVyu56ynJhKZzKYJvBa45VAsTgXSvM owner=receiver feedId_match=true price 46606.73355155 ± 14.90444845 (0.0320%) expo -8 publish_time 1796654585 age 13s verification "full" postedSlot 530495948
+shard 1 BRENT/USD 24/7 idx   8eZrC9FrPwKPRymb8cEaMNh5uoYsyL5ZiCHJtQKEmZwz  — no account
+shard 1 WTI1M/USD 23/5 idx   HmYquGXhG968aEHY2bNWsp8uzVVAtSAk6KjoEiCpeU4Z  — no account
+shard 1 PYTHOIL/USD 24/7     CMUSWZ6GY81TFBEodLzdne6AxFQCnY1nMA8ZCrRS75tF  — no account
+shard 1 XAU/USD              2UK6JWZKvqFwU7mAt76TePbtNn99MPzKMqZNq4DEPbCa owner=receiver feedId_match=true price 3767.317 ± 0.17300000000000001 (0.0046%) expo -3 publish_time 1796654585 age 13s verification "full" postedSlot 530495972
+shard 1 EUR/USD              F7H5gC7KNERfcrh2fpK6nx88Ej6kWBKLHNyFFTYuBuQt  — no account
+shard 1 EUR/USD 24/7 idx     H3HXvUxB8dRoMmuU63JrYhYiACgV1bs1zR5erDWBwuFA  — no account

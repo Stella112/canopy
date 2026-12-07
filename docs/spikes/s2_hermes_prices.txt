@@ -1,0 +1,10 @@
+file:///mnt/c/canopy%20solana/scripts/node_modules/@pythnetwork/hermes-client/dist/esm/hermes-client.mjs:47
+                throw new Error(`HTTP error! status: ${response.status.toString()}${errorBody ? `, body: ${errorBody}` : ""}`);
+                      ^
+
+Error: HTTP error! status: 401, body: unauthorized
+    at HermesClient.httpRequest (file:///mnt/c/canopy%20solana/scripts/node_modules/@pythnetwork/hermes-client/dist/esm/hermes-client.mjs:47:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///mnt/c/canopy%20solana/scripts/spikes/s2_feeds.mjs:28:15
+
+Node.js v22.23.2

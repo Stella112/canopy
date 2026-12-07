@@ -5,6 +5,8 @@
   "description": "Devnet spike and seeding scripts. Versions match vendor/pm-amm/anchor/pnpm-lock.yaml.",
   "dependencies": {
     "@anchor-lang/core": "1.0.1",
+    "@pythnetwork/hermes-client": "3.1.0",
+    "@pythnetwork/pyth-solana-receiver": "0.17.0",
     "@solana/spl-token": "0.4.14",
     "@solana/web3.js": "1.98.4"
   }

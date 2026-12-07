@@ -37,4 +37,14 @@ Draft, updated after each spike. Final version after S5, then wait for **GO T1**
 
 - Market duration must exceed 300 s (older source; Sprint 20 accepted 330 s). Demo uses ~330–360 s expiry, strike near spot.
 
-_Pending: S2 (Pyth feeds), S3 (Phoenix), S4 (pool CPI + Path A), S5 (Telegram, wallet)._
+## D7. Price source (S2) — PROVISIONAL
+
+- Read Pyth **sponsored push-feed accounts on devnet** (shard 0), keyless: SOL/USD, BTC/USD, XAU/USD, EUR/USD. Verified fresh and Full (S2 §4).
+- **Oil:** no devnet push account. Options for the human: (a) get a Pyth API key → we post Brent (24/7 index) updates ourselves; (b) drop oil from LIVE scope, keep the fuel story with an oil market labelled ROADMAP. Undecided.
+- "Read inside a transaction" not yet proven → done in the combined on-chain spike (Path A + S4), using `pyth-solana-receiver-sdk` 2.0.0.
+
+## D8. Resolution rule wording — NEEDS HUMAN SIGN-OFF
+
+Push accounts keep only the latest update, so "first update after expiry" is unprovable. Proposed: resolve tx reads the feed account; accept only if `expiry ≤ publish_time ≤ expiry + window`, verification Full, `conf/price ≤ max_conf_ratio`; else UNRESOLVED and escalate. Keeper calls resolve immediately after expiry. 24/7 feeds (SOL, BTC) preferred for short demo markets; XAU and EUR/USD only resolve inside their trading hours.
+
+_Pending: S3 (Phoenix), S4 + Path A + in-tx Pyth read (one throwaway program), S5 (Telegram, wallet)._
