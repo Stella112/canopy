@@ -1,3 +1,5 @@
-﻿2026-12-07T16:04:21.731Z getMe: {"id":9263332449,"is_bot":true,"username":"canopysolbot"}
-2026-12-07T16:04:22.020Z getUpdates: 0 updates, 0 /start
-NO_START: send /start to @canopysolbot in Telegram, then re-run.
+﻿2026-12-07T16:26:15.794Z getMe: {"id":9263332449,"is_bot":true,"username":"canopysolbot"}
+2026-12-07T16:26:16.115Z getUpdates: 2 updates, 2 /start
+2026-12-07T16:26:16.116Z chat from /start: {"chat_id":"1742494641","type":"private"}
+2026-12-07T16:26:16.402Z sendMessage: {"message_id":3,"chat_id":1742494641,"date":1796660775}
+CHAT_ID_FOR_ENV=1742494641
