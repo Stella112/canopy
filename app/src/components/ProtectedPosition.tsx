@@ -9,6 +9,7 @@ import { CoverDisclosure, GuardDisclosure } from "@/components/Disclosures";
 import { GuardLink } from "@/components/GuardLink";
 import { PayoffChart } from "@/components/PayoffChart";
 import { PriceText } from "@/components/PriceText";
+import { ShareBar } from "@/components/ShareBar";
 import { countdown, useCoverMarkets, useNow, usePythPriceStatus } from "@/components/useCanopy";
 import { FEEDS, comparatorWord, fmtPrice, toNum } from "@/lib/canopy";
 import { PHOENIX_FOR_FEED, fetchTraderState, flattenPositions, type PhoenixPosition } from "@/lib/phoenix";
@@ -138,6 +139,13 @@ export function ProtectedPosition({ lockFeed }: { lockFeed?: string }) {
       </section>
       <aside className="space-y-4 md:col-span-2">
         {rec && <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"><h2 className="mb-3 font-semibold">Buy this cover</h2><BuyPanel key={rec.address.toBase58()} m={rec} /></div>}
+        {rec && (
+          <div className="rounded-xl border border-stone-200 bg-white p-4 text-sm">
+            <ShareBar title="Share this plan" path={`/market/${rec.address.toBase58()}`}
+              text={`My protection plan: cover that pays if ${feed.label} is ${comparatorWord(rec.comparator)} ${fmtPrice(rec.strike, rec.expo)} at expiry. Canopy (devnet)`} />
+            <p className="mt-2 text-xs text-stone-500">The link shares the market only, never your position size, entry or liquidation price.</p>
+          </div>
+        )}
         <CoverDisclosure />
         <GuardDisclosure />
       </aside>

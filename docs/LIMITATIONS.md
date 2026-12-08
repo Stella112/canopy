@@ -40,8 +40,13 @@ Everything that Canopy does **not** do, or does only partly, in one place. The R
 - Canopy uses the original **Mattdgn pm-AMM** devnet program (`8V872cTK…`), unmodified — not PREDICT's `GV1FMGHR…` deployment.
   Same design and math, different program. Details: `docs/PM_AMM_BOUNTY.md`.
 
+## External markets and local data
+- **Jupiter / Polymarket markets are read-only.** Canopy calls only GET endpoints of Jupiter's BETA Prediction API (keyless at 0.5 req/s unless JUP_API_KEY is set; cached 2 min). No orders, closes or claims. Prices shown are Jupiter's buy prices; volume is Polymarket's, never added to Canopy's. The "View on Jupiter" link goes to the product page (no per-market URL pattern is documented) and is hidden for US/South Korea/Australia; Jupiter's Terms list further prohibited localities. The safety filter is a keyword list and can miss or over-hide markets.
+- **Phoenix funding:** the interval is shown; the funding *rate* is not exposed by the public stats we read, so payoff charts exclude funding, fees, slippage and earlier liquidation.
+- **Canopy Local** has no local prices, exchange rates or oil-to-pump conversion; the calculator is the user's own arithmetic. Official links were checked to load on 8 Dec; four sites that didn't load from our machine are left out.
+
 ## Social
-- **Sharing is links only.** No social feed, profiles, followers or comments (out of scope by design). Share cards show on-chain balances only: no premium paid, and a claimed position reads as zero. Circle activity and copy-a-plan links are not built.
+- **Sharing is links only.** No social feed, profiles, followers or comments (out of scope by design). Share cards show on-chain balances only: no premium paid, and a claimed position reads as zero. Circle activity is not built. "Share this plan" shares the recommended market link only, never position size, entry or liquidation price.
 
 ## Security
 - **No audit.** Not insurance. Not financial advice.

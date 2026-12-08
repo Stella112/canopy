@@ -44,7 +44,11 @@ cannot control, and today's hedging tools are built for traders, not for them.
 | **Protected Perps** | One screen: your perp position (read from Phoenix by wallet, or entered by you) + the recommended cover with a live quote + a **payoff chart of the result at expiry with and without cover** + a Guard alert. | **LIVE (devnet)**; a position you type in is labelled "entered by you (not read from Phoenix)" |
 | **Find protection** | Map a worry (fuel, inflation, naira, euro, gold, SOL, BTC) to an open market, a market you create yourself, or an honest "not yet". | **LIVE (devnet)** |
 | Oil (Brent/WTI) cover | Pyth's oil prices are not published on Solana devnet, so oil cover can't settle there yet. Oil hedging is available in Lock. | **ROADMAP** |
-| Existing-market discovery (World, DFlow) | World has a documented API but needs a key (2–5 day wait); DFlow no longer documents its prediction-market API. See `docs/spikes/S6.md`. | **ROADMAP** |
+| **Markets home** | The home page is the market board: Trending · AI · Technology · Economy · Crypto · Energy · Metals · Currency · Culture · World. Canopy's own markets carry a **NATIVE** badge and "seeded demo liquidity"; empty categories say "coming soon". | **LIVE (devnet)** |
+| **External markets (via Jupiter · Polymarket)** | Real-money prediction markets from Jupiter's Prediction API, read-only, with an **EXTERNAL** badge, their own prices and volume (never merged with ours) and a "View on Jupiter" link (hidden for US/South Korea/Australia). A filter hides markets about deaths, health, private lives or crime. If the API fails the panel says **UNAVAILABLE**. Canopy places no Jupiter orders. | **LIVE (mainnet data, read-only)** |
+| **Asset pages: Gold, SOL, BTC** | One page per asset: Pyth price and trading hours, Phoenix mark/funding interval/leverage, Canopy strike ladder with live YES/NO quotes, your Phoenix position (or one you type) → recommended cover → payoff chart → Guard alert, Lock calculator, geo-gated "Open on Phoenix". | **LIVE (devnet)** + Phoenix **LIVE (mainnet data)** |
+| **Canopy Local** | Nigeria, Ghana, Kenya, UK, Netherlands, US: local risks, links to official statistics/regulator sites, a fuel-cost calculator on *your own* numbers in your currency, and an honest list of what can protect you there today. No built-in local prices, exchange rates or oil-to-pump conversion. | **LIVE** (calculator); oil cover **ROADMAP** |
+| World / DFlow discovery | World's API needs a key; DFlow no longer documents its prediction-market API (`docs/spikes/S6.md`). Jupiter replaced them for read-only discovery. | **ROADMAP** |
 | Mainnet, live perp orders, inflation market | Approval-gated stretch goals. | **ROADMAP** |
 
 Live assets: **SOL/USD, BTC/USD, Gold (XAU/USD), EUR/USD** — the Pyth feeds verified to update on Solana devnet. No naira market: there is no verified Pyth NGN feed.
@@ -128,7 +132,7 @@ Programs are built as **SBPF v3** (devnet disables v0–v2 deploys, SIMD-0500) w
 
 - `canopy_cover` resolution rule: 10 unit tests (update before expiry, window edges, low confidence, partial verification, non-positive price, equality pays NO, both comparators, UNRESOLVED only after the window) — `cargo test -p canopy_cover --lib`
 - `canopy_pool` share math: 12 unit tests (first deposit, pro-rata, rounding never overpays, threshold strictly greater, no deposit/withdraw during a proposal, double vote, donation can't move share price) — `cargo test -p canopy_pool --lib`
-- Guard rules: 7 tests (payload codec within Telegram's 64-char limit, distance, state transitions) — `node --test tests/guard.test.mjs`
+- Guard rules: 7 tests (payload codec within Telegram's 64-char limit, distance, state transitions); payoff maths: 2 tests (incl. $2,000 gold long at 3,800 → −105.26 unprotected, −23.26 protected); fuel calculator: 3 tests — `node --test tests/*.test.mjs` (12 pass)
 - On-chain negative cases exercised on devnet in `pool-run.mjs` (see log).
 
 ## pm-AMM bounty
@@ -142,7 +146,9 @@ Why the pm-AMM, how deeply Canopy uses it, and the real (devnet) traction number
 **Reused (with thanks):**
 - **pm-AMM** by Mattdgn — https://github.com/Mattdgn/pm-amm (MIT), an implementation of the Paradigm pm-AMM paper (Moallemi & Robinson, 2024). Used **unmodified** via its devnet deployment and IDL.
 - **Pyth Network** price feeds and the Pyth Solana receiver.
-- **Phoenix** public market API (read-only), Solana wallet adapter, Next.js, Anchor.
+- **Phoenix** public market API (read-only).
+- **Jupiter** Prediction Market API (read-only, BETA) for external Polymarket markets — https://developers.jup.ag/docs/prediction.
+- Solana wallet adapter, Next.js, Anchor.
 
 Infrastructure: **Helius** devnet RPC (hackathon developer plan) powers our scripts, settlement checks and the Telegram alert service.
 
