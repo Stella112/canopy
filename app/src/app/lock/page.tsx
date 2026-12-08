@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Badge } from "@/components/Badge";
 import { GeoGate } from "@/components/GeoGate";
 import { usePhoenixMarkets, usePhoenixStats } from "@/components/usePhoenix";
@@ -17,6 +17,7 @@ const EXAMPLES: Record<string, string> = {
 export default function LockPage() {
   const { markets, error } = usePhoenixMarkets(LOCK_SYMBOLS);
   const [symbol, setSymbol] = useState("WTIOIL");
+  useEffect(() => { const q = new URLSearchParams(window.location.search).get("symbol"); if (q && LOCK_SYMBOLS.includes(q)) setSymbol(q); }, []);
   const { stats, error: sErr } = usePhoenixStats(symbol);
   const [exposure, setExposure] = useState("1000");
   const [hurts, setHurts] = useState<"rises" | "falls">("rises");

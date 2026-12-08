@@ -15,7 +15,7 @@ export interface ExtEvent {
 }
 
 // Culture/safety filter (paste §1): hide deaths, health, private relationships, private individuals, crime.
-const BLOCK = /\b(die|dies|died|death|dead|deaths|kill|killed|assassinat\w*|health|hospital\w*|cancer|illness|sick|pregnan\w*|baby|divorce\w*|dating|engaged|engagement|married|marry|wedding|breakup|affair|girlfriend|boyfriend|arrest\w*|jail|prison|indict\w*|sentenc\w*|rehab|overdose|suicide|funeral)\b/i;
+const BLOCK = /\b(die|dies|died|death|dead|deaths|kill|killed|assassinat\w*|health|hospital\w*|cancer|illness|sick|pregnan\w*|baby|divorce\w*|dating|engaged|engagement|married|marry|wedding|breakup|affair|girlfriend|boyfriend|arrest\w*|jail|prison|indict\w*|sentenc\w*|rehab|overdose|suicide|funeral|jesus|christ|rapture|antichrist)\b/i;
 export const isAllowed = (text: string) => !BLOCK.test(text);
 
 const microUsd = (v: unknown): number | null => {

@@ -101,7 +101,7 @@ export function PayoffChart({ m, side, size, entry, liq, spot }: { m: CoverMarke
               <tbody>{keyRows.map(([label, v]) => { const a = perpPnlAt(input, v), b = a + coverPnlAt(input, v); return <tr key={label} className="border-t border-stone-100"><td>{label} {px(v)}</td><td>{usd(a)}</td><td>{usd(b)}</td></tr>; })}</tbody>
             </table>
           )}
-          <p className="text-xs text-stone-500">Shows the result <b>at expiry</b> only. Past your liquidation price the position loss is capped at the loss at liquidation. A liquidation can happen before expiry even if the expiry price ends up fine — the cover pays only on the expiry price. Perp fees and funding are not included.</p>
+          <p className="text-xs text-stone-500">Shows the result <b>at expiry</b> only. Past your liquidation price the position loss is capped at the loss at liquidation. A liquidation can happen before expiry even if the expiry price ends up fine — the cover pays only on the expiry price. <b>Excludes funding, fees, slippage and earlier liquidation.</b></p>
         </>
       )}
     </div>

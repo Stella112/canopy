@@ -13,15 +13,20 @@ type Group = { label: string; match: string[]; href?: string; items?: Item[]; ta
 
 // Five top-level entries. `match` decides which entry is highlighted for nested routes.
 const GROUPS: Group[] = [
-  { label: "Protect", tab: "/protect", icon: "M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z", match: ["/protect", "/find"], items: [
-    { href: "/protect", label: "Protect a position", desc: "3 steps to a cover with a live quote" },
-    { href: "/find", label: "Find protection", desc: "Say what worries you, see what fits" },
+  { label: "Markets", tab: "/explore", icon: "M4 19V9m6 10V5m6 14v-7m4 7H3", match: ["/explore", "/market", "/asset"], items: [
+    { href: "/explore", label: "All markets", desc: "Canopy markets and external markets by category" },
+    { href: "/asset/gold", label: "Gold", desc: "Strike ladder, Phoenix GOLD, protect a position" },
+    { href: "/asset/sol", label: "Solana", desc: "Strike ladder, Phoenix SOL, protect a position" },
+    { href: "/asset/btc", label: "Bitcoin", desc: "Strike ladder, Phoenix BTC, protect a position" },
   ] },
-  { label: "Markets", tab: "/explore", icon: "M4 19V9m6 10V5m6 14v-7m4 7H3", match: ["/explore", "/market"], href: "/explore" },
-  { label: "Trade", tab: "/perps", icon: "M3 17l6-6 4 4 8-8m0 0h-5m5 0v5", match: ["/perps", "/lock", "/guard"], items: [
+  { label: "Perps", tab: "/perps", icon: "M3 17l6-6 4 4 8-8m0 0h-5m5 0v5", match: ["/perps", "/lock", "/guard"], items: [
     { href: "/perps", label: "Protected Perps", desc: "Your perp, its cover and alerts on one screen" },
     { href: "/lock", label: "Lock", desc: "Size a hedge, view Phoenix markets" },
     { href: "/guard", label: "Guard", desc: "Telegram alerts near liquidation or expiry" },
+  ] },
+  { label: "Protect", tab: "/protect", icon: "M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z", match: ["/protect", "/find"], items: [
+    { href: "/protect", label: "Protect a position", desc: "3 steps to a cover with a live quote" },
+    { href: "/find", label: "Find protection", desc: "Say what worries you, see what fits" },
   ] },
   { label: "Together", tab: "/pools", icon: "M8 11a3 3 0 100-6 3 3 0 000 6zm8 0a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5m0-5c1-.6 2-.9 3-.9 3 0 5 2 5 5", match: ["/pools", "/pool", "/circle"], items: [
     { href: "/pools", label: "Pools", desc: "Fund one vault together, vote to buy cover" },

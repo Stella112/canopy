@@ -198,3 +198,10 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - Home: hero "Predict the world. Protect what matters." → MarketsBoard (Trending · AI · Technology · Economy · Crypto · Energy · Metals · Currency · Culture · World). NATIVE cards say "Devnet · seeded demo liquidity · test-USDC". Explore uses the same board + price feeds.
 - Evidence: local run — every category returned real events (e.g. Economy "Fed Decision in December?" 25 bps YES 98¢; AI "OpenAI IPO by…?"); Metals/Energy external = none (native only).
 - JUP_API_KEY not set yet (keyless works). Next: asset pages (GOLD/SOL/BTC).
+
+## Tue 8 Dec ~11:45 WAT — §3 asset pages + §7 nav
+- `/asset/gold|sol|btc`: Pyth price + trading hours, Phoenix mark / funding interval / max leverage / taker fee (mainnet read-only; funding *rate* not exposed → stated), native strike ladder with live YES/NO quotes, ProtectedPosition (Phoenix position discovery or typed position → recommended cover → payoff chart from live AMM quote → Guard alert), Lock link (`/lock?symbol=`), geo-gated "Open on Phoenix".
+- Protected Perps body extracted to `components/ProtectedPosition.tsx` (perps page unchanged in behaviour).
+- Payoff label now "Excludes funding, fees, slippage and earlier liquidation." `tests/payoff.test.mjs`: the paste's gold example → −105.26 / −23.26. `node --test tests/*.test.mjs` → 9 pass, 0 fail.
+- Nav: Markets ▾ (All, Gold, Solana, Bitcoin) · Perps ▾ · Protect ▾ · Together ▾ · Portfolio.
+- Evidence (local): gold page showed Pyth 3,776.68, Phoenix GOLD mark 3778.2, funding every 1h, 25×, taker 0.035%, ladder "below 3,719.96 · YES 50¢ NO 50¢".
