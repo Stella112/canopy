@@ -233,3 +233,14 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - Human sent 5 devnet SOL to the deployer. `solana program deploy` → `284z74QiTmCmzFHvEwzYLGGYVmi8r54yCm2E1QK6BEBJdYQikm5cEhpg1RjwVyxPp8CPfXM1wfG7esth89YrLd1P`; program `BSCtsTVk19jN3tmsuEuMbUEnZ8ymUYhgBTd6udiQHUFk` (ProgramData `JBwfCAAJ…`, slot 530785457, upgrade authority 8VBN…).
 - `initialize_config` → `42LARjGaAA92X2UC9uKidXmwv6eGJ1enGU22JhkHnAs1PMJfU7XRbkXnGkMPzaqVHKkjuAVRKgs9BuwcJ2ZCA5ja`; config `52QFZoXT…`, attester = 8VBN… (Canopy team key on devnet — disclosed in the UI as the trust assumption).
 - Next: human supplies demo market(s) (question, official source, published figure) → create → buy → attest → claim.
+
+## Tue 8 Dec ~13:35 WAT — First native economy market settled from an official figure
+- Human approved three economy markets using official figures looked up from ONS and BLS (FACTS E1–E6). All created and seeded with 100 test-USDC.
+- Demo market "Will the UK's CPI 12-month rate for October 2026 be above 3.5%?" (pm `GKcejHjr…`):
+  - The browser wallet 5NzJ…Ri3D bought YES: 10 test-USDC → 19.361164 YES, tx `2qqa3cN9fzAJW8wS7xMArXPzoqEpWyZXadDzo9KZQrP2n8JuWuNYQZ8sQzsNy3yR8gM9DTmkaBPWpeHdwzfCeH2M`.
+  - Attesting before close was rejected (TradingStillOpen).
+  - After close, the attester submitted the ONS figure 3.6%. The program compared it with 3.5% and resolved YES, tx `TpBeXQxm8a86jqrfwNUQVumFFb6NMByhWZJpsGTCuxbw64WDTDSHa7FsTZ88qL2QPCcXh7AWm3DHMhp2nxxf3dX`.
+  - The page shows: RESOLVED · YES won · "Published figure 3.6% vs threshold 3.5%" plus the evidence link and hash.
+- **Claim NOT done:** the browser pane's storage was reset when the app session restarted, so the demo-wallet key for 5NzJ is gone (it was never saved anywhere else, by design). Its 19.36 YES can't be claimed. The pm-AMM claim path itself has been proven on earlier Pyth markets.
+- UI: question wording now uses month names and units ("October 2026", "3.5%").
+- Next: decide whether to run a second short demo market (create → buy → attest → claim). Update the docs (README, LIMITATIONS, SUBMISSION). Gold regression at ~18:05 WAT.

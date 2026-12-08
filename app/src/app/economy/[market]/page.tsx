@@ -8,7 +8,7 @@ import { CoverDisclosure } from "@/components/Disclosures";
 import { ShareBar } from "@/components/ShareBar";
 import { cents, countdown, useEconMarkets, useNow, useSidePrices } from "@/components/useCanopy";
 import { explorerAddr } from "@/lib/canopy";
-import { asCover, countryName, econCondition, econQuestion, fmtScaled } from "@/lib/economy";
+import { asCover, countryName, econCondition, econQuestion, fmtEcon, fmtPeriod, fmtScaled } from "@/lib/economy";
 
 /** Native economy market (canopy_economy): official figure, attested after trading closes, rule decided on-chain. */
 export default function EconomyMarketPage({ params }: { params: Promise<{ market: string }> }) {
@@ -23,7 +23,7 @@ export default function EconomyMarketPage({ params }: { params: Promise<{ market
   if (error) return <p className="rounded-lg bg-red-50 p-4 text-red-800">Could not load market: {error}</p>;
   if (!markets) return <p className="text-stone-500">Loading market from devnet…</p>;
   if (!e || !m) return <p className="rounded-lg bg-stone-100 p-4">Market not found. <Link className="underline" href="/explore">Back to markets</Link></p>;
-  const thr = fmtScaled(e.threshold, e.decimals);
+  const thr = fmtEcon(e, e.threshold);
   return (
     <div className="grid gap-6 md:grid-cols-5">
       <section className="space-y-4 md:col-span-3">
@@ -54,7 +54,7 @@ export default function EconomyMarketPage({ params }: { params: Promise<{ market
         {e.status === "RESOLVED" && (
           <div className="rounded-lg bg-canopy-50 p-4 text-sm ring-1 ring-canopy-600/20">
             <p className="font-semibold">{e.yesWon ? "YES" : "NO"} won.</p>
-            <p>Published figure {fmtScaled(e.attestedValue, e.decimals)} vs threshold {thr} ({e.comparator === 1 ? "above" : "below"} pays YES). Attested {new Date(e.attestedAt * 1000).toUTCString()}.</p>
+            <p>Published figure {fmtEcon(e, e.attestedValue)} vs threshold {thr} ({e.comparator === 1 ? "above" : "below"} pays YES). Attested {new Date(e.attestedAt * 1000).toUTCString()}.</p>
             <p className="mt-1">Evidence: <a className="underline" href={e.evidenceUrl} target="_blank" rel="noopener noreferrer">{e.evidenceUrl}</a> · hash <code className="text-xs">{e.evidenceHash.slice(0, 16)}…</code></p>
           </div>
         )}
@@ -62,7 +62,7 @@ export default function EconomyMarketPage({ params }: { params: Promise<{ market
         <details className="group rounded-lg bg-white p-4 text-sm ring-1 ring-stone-200" open>
           <summary className="cursor-pointer list-none font-semibold"><span className="mr-1 inline-block transition group-open:rotate-90">›</span>Resolution rule · official data, attested on-chain</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-stone-700">
-            <li>Indicator: {e.indicator}, {countryName(e.country)}, reference period {e.period}, as published by the <a className="underline" href={e.sourceUrl} target="_blank" rel="noopener noreferrer">official source</a>.</li>
+            <li>Indicator: {e.indicator}, {countryName(e.country)}, reference period {fmtPeriod(e.period)}, as published by the <a className="underline" href={e.sourceUrl} target="_blank" rel="noopener noreferrer">official source</a>.</li>
             <li>YES pays 1 test-USDC per token if the published figure is <b>{e.comparator === 1 ? "above" : "below"} {thr}</b>. Exactly {thr} pays NO.</li>
             <li>After trading closes, Canopy&apos;s attester submits the published figure with an evidence link and hash. The <b>program</b> compares it with the threshold and settles; the attester can&apos;t pick the side.</li>
             <li>Trust assumption: the attester reports the published figure honestly. Figures and evidence are public on-chain so anyone can check them. There is no dispute window yet.</li>

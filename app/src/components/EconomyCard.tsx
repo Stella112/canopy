@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { asCover, econQuestion, fmtScaled, type EconMarket } from "@/lib/economy";
+import { asCover, econQuestion, fmtEcon, fmtScaled, type EconMarket } from "@/lib/economy";
 import { cents, countdown, useNow, useSidePrices } from "./useCanopy";
 
 /** Native economy market card (canopy_economy). */
@@ -24,7 +24,7 @@ export function EconomyCard({ e, prices = false }: { e: EconMarket; prices?: boo
       )}
       <p className="mt-2 text-sm text-stone-600">
         {open ? `Trading closes in ${countdown(e.closeTs - now)}` :
-          e.status === "RESOLVED" ? `Settled from the official figure ${fmtScaled(e.attestedValue, e.decimals)}: ${e.yesWon ? "YES" : "NO"} won` :
+          e.status === "RESOLVED" ? `Settled from the official figure ${fmtEcon(e, e.attestedValue)}: ${e.yesWon ? "YES" : "NO"} won` :
           e.status === "UNRESOLVED" ? "No official figure attested by the deadline — unresolved" : "Trading closed — awaiting the official figure"}
       </p>
       {open && <p className="mt-1 text-xs text-stone-400">Devnet · seeded demo liquidity · test-USDC</p>}

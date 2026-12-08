@@ -66,10 +66,17 @@ export const fmtScaled = (v: bigint, dec: number) => {
   return (neg ? "-" : "") + (dec ? `${s.slice(0, -dec)}.${s.slice(-dec)}` : s);
 };
 export const countryName = (code: string) => countries.countries.find((c) => c.code === code)?.name ?? code;
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** "2026-10" → "October 2026"; other period strings are shown as stored. */
+export const fmtPeriod = (p: string) => { const m = /^(\d{4})-(\d{2})$/.exec(p); return m && +m[2] >= 1 && +m[2] <= 12 ? `${MONTHS[+m[2] - 1]} ${m[1]}` : p; };
+/** Rates and changes are percentages; everything else is shown as a plain number. */
+export const econUnit = (e: EconMarket) => (/cpi|inflation|rate|change|%/i.test(e.indicator) ? "%" : "");
+export const fmtEcon = (e: EconMarket, v: bigint) => `${fmtScaled(v, e.decimals)}${econUnit(e)}`;
+const shortName = (c: string) => (c === "GB" ? "the UK" : c === "US" ? "the US" : countryName(c));
 export const econQuestion = (e: EconMarket) =>
-  `Will ${countryName(e.country)}'s ${e.indicator} for ${e.period} be ${e.comparator === 1 ? "above" : "below"} ${fmtScaled(e.threshold, e.decimals)}?`;
+  `Will ${shortName(e.country)}'s ${e.indicator} for ${fmtPeriod(e.period)} be ${e.comparator === 1 ? "above" : "below"} ${fmtEcon(e, e.threshold)}?`;
 export const econCondition = (e: EconMarket) =>
-  `the official ${countryName(e.country)} ${e.indicator} for ${e.period} is ${e.comparator === 1 ? "above" : "below"} ${fmtScaled(e.threshold, e.decimals)}`;
+  `the official ${countryName(e.country)} ${e.indicator} for ${fmtPeriod(e.period)} is ${e.comparator === 1 ? "above" : "below"} ${fmtEcon(e, e.threshold)}`;
 
 /** Shape an economy market like a Cover market so the existing pm-AMM buy/claim panels can trade it. */
 export function asCover(e: EconMarket): CoverMarket {
