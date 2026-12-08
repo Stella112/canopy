@@ -22,7 +22,7 @@ export function ExternalMarkets({ category, ids, onCount, pick }: { category?: s
   useEffect(() => { fetch("/api/geo").then((r) => r.json()).then((g) => setCountry(g.country)).catch(() => {}); }, []);
   const linkBlocked = country ? JUP_LINK_BLOCKED[country] : undefined;
 
-  if (!data) return <div className="grid gap-3 sm:grid-cols-2">{[0, 1].map((i) => <div key={i} className="h-36 animate-pulse rounded-xl bg-stone-200/60" />)}</div>;
+  if (!data) return <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{[0, 1].map((i) => <div key={i} className="h-36 animate-pulse rounded-xl bg-stone-200/60" />)}</div>;
   if (data.unavailable) return (
     <div className="rounded-xl border border-dashed border-stone-300 bg-white p-4 text-sm text-stone-600">
       <span className="mr-2 rounded-full bg-stone-200 px-2 py-0.5 text-xs font-medium text-stone-600">UNAVAILABLE</span>
@@ -32,7 +32,7 @@ export function ExternalMarkets({ category, ids, onCount, pick }: { category?: s
   if (!data.events.length) return null;
   return (
     <div className="space-y-2">
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {data.events.map((e) => (
           <article key={e.eventId} className="flex flex-col rounded-xl border border-stone-200 bg-white p-4 text-sm">
             <div className="flex items-center gap-2 text-xs">

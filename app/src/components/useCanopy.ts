@@ -67,26 +67,32 @@ export function countdown(secs: number) {
 
 /** YES and NO price per $1 of payout, each from simulating a 1 test-USDC buy on the live pm-AMM (quote wallet as payer).
  *  Includes the slippage of a $1 buy, so YES + NO can sum to slightly over $1. Null for closed markets or failed quotes. */
-export function useSidePrices(m: CoverMarket | null | undefined, refreshMs = 30000) {
+/** Live YES/NO prices for one market plus whether the last quote failed (so the UI can say "unavailable" instead of spinning). */
+export function useSidePriceState(m: CoverMarket | null | undefined, refreshMs = 30000) {
   const { connection } = useConnection();
   const [prices, setPrices] = useState<{ yes: number; no: number } | null>(null);
+  const [failed, setFailed] = useState(false);
   const key = m?.pmMarket.toBase58();
   const open = !!m && m.status === "OPEN" && m.expiry > Date.now() / 1000;
   useEffect(() => {
-    if (!m || !open) { setPrices(null); return; }
+    if (!m || !open) { setPrices(null); setFailed(false); return; }
     let live = true;
     const load = async () => {
       try {
         const qw = new PublicKey(CFG.quoteWallet);
         const p = pdasFromMarket(m.pmMarket);
         const [y, n] = await Promise.all([quoteBuy(connection, qw, p, "YES", 1_000_000n), quoteBuy(connection, qw, p, "NO", 1_000_000n)]);
-        if (live) setPrices({ yes: y.pricePerDollar, no: n.pricePerDollar });
-      } catch { if (live) setPrices(null); }
+        if (live) { setPrices({ yes: y.pricePerDollar, no: n.pricePerDollar }); setFailed(false); }
+      } catch { if (live) { setPrices(null); setFailed(true); } }
     };
     load(); const t = setInterval(load, refreshMs);
     return () => { live = false; clearInterval(t); };
   }, [connection, key, open, refreshMs]); // eslint-disable-line react-hooks/exhaustive-deps
-  return prices;
+  return { prices, failed };
+}
+
+export function useSidePrices(m: CoverMarket | null | undefined, refreshMs = 30000) {
+  return useSidePriceState(m, refreshMs).prices;
 }
 
 export const cents = (p: number) => `${Math.round(p * 100)}¢`;

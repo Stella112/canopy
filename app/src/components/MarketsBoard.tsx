@@ -24,7 +24,7 @@ function dedupe(list: CoverMarket[]) {
 }
 
 /** Markets-first browser: Canopy's own (NATIVE, devnet) markets, then external markets (EXTERNAL, via Jupiter), never mixed. */
-export function MarketsBoard({ limit }: { limit?: number }) {
+export function MarketsBoard({ limit, query = "" }: { limit?: number; query?: string }) {
   const [cat, setCat] = useState<Category>("Trending");
   const [view, setView] = useState<"Open" | "Settled">("Open");
   const [extCount, setExtCount] = useState<number | null>(null);
@@ -34,11 +34,14 @@ export function MarketsBoard({ limit }: { limit?: number }) {
   const now = useNow(10000);
   const native = NATIVE[cat];
   const isOpen = (m: CoverMarket) => m.status === "OPEN" && m.expiry > now;
-  const inCat = (markets ?? []).filter((m) => native?.includes(m.feed?.category ?? ""));
+  const q = query.trim().toLowerCase();
+  const hit = (...xs: (string | undefined)[]) => !q || xs.some((x) => x?.toLowerCase().includes(q));
+  const inCat = (markets ?? []).filter((m) => native?.includes(m.feed?.category ?? "") && hit(m.feed?.label, m.feed?.key, m.feed?.category, m.label));
   const shown = dedupe(inCat.filter((m) => (view === "Open" ? isOpen(m) : !isOpen(m)))
     .sort((a, b) => (view === "Open" ? a.expiry - b.expiry : b.expiry - a.expiry))).slice(0, limit ?? 1000);
   const econShown = (cat === "Economy" || cat === "Trending" ? econ ?? [] : [])
     .filter((e) => (view === "Open" ? e.status === "OPEN" && e.closeTs > now : !(e.status === "OPEN" && e.closeTs > now)))
+    .filter((e) => hit(e.indicator, e.country, e.label, "inflation economy cpi"))
     .sort((a, b) => a.closeTs - b.closeTs);
   const comingSoon = !native && !hasExternal(cat);
   const nativeEmpty = markets && native && shown.length === 0 && econShown.length === 0;
@@ -71,7 +74,7 @@ export function MarketsBoard({ limit }: { limit?: number }) {
             </div>
           </div>
           {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800">Could not load markets: {error}</p>}
-          {!markets && !error && <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{[0, 1, 2, 3].map((i) => <div key={i} className="h-28 animate-pulse rounded-xl bg-stone-200/60" />)}</div>}
+          {!markets && !error && <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2, 3].map((i) => <div key={i} className="h-28 animate-pulse rounded-xl bg-stone-200/60" />)}</div>}
           {nativeEmpty && (
             <p className="rounded-lg border border-dashed border-stone-300 p-6 text-center text-sm text-stone-500">
               No {view.toLowerCase()} Canopy {cat === "Trending" ? "" : cat.toLowerCase() + " "}markets right now.
@@ -80,7 +83,7 @@ export function MarketsBoard({ limit }: { limit?: number }) {
               {view === "Open" && cat !== "Energy" && cat !== "Economy" ? <> <Link className="underline" href="/protect">Create one</Link>.</> : null}
             </p>
           )}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {econShown.map((e) => <EconomyCard prices={view === "Open"} key={e.address.toBase58()} e={e} />)}
             {shown.map((m) => <MarketCard prices={view === "Open"} key={m.address.toBase58()} m={m} />)}
           </div>

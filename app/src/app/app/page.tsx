@@ -1,52 +1,86 @@
 "use client";
 import Link from "next/link";
-import { useWallet } from "@solana/wallet-adapter-react";
-import { HeroPrices } from "@/components/HomeLive";
+import { useState } from "react";
 import { MarketsBoard } from "@/components/MarketsBoard";
+import { Ticker } from "@/components/Ticker";
+import { cents, countdown, useEconMarkets, useNow, useSidePriceState } from "@/components/useCanopy";
+import { asCover, countryName, econQuestion, type EconMarket } from "@/lib/economy";
 
-const WORRIES = [
-  { icon: "M12 2v6m0 8v6M4.9 4.9l4.2 4.2m5.8 5.8l4.2 4.2M2 12h6m8 0h6", t: "Prices going up", b: "Inflation and fuel costs where you live", href: "/local" },
-  { icon: "M3 7l6 6 4-4 8 8m0 0v-5m0 5h-5", t: "My crypto falling", b: "Get paid if SOL or BTC drops below your price", href: "/protect" },
-  { icon: "M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z", t: "My trade getting liquidated", b: "Cover and alerts for a perp position", href: "/perps/protected" },
-  { icon: "M8 11a3 3 0 100-6 3 3 0 000 6zm8 0a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5m0-5c1-.6 2-.9 3-.9 3 0 5 2 5 5", t: "Protect together", b: "A shared pot with family or friends", href: "/pools" },
+function Featured({ e }: { e: EconMarket }) {
+  const now = useNow();
+  const { prices, failed } = useSidePriceState(asCover(e));
+  return (
+    <Link href={`/economy/${e.pmMarket.toBase58()}`} className="group grid overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-canopy-600/50 md:grid-cols-[1.3fr_1fr]">
+      <div className="p-6 md:p-8">
+        <p className="text-xs font-medium uppercase tracking-wider text-canopy-600">Economy · in focus</p>
+        <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-tight md:text-3xl">{econQuestion(e)}</h2>
+        <p className="mt-3 max-w-md text-sm text-stone-600">Settles from the official {countryName(e.country)} figure, checked on-chain. Closes in {countdown(e.closeTs - now)}.</p>
+        <span className="mt-6 inline-block rounded-full bg-canopy-600 px-5 py-2.5 text-sm font-medium text-white group-hover:bg-canopy-700">Trade this market</span>
+      </div>
+      <div className="flex flex-col justify-center gap-3 border-t border-stone-200 bg-canopy-50 p-6 md:border-l md:border-t-0">
+        {prices ? (
+          <>
+            <p className="text-5xl font-semibold tabular-nums text-stone-900">{Math.round(prices.yes * 100)}%</p>
+            <p className="text-sm text-stone-600">market-implied chance of Yes</p>
+            <div className="mt-2 grid grid-cols-2 gap-2 text-sm font-medium">
+              <span className="rounded-lg bg-white px-3 py-2 text-center text-canopy-700 ring-1 ring-canopy-600/30">Yes {cents(prices.yes)}</span>
+              <span className="rounded-lg bg-white px-3 py-2 text-center text-red-700 ring-1 ring-red-700/20">No {cents(prices.no)}</span>
+            </div>
+          </>
+        ) : <p className="text-sm text-stone-500">{failed ? "Live price unavailable right now." : "Getting the live price…"}</p>}
+      </div>
+    </Link>
+  );
+}
+
+const MORE = [
+  { t: "Protect your money", b: "Turn a price you fear into a payout", href: "/protect" },
+  { t: "Your local economy", b: "Fuel, inflation and currency where you live", href: "/local" },
+  { t: "Predict together", b: "Circles and shared pools with friends", href: "/pools" },
 ];
 
-export default function Dashboard() {
-  const { publicKey } = useWallet();
+export default function Explore() {
+  const [q, setQ] = useState("");
+  const { markets: econ } = useEconMarkets();
+  const now = Math.floor(Date.now() / 1000);
+  const featured = (econ ?? []).filter((e) => e.status === "OPEN" && e.closeTs > now).sort((a, b) => b.closeTs - a.closeTs)[0];
   return (
-    <div className="space-y-12">
-      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-        <div className="anim-drift absolute -left-40 top-20 h-[30rem] w-[30rem] rounded-full bg-[#3f5a3c] opacity-30 blur-[120px]" />
-        <div className="anim-drift absolute -right-32 top-[50%] h-[26rem] w-[26rem] rounded-full bg-[#5a4a32] opacity-25 blur-[120px]" style={{ animationDelay: "-6000ms" }} />
-      </div>
-      <section className="anim-fade-up">
-        <p className="text-sm text-stone-500">{publicKey ? "Welcome back" : "Welcome"}</p>
-        <h1 className="mt-1 text-3xl tracking-tight md:text-5xl">What do you want to protect?</h1>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {WORRIES.map((w, i) => (
-            <Link key={w.t} href={w.href} className="anim-fade-up glass glass-hover group rounded-3xl p-5" style={{ animationDelay: `${i * 80}ms` }}>
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-mint/15 text-mint">
-                <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d={w.icon} /></svg>
-              </span>
-              <p className="mt-5 text-lg font-medium">{w.t}</p>
-              <p className="mt-1 text-sm text-stone-500">{w.b}</p>
-              <p className="mt-4 text-sm text-mint opacity-0 transition group-hover:opacity-100">Start →</p>
-            </Link>
-          ))}
+    <div className="space-y-8">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="text-sm text-stone-500">{new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</p>
+          <h1 className="text-3xl font-semibold tracking-tight">What&apos;s happening</h1>
         </div>
-      </section>
+        <label className="relative w-full md:w-96">
+          <span className="sr-only">Search markets</span>
+          <svg aria-hidden viewBox="0 0 24 24" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" fill="none" stroke="currentColor" strokeWidth={2}><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search gold, inflation, SOL…"
+            className="w-full rounded-full border border-stone-300 bg-white py-2.5 pl-9 pr-4 text-sm outline-none focus:border-canopy-600" />
+        </label>
+      </div>
 
-      <section className="glass rounded-3xl p-5">
-        <HeroPrices />
-      </section>
+      <Ticker />
+      {featured && !q && <Featured e={featured} />}
 
       <section>
-        <div className="mb-4 flex items-end justify-between">
-          <h2 className="text-2xl tracking-tight">Popular right now</h2>
-          <Link href="/explore" className="text-sm text-stone-500 hover:text-ivory">See all →</Link>
-        </div>
-        <MarketsBoard limit={4} />
+        <h2 className="mb-3 text-xl font-semibold tracking-tight">{q ? `Results for “${q}”` : "Explore markets"}</h2>
+        <MarketsBoard limit={q ? undefined : 9} query={q} />
       </section>
+
+      {!q && (
+        <section>
+          <h2 className="mb-3 text-xl font-semibold tracking-tight">More than predictions</h2>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {MORE.map((m) => (
+              <Link key={m.t} href={m.href} className="rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-canopy-600/50">
+                <p className="font-semibold">{m.t}</p>
+                <p className="mt-1 text-sm text-stone-500">{m.b}</p>
+                <p className="mt-3 text-sm font-medium text-canopy-600">Open →</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

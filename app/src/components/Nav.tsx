@@ -14,7 +14,8 @@ type Group = { label: string; match: string[]; href?: string; items?: Item[]; ta
 
 // Five top-level entries. `match` decides which entry is highlighted for nested routes.
 const GROUPS: Group[] = [
-  { label: "Markets", tab: "/explore", icon: "M4 19V9m6 10V5m6 14v-7m4 7H3", match: ["/explore", "/market", "/asset"], items: [
+  { label: "Explore", tab: "/app", icon: "M4 19V9m6 10V5m6 14v-7m4 7H3", match: ["/app", "/explore", "/market", "/asset", "/economy"], items: [
+    { href: "/app", label: "For you", desc: "Featured and trending markets" },
     { href: "/explore", label: "All markets", desc: "Canopy markets and external markets by category" },
     { href: "/asset/gold", label: "Gold", desc: "Strike ladder, Phoenix GOLD, protect a position" },
     { href: "/asset/sol", label: "Solana", desc: "Strike ladder, Phoenix SOL, protect a position" },
@@ -46,7 +47,7 @@ const EXTRA: Item[] = [
   { href: "/shield", label: "Shield", desc: "Post-quantum signed settlement receipts" },
 ];
 
-const WALLET_STYLE = { height: 34, fontSize: 13, padding: "0 14px", borderRadius: 999, background: "#f1ede6", color: "#1b1917", fontWeight: 500 } as const;
+const WALLET_STYLE = { height: 34, fontSize: 13, padding: "0 14px", borderRadius: 999, background: "#174c36", color: "#ffffff", fontWeight: 500 } as const;
 
 /** Era-style chrome: wordmark row, one row of section tabs, and a sub-tab row for the current section only. */
 export function Nav() {
@@ -55,23 +56,23 @@ export function Nav() {
   useEffect(() => setMenu(false), [path]);
   if (path === "/") return null; // the landing page has its own header
   const current = GROUPS.find((g) => isActive(path, g)) ?? (EXTRA.some((e) => path?.startsWith(e.href)) ? { label: "More", items: EXTRA } as Group : undefined);
-  const tabs = [...GROUPS.map((g) => ({ label: g.label, href: g.tab, on: isActive(path, g) })), { label: "AI", href: "/connect", on: !!path?.startsWith("/connect") || !!path?.startsWith("/shield") }];
+  const tabs = [...GROUPS.map((g) => ({ label: g.label, href: g.tab, on: isActive(path, g) })), { label: "More", href: "/connect", on: !!path?.startsWith("/connect") || !!path?.startsWith("/shield") }];
   return (
     <>
     <header className="sticky top-0 z-20 border-b border-stone-200 bg-canvas/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 pt-4 md:px-8">
         <Link href="/app" className="flex items-baseline gap-3 rounded">
           <Wordmark />
-          <span className="hidden text-lg font-light text-stone-500 sm:inline">predict &amp; protect</span>
+          
         </Link>
         <div className="ml-auto flex items-center gap-2">
           <span className="hidden md:inline"><DemoWalletButton label="Try demo" /></span>
+          <Link href="/connect" className="text-sm text-stone-500 md:hidden">More</Link>
           <WalletMultiButton style={WALLET_STYLE} />
         </div>
       </div>
-      <nav aria-label="Main" className="mx-auto max-w-6xl overflow-x-auto px-4 [scrollbar-width:none] md:px-8">
+      <nav aria-label="Main" className="mx-auto hidden max-w-6xl overflow-x-auto md:block px-4 [scrollbar-width:none] md:px-8">
         <ul className="flex gap-6 pt-3 text-sm">
-          <li><Link href="/app" aria-current={path === "/app" ? "page" : undefined} className={`block border-b-2 pb-2.5 ${path === "/app" ? "border-ivory text-ivory" : "border-transparent text-stone-500 hover:text-ivory"}`}>Home</Link></li>
           {tabs.map((t) => (
             <li key={t.label}><Link href={t.href} aria-current={t.on ? "page" : undefined}
               className={`block whitespace-nowrap border-b-2 pb-2.5 ${t.on ? "border-ivory text-ivory" : "border-transparent text-stone-500 hover:text-ivory"}`}>{t.label}</Link></li>
@@ -89,7 +90,19 @@ export function Nav() {
         </nav>
       )}
     </header>
-    {menu && null}
+    <nav aria-label="Sections" className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+      <ul className="grid grid-cols-5">
+        {GROUPS.map((g) => {
+          const a = isActive(path, g);
+          return (
+            <li key={g.label}><Link href={g.tab} aria-current={a ? "page" : undefined}
+              className={`flex flex-col items-center gap-0.5 py-2 text-[11px] ${a ? "font-semibold text-canopy-600" : "text-stone-500"}`}>
+              <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={a ? 2.2 : 1.7} strokeLinecap="round" strokeLinejoin="round"><path d={g.icon} /></svg>
+              {g.label}</Link></li>
+          );
+        })}
+      </ul>
+    </nav>
     </>
   );
 }

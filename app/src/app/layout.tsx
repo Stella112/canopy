@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Nav />
           <div>
             <main className="mx-auto max-w-6xl px-4 py-6 md:px-8 md:py-10">{children}</main>
-            <footer className="mx-auto max-w-6xl border-t border-stone-200 px-4 pb-10 pt-5 text-xs leading-relaxed text-stone-500 md:px-8 md:pb-10">
+            <footer className="mx-auto max-w-6xl border-t border-stone-200 px-4 pb-24 pt-5 text-xs md:pb-10 leading-relaxed text-stone-500 md:px-8 md:pb-10">
               <p>Devnet demo. Test funds only. Canopy Cover is a conditional payout market, not insurance and not financial advice. Payouts depend on the price at expiry and do not prevent liquidation before expiry.</p>
               <p className="mt-1">Markets run on the open-source pm-AMM by Mattdgn (MIT) and settle from Pyth price feeds or attested official data. Built on Solana · pm-AMM · Pyth · Phoenix · Jupiter.</p>
             </footer>

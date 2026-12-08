@@ -36,12 +36,8 @@ export default function Landing() {
   return (
     <div className="-mx-4 -my-6 overflow-x-clip md:-mx-8 md:-my-10">
       {/* Ambient background */}
-      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-        <div className="anim-drift absolute -left-40 top-10 h-[36rem] w-[36rem] rounded-full bg-[#3f5a3c] opacity-40 blur-[120px]" />
-        <div className="anim-drift absolute -right-40 top-[40%] h-[32rem] w-[32rem] rounded-full bg-[#5a4a32] opacity-30 blur-[120px]" style={d(-6000)} />
-      </div>
 
-      <header className="sticky top-0 z-30 border-b border-white/5 bg-canvas/60 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-stone-200 bg-canvas/60 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3.5 text-sm md:px-8">
           <Link href="/" className="flex items-center gap-2 text-lg font-semibold"><Symbol />canopy<span className="text-mint">.</span></Link>
           <nav className="ml-6 hidden gap-6 text-stone-500 md:flex">
@@ -57,13 +53,13 @@ export default function Landing() {
         <section className="grid items-center gap-14 py-16 md:grid-cols-[1.1fr_1fr] md:py-28">
           <div>
             <p className="anim-fade-up glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs text-stone-600"><span className="anim-pulse h-1.5 w-1.5 rounded-full bg-mint" />Live on Solana devnet</p>
-            <h1 className="anim-fade-up mt-6 text-5xl leading-[1.02] tracking-tight md:text-7xl" style={d(100)}>Predict the world.<br /><span className="bg-gradient-to-r from-mint via-[#e9f7c9] to-[#d8c59a] bg-clip-text text-transparent">Protect what matters.</span></h1>
+            <h1 className="anim-fade-up mt-6 text-5xl leading-[1.02] tracking-tight md:text-7xl" style={d(100)}>Predict the world.<br /><span className="text-mint">Protect what matters.</span></h1>
             <p className="anim-fade-up mt-6 max-w-lg text-lg leading-relaxed text-stone-600" style={d(200)}>
               Canopy is a prediction market that works like protection. Pick the price or event that would hurt you. If it happens, your position pays out.
             </p>
             <div className="anim-fade-up mt-8 flex flex-wrap gap-3" style={d(300)}>
-              <Link href="/app" className="rounded-full bg-ivory px-6 py-3 font-medium text-canvas shadow-[0_0_40px_-10px_rgba(198,239,183,.6)] transition hover:scale-105">Launch app</Link>
-              <a href="#how" className="glass rounded-full px-6 py-3 font-medium transition hover:bg-white/10">See how it works</a>
+              <Link href="/app" className="rounded-full bg-ivory px-6 py-3 font-medium text-canvas transition hover:scale-105">Launch app</Link>
+              <a href="#how" className="glass rounded-full px-6 py-3 font-medium transition hover:bg-stone-100">See how it works</a>
             </div>
           </div>
           <div className="relative">
@@ -83,7 +79,7 @@ export default function Landing() {
         </section>
 
         {/* Marquee */}
-        <div className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden border-y border-white/5 py-4">
+        <div className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden border-y border-stone-200 py-4">
           <div className="anim-marquee flex w-max gap-12 whitespace-nowrap text-sm text-stone-500">
             {[0, 1].map((k) => (
               <div key={k} className="flex gap-12">
@@ -136,7 +132,7 @@ export default function Landing() {
           <p className="text-sm text-mint">Why you can trust it</p>
           <div className="mt-8 grid gap-x-10 gap-y-10 md:grid-cols-2">
             {TRUST.map(([t, b]) => (
-              <div key={t} className="border-t border-white/10 pt-5">
+              <div key={t} className="border-t border-stone-200 pt-5">
                 <p className="text-xl font-medium">{t}</p>
                 <p className="mt-2 text-stone-500">{b}</p>
               </div>
@@ -146,7 +142,6 @@ export default function Landing() {
 
         {/* CTA */}
         <section className="glass relative mb-16 overflow-hidden rounded-[2rem] px-6 py-16 text-center md:py-24">
-          <div aria-hidden className="anim-drift absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-mint/20 blur-[100px]" />
           <h2 className="relative text-4xl tracking-tight md:text-6xl">Protect what matters.</h2>
           <p className="relative mx-auto mt-4 max-w-md text-stone-600">Try it in a minute with a free demo wallet and test funds. No sign-up.</p>
           <Link href="/app" className="relative mt-8 inline-block rounded-full bg-ivory px-7 py-3 font-medium text-canvas transition hover:scale-105">Launch app</Link>
