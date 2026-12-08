@@ -8,13 +8,15 @@ import { BuyPanel } from "@/components/BuyPanel";
 import { ClaimPanel } from "@/components/ClaimPanel";
 import { CoverDisclosure } from "@/components/Disclosures";
 import { statusKind } from "@/components/MarketCard";
-import { countdown, useCoverMarket, useNow, usePythPrice } from "@/components/useCanopy";
+import { cents, countdown, useCoverMarket, useNow, usePythPrice, useSidePrices } from "@/components/useCanopy";
+import { MarketStats } from "@/components/MarketStats";
 import { canopySeeded, comparatorWord, explorerAddr, fmtPrice, ruleText } from "@/lib/canopy";
 
 export default function MarketPage({ params }: { params: Promise<{ address: string }> }) {
   const { address } = use(params);
   const { market: m, error } = useCoverMarket(address);
   const price = usePythPrice(m?.feed);
+  const sp = useSidePrices(m);
   const now = useNow();
   const [bought, setBought] = useState(0);
   const { connection } = useConnection();
@@ -36,6 +38,17 @@ export default function MarketPage({ params }: { params: Promise<{ address: stri
         <h1 className="text-2xl font-semibold">
           {m.feed?.label ?? "Price"} {comparatorWord(m.comparator)} {fmtPrice(m.strike, m.expo)} at expiry?
         </h1>
+        {sp && (
+          <div className="rounded-xl bg-white p-4 ring-1 ring-stone-200">
+            <div className="flex items-end gap-3">
+              <p className="text-4xl font-semibold tabular-nums text-canopy-700">{Math.round(sp.yes * 100)}%</p>
+              <p className="pb-1 text-sm text-stone-600">market-implied chance of YES</p>
+            </div>
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-stone-200"><div className="h-full bg-canopy-600" style={{ width: `${Math.min(100, Math.round(sp.yes * 100))}%` }} /></div>
+            <div className="mt-2 flex justify-between text-sm font-medium tabular-nums"><span className="text-canopy-700">YES {cents(sp.yes)}</span><span className="text-stone-700">NO {cents(sp.no)}</span></div>
+            <p className="mt-1 text-xs text-stone-500">Prices for a $1 buy, simulated live on the pm-AMM (incl. slippage). Each token pays $1 if its side wins.</p>
+          </div>
+        )}
         <div className="grid grid-cols-2 gap-3 text-sm">
           <div className="rounded-lg bg-white p-3 ring-1 ring-stone-200">
             <p className="text-stone-500">Pyth price now</p>
@@ -57,14 +70,14 @@ export default function MarketPage({ params }: { params: Promise<{ address: stri
           </div>
         )}
         {m.status === "UNRESOLVED" && <p className="rounded-lg bg-red-50 p-4 text-sm text-red-800">No valid Pyth price arrived inside the resolution window. This market is UNRESOLVED and has been escalated to a human.</p>}
-        <div className="rounded-lg bg-white p-4 text-sm ring-1 ring-stone-200">
-          <h2 className="font-semibold">Resolution rule</h2>
-          <p className="mt-1 text-stone-700">{ruleText(m)}</p>
+        <details className="group rounded-lg bg-white p-4 text-sm ring-1 ring-stone-200">
+          <summary className="cursor-pointer list-none font-semibold"><span className="mr-1 inline-block transition group-open:rotate-90">›</span>Resolution rule · settles from Pyth at expiry</summary>
+          <p className="mt-2 text-stone-700">{ruleText(m)}</p>
           <p className="mt-2 text-xs text-stone-500">
             Rule stored on-chain: <a className="underline" href={explorerAddr(m.address.toBase58())} target="_blank" rel="noreferrer">{m.address.toBase58().slice(0, 8)}…</a> ·
             pm-AMM market <a className="underline" href={explorerAddr(m.pmMarket.toBase58())} target="_blank" rel="noreferrer">{m.pmMarket.toBase58().slice(0, 8)}…</a>
           </p>
-        </div>
+        </details>
         <p className="text-xs text-stone-500">
           {byCanopy === true && "Liquidity on the other side of this market is seed liquidity provided by Canopy (test-USDC), not other users."}
           {byCanopy === false && "This market was created and seeded by a Canopy user, not by Canopy. Liquidity is that user's test-USDC."}
@@ -72,8 +85,9 @@ export default function MarketPage({ params }: { params: Promise<{ address: stri
       </section>
       <aside className="space-y-4 md:col-span-2">
         <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
-          <h2 className="mb-3 font-semibold">{kind === "OPEN" ? "Buy cover (YES)" : "Your position"}</h2>
-          {kind === "OPEN" ? <BuyPanel m={m} onBought={() => setBought((n) => n + 1)} /> : <ClaimPanel m={m} />}
+          <h2 className="mb-1 font-semibold">{kind === "OPEN" ? "Trade" : "Your position"}</h2>
+          {kind === "OPEN" && <p className="mb-3 text-xs text-stone-500">YES is the cover: it pays if the condition is true. NO pays if it is not. You hold until settlement; selling early is not built yet.</p>}
+          {kind === "OPEN" ? <BuyPanel twoSided m={m} onBought={() => setBought((n) => n + 1)} /> : <ClaimPanel m={m} />}
           {kind === "OPEN" && <div className="mt-4 border-t border-stone-100 pt-3"><ClaimPanel m={m} refreshKey={bought} /></div>}
         </div>
         <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
@@ -84,6 +98,7 @@ export default function MarketPage({ params }: { params: Promise<{ address: stri
             </Link>
           )}
         </div>
+        <MarketStats m={m} />
         <CoverDisclosure compact />
       </aside>
     </div>

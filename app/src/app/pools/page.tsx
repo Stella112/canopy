@@ -8,6 +8,8 @@ import { CoverDisclosure } from "@/components/Disclosures";
 import { TxStatus } from "@/components/TxStatus";
 import { useSendTx } from "@/components/useSendTx";
 import { createPoolTx } from "@/lib/pool";
+import { PoolCard } from "@/components/PoolCard";
+import { usePools } from "@/components/usePools";
 
 export default function PoolsPage() {
   const router = useRouter();
@@ -22,20 +24,38 @@ export default function PoolsPage() {
     const { tx: t, pool } = createPoolTx(publicKey, name.trim() || "My protection pool", threshold * 100);
     if (await tx.send(t, "Create pool")) router.push(`/pool/${pool.toBase58()}`);
   }
+  const { pools, members, error: poolsErr } = usePools();
+  const mine = new Set((members ?? []).filter((x) => publicKey && x.wallet.equals(publicKey) && x.shares > 0n).map((x) => x.pool.toBase58()));
+  const listed = (pools ?? []).slice().sort((a, b) => Number(b.usdc - a.usdc));
   let openValid = false; try { new PublicKey(open); openValid = open.length > 30; } catch { /* invalid */ }
 
   return (
     <div className="grid gap-6 md:grid-cols-5">
       <section className="space-y-5 md:col-span-3">
         <div>
-          <div className="flex items-center gap-2"><h1 className="text-2xl font-semibold">Pools</h1><Badge kind="LIVE (devnet)" /></div>
+          <div className="flex items-center gap-2"><h1 className="text-2xl font-semibold">Together</h1><Badge kind="LIVE (devnet)" /></div>
           <p className="mt-1 text-stone-600">
             Protect together. A family, co-op or community funds one vault; members vote with their share to buy cover;
             payouts return to the vault and everyone withdraws their share. The vault is a program address — no one, not even
             the creator, can move member funds outside these rules.
           </p>
         </div>
-        <div className="rounded-xl border border-stone-200 bg-white p-4">
+        <div>
+          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-stone-500">Pools on devnet</h2>
+          {poolsErr && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800">Could not load pools: {poolsErr}</p>}
+          {!pools && !poolsErr && <div className="grid gap-3 sm:grid-cols-2">{[0, 1].map((i) => <div key={i} className="h-24 animate-pulse rounded-xl bg-stone-200/60" />)}</div>}
+          {pools && listed.length === 0 && <p className="rounded-xl border border-dashed border-stone-300 p-6 text-center text-sm text-stone-500">No pools yet. Create the first one below.</p>}
+          <div className="grid gap-3 sm:grid-cols-2">
+            {listed.map((p) => (
+              <div key={p.address.toBase58()} className="relative">
+                <PoolCard p={p} />
+                {mine.has(p.address.toBase58()) && <span className="absolute right-3 bottom-3 rounded-full bg-canopy-600 px-2 py-0.5 text-[10px] font-semibold text-white">You&apos;re a member</span>}
+              </div>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-stone-500">Pools are public on-chain accounts: name, member count and vault balance. Who holds which share is not shown here.</p>
+        </div>
+        <div id="create" className="scroll-mt-24 rounded-xl border border-stone-200 bg-white p-4">
           <h2 className="font-semibold">Create a pool</h2>
           <label className="mt-3 block text-sm">Name
             <input value={name} maxLength={32} onChange={(e) => setName(e.target.value)} placeholder="e.g. Lagos Transport Co-op"

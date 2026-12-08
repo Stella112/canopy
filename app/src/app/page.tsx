@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CoverDisclosure } from "@/components/Disclosures";
 import { DemoWalletButton } from "@/components/DemoWalletButton";
-import { HeroPrices, OpenMarkets } from "@/components/HomeLive";
+import { HeroPrices, OpenMarkets, TogetherSection } from "@/components/HomeLive";
 
 const STEPS = [
   { n: "1", title: "Pick the price that hurts you", body: "SOL, BTC, gold or EUR/USD, the direction you fear, and the level you worry about." },
@@ -22,13 +22,13 @@ export default function Home() {
         <div className="grid gap-8 px-6 py-10 md:grid-cols-5 md:px-10">
           <div className="md:col-span-3">
             <p className="text-xs uppercase tracking-widest text-canopy-100/80">Economic protection layer · Solana</p>
-            <h1 className="mt-3 text-3xl font-semibold leading-tight sm:text-5xl">Protection against the prices you can&apos;t control.</h1>
+            <h1 className="mt-3 text-3xl font-semibold leading-tight sm:text-5xl">The world is unpredictable. Be prepared.</h1>
             <p className="mt-4 max-w-xl text-canopy-100">
-              Fuel, currency, gold, crypto. Buy a payout that triggers if a price moves against you. Priced by an on-chain AMM, settled by Pyth.
+              Predict markets, protect your finances against fuel, currency, gold and crypto moves, and manage risk together. Priced by an on-chain AMM, settled by Pyth.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link href="/protect" className="rounded-lg bg-white px-5 py-2.5 font-semibold text-canopy-900 hover:bg-canopy-50">Protect a position in 3 steps</Link>
-              <Link href="/explore" className="rounded-lg px-4 py-2.5 font-medium text-white ring-1 ring-white/40 hover:bg-white/10">Browse markets</Link>
+              <Link href="/protect" className="rounded-lg bg-white px-5 py-2.5 font-semibold text-canopy-900 hover:bg-canopy-50">Get protected</Link>
+              <Link href="/explore" className="rounded-lg px-4 py-2.5 font-medium text-white ring-1 ring-white/40 hover:bg-white/10">Explore markets</Link>
             </div>
             <div className="mt-4"><DemoWalletButton dark label="No wallet? Try a demo wallet" /></div>
           </div>
@@ -37,6 +37,8 @@ export default function Home() {
       </section>
 
       <OpenMarkets />
+
+      <TogetherSection />
 
       <section>
         <h2 className="text-lg font-semibold">How cover works</h2>

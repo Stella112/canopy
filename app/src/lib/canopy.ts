@@ -134,7 +134,11 @@ const pmIx = (disc: number[], keys: AccountMeta[], data: Buffer = Buffer.alloc(0
   new TransactionInstruction({ programId: PM, keys, data: Buffer.concat([Buffer.from(disc), data]) });
 
 /** BUY YES = mint_pair(amount) + swap_yes_no(NoToYes=1, amount, minOut) in one tx (proven in S1). */
-export function buildBuyYesTx(owner: PublicKey, p: MarketPdas, amountRaw: bigint, minOut: bigint): Transaction {
+export type Side = "YES" | "NO";
+
+/** Buy one side: mint_pair(amount) gives amount YES + amount NO, then swap_yes_no sells the unwanted side into the wanted one.
+ *  YesNoDirection (idls/pm_amm.json): 0 = YesToNo, 1 = NoToYes. */
+export function buildBuyTx(owner: PublicKey, p: MarketPdas, side: Side, amountRaw: bigint, minOut: bigint): Transaction {
   const a = userAtas(owner, p);
   const mint = collateralMint();
   return new Transaction().add(
@@ -144,8 +148,12 @@ export function buildBuyYesTx(owner: PublicKey, p: MarketPdas, amountRaw: bigint
     pmIx(D.mintPair, [m(owner, true, true), m(p.market), m(mint), m(p.yesMint, true), m(p.noMint, true), m(p.vault, true),
       m(a.collateral, true), m(a.yes, true), m(a.no, true), m(TOKEN_PROGRAM_ID)], u64(amountRaw)),
     pmIx(D.swapYesNo, [m(owner, true, true), m(p.market, true), m(p.yesMint), m(p.noMint), m(p.poolYes, true), m(p.poolNo, true),
-      m(a.yes, true), m(a.no, true), m(TOKEN_PROGRAM_ID)], Buffer.concat([u8(1), u64(amountRaw), u64(minOut)])),
+      m(a.yes, true), m(a.no, true), m(TOKEN_PROGRAM_ID)], Buffer.concat([u8(side === "YES" ? 1 : 0), u64(amountRaw), u64(minOut)])),
   );
+}
+
+export function buildBuyYesTx(owner: PublicKey, p: MarketPdas, amountRaw: bigint, minOut: bigint): Transaction {
+  return buildBuyTx(owner, p, "YES", amountRaw, minOut);
 }
 
 export function buildClaimTx(owner: PublicKey, p: MarketPdas): Transaction {
@@ -159,21 +167,24 @@ export function buildClaimTx(owner: PublicKey, p: MarketPdas): Transaction {
 }
 
 export interface Quote {
+  side: Side;
   payRaw: bigint;
-  yesOutRaw: bigint; // total YES the buyer ends with from this tx
+  outRaw: bigint; // total tokens of `side` the buyer ends with from this tx
+  yesOutRaw: bigint; // = outRaw (kept for YES-only callers)
   pricePerDollar: number; // premium per $1 of payout
   minOut: bigint; // swap-leg min output with 1% tolerance
   unitsConsumed?: number;
 }
 
-/** Premium = the AMM's own answer: simulate the exact buy tx and read the buyer's YES balance after it (S1 method). */
-export async function quoteBuyYes(conn: Connection, owner: PublicKey, p: MarketPdas, amountRaw: bigint): Promise<Quote> {
+/** Premium = the AMM's own answer: simulate the exact buy tx and read the buyer's token balance after it (S1 method). */
+export async function quoteBuy(conn: Connection, owner: PublicKey, p: MarketPdas, side: Side, amountRaw: bigint): Promise<Quote> {
   const a = userAtas(owner, p);
-  const tx = buildBuyYesTx(owner, p, amountRaw, 0n);
+  const ata = side === "YES" ? a.yes : a.no;
+  const tx = buildBuyTx(owner, p, side, amountRaw, 0n);
   tx.feePayer = owner;
   tx.recentBlockhash = (await conn.getLatestBlockhash("confirmed")).blockhash;
-  const before = await tokenBalance(conn, a.yes);
-  const sim = await conn.simulateTransaction(tx, undefined, [a.yes]);
+  const before = await tokenBalance(conn, ata);
+  const sim = await conn.simulateTransaction(tx, undefined, [ata]);
   if (sim.value.err) {
     const why = (sim.value.logs ?? []).find((l) => l.includes("Error")) ?? JSON.stringify(sim.value.err);
     throw new Error(`Quote failed: ${why}`);
@@ -181,15 +192,21 @@ export async function quoteBuyYes(conn: Connection, owner: PublicKey, p: MarketP
   const acc = sim.value.accounts?.[0];
   if (!acc) throw new Error("Quote failed: no simulated account data");
   const after = AccountLayout.decode(Buffer.from(acc.data[0], "base64")).amount;
-  const yesOutRaw = after - before;
-  const swapLeg = yesOutRaw - amountRaw;
+  const outRaw = after - before;
+  const swapLeg = outRaw - amountRaw;
   return {
+    side,
     payRaw: amountRaw,
-    yesOutRaw,
-    pricePerDollar: Number(amountRaw) / Number(yesOutRaw),
+    outRaw,
+    yesOutRaw: outRaw,
+    pricePerDollar: Number(amountRaw) / Number(outRaw),
     minOut: swapLeg > 0n ? (swapLeg * 99n) / 100n : 0n,
     unitsConsumed: sim.value.unitsConsumed,
   };
+}
+
+export function quoteBuyYes(conn: Connection, owner: PublicKey, p: MarketPdas, amountRaw: bigint): Promise<Quote> {
+  return quoteBuy(conn, owner, p, "YES", amountRaw);
 }
 
 export async function tokenBalance(conn: Connection, ata: PublicKey): Promise<bigint> {

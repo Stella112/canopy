@@ -134,3 +134,15 @@ export async function quoteVaultBuy(conn: Connection, payer: PublicKey, pool: Pu
   const swapLeg = yesOut - amount;
   return { yesOut, minOut: swapLeg > 0n ? (swapLeg * 97n) / 100n : 0n };
 }
+
+/** Every pool and membership account of the pool program (devnet has few; decoded client-side, no filters needed). */
+export async function fetchPoolProgramAccounts(conn: Connection) {
+  const accs = await conn.getProgramAccounts(POOL_PROGRAM);
+  const pools: Pool[] = []; const members: Member[] = [];
+  for (const a of accs) {
+    const d = Buffer.from(a.account.data);
+    const p = decodePool(a.pubkey, d); if (p) { pools.push(p); continue; }
+    const mm = decodeMember(d); if (mm) members.push(mm);
+  }
+  return { pools, members };
+}

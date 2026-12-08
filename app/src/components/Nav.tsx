@@ -9,25 +9,25 @@ import { DemoWalletButton } from "@/components/DemoWalletButton";
 const WalletMultiButton = dynamic(() => import("@solana/wallet-adapter-react-ui").then((m) => m.WalletMultiButton), { ssr: false });
 
 type Item = { href: string; label: string; desc: string };
-type Group = { label: string; match: string[]; href?: string; items?: Item[] };
+type Group = { label: string; match: string[]; href?: string; items?: Item[]; tab: string; icon: string };
 
 // Five top-level entries. `match` decides which entry is highlighted for nested routes.
 const GROUPS: Group[] = [
-  { label: "Protect", match: ["/protect", "/find"], items: [
+  { label: "Protect", tab: "/protect", icon: "M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z", match: ["/protect", "/find"], items: [
     { href: "/protect", label: "Protect a position", desc: "3 steps to a cover with a live quote" },
     { href: "/find", label: "Find protection", desc: "Say what worries you, see what fits" },
   ] },
-  { label: "Markets", match: ["/explore", "/market"], href: "/explore" },
-  { label: "Groups", match: ["/pools", "/pool", "/circle"], items: [
-    { href: "/pools", label: "Pools", desc: "Fund one vault together, vote to buy cover" },
-    { href: "/circle", label: "Circles", desc: "Share a watchlist and pool by link" },
-  ] },
-  { label: "Trade", match: ["/perps", "/lock", "/guard"], items: [
+  { label: "Markets", tab: "/explore", icon: "M4 19V9m6 10V5m6 14v-7m4 7H3", match: ["/explore", "/market"], href: "/explore" },
+  { label: "Trade", tab: "/perps", icon: "M3 17l6-6 4 4 8-8m0 0h-5m5 0v5", match: ["/perps", "/lock", "/guard"], items: [
     { href: "/perps", label: "Protected Perps", desc: "Your perp, its cover and alerts on one screen" },
     { href: "/lock", label: "Lock", desc: "Size a hedge, view Phoenix markets" },
     { href: "/guard", label: "Guard", desc: "Telegram alerts near liquidation or expiry" },
   ] },
-  { label: "Portfolio", match: ["/portfolio", "/card"], href: "/portfolio" },
+  { label: "Together", tab: "/pools", icon: "M8 11a3 3 0 100-6 3 3 0 000 6zm8 0a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5m0-5c1-.6 2-.9 3-.9 3 0 5 2 5 5", match: ["/pools", "/pool", "/circle"], items: [
+    { href: "/pools", label: "Pools", desc: "Fund one vault together, vote to buy cover" },
+    { href: "/circle", label: "Circles", desc: "Share a watchlist and pool by link" },
+  ] },
+  { label: "Portfolio", tab: "/portfolio", icon: "M4 7h16v12H4zM8 7V5h8v2", match: ["/portfolio", "/card"], href: "/portfolio" },
 ];
 
 const isActive = (path: string | null, g: Group) => !!path && g.match.some((m) => path === m || path.startsWith(m + "/") || path.startsWith(m + "?"));
@@ -69,6 +69,7 @@ export function Nav() {
   const [menu, setMenu] = useState(false);
   useEffect(() => setMenu(false), [path]);
   return (
+    <>
     <header className="sticky top-0 z-20 border-b border-stone-200 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
         <Link href="/" className="flex shrink-0 items-center gap-2 rounded font-semibold text-canopy-900">
@@ -117,5 +118,22 @@ export function Nav() {
         </nav>
       )}
     </header>
+      <nav aria-label="Sections" className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+        <ul className="grid grid-cols-5">
+          {GROUPS.map((g) => {
+            const on = isActive(path, g);
+            return (
+              <li key={g.label}>
+                <Link href={g.tab} aria-current={on ? "page" : undefined}
+                  className={`flex flex-col items-center gap-0.5 py-2 text-[11px] ${on ? "font-semibold text-canopy-700" : "text-stone-500"}`}>
+                  <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={on ? 2.2 : 1.7} strokeLinecap="round" strokeLinejoin="round"><path d={g.icon} /></svg>
+                  {g.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </>
   );
 }

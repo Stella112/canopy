@@ -11,7 +11,7 @@ import { Keypair, PublicKey, VersionedTransaction } from "@solana/web3.js";
 export const DEMO_WALLET_NAME = "Canopy demo wallet (devnet)" as WalletName<"Canopy demo wallet (devnet)">;
 const STORAGE_KEY = "canopy-demo-wallet-v1";
 const ICON = "data:image/svg+xml;base64," + (typeof btoa === "function"
-  ? btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#16794a"/><text x="16" y="22" font-size="16" text-anchor="middle" fill="white">D</text></svg>')
+  ? btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="13" r="9" fill="#d8f3e1"/><circle cx="11" cy="15" r="5" fill="#ffffff"/><rect x="14.5" y="18" width="3" height="10" rx="1.5" fill="#d8f3e1"/></svg>')
   : "");
 
 export class DemoWalletAdapter extends BaseSignerWalletAdapter<"Canopy demo wallet (devnet)"> {
