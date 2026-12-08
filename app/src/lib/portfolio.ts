@@ -59,7 +59,10 @@ export async function walletHistory(conn: Connection, owner: PublicKey, markets:
       const k = next++;
       const s = sigs[k];
       let tx: ParsedTransactionWithMeta | null = null;
-      try { tx = await conn.getParsedTransaction(s.signature, { maxSupportedTransactionVersion: 0, commitment: "confirmed" }); } catch { continue; }
+      for (let attempt = 0; attempt < 3 && !tx; attempt++) {
+        try { tx = await conn.getParsedTransaction(s.signature, { maxSupportedTransactionVersion: 0, commitment: "confirmed" }); }
+        catch { await new Promise((r) => setTimeout(r, 800 * (attempt + 1))); }
+      }
       if (!tx) continue;
       const progs = tx.transaction.message.instructions.map((x) => x.programId.toBase58());
       const pm = progs.includes(PM.toBase58()), pool = progs.includes(POOL_PROGRAM.toBase58());
