@@ -35,6 +35,12 @@ export function CreateMarketPanel({ feed }: { feed: Feed }) {
   const tx = useSendTx();
 
   useEffect(() => {
+    const bump = () => setRefresh((n) => n + 1);
+    window.addEventListener("canopy:funded", bump);
+    return () => window.removeEventListener("canopy:funded", bump);
+  }, []);
+
+  useEffect(() => {
     if (!publicKey) return;
     tokenBalance(connection, getAssociatedTokenAddressSync(collateralMint(), publicKey, true)).then(setUsdc).catch(() => setUsdc(null));
   }, [connection, publicKey, seedSig, refresh]);

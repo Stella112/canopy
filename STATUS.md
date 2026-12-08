@@ -173,3 +173,15 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - **Nav**: 9 links → 5 (Protect ▾, Markets, Groups ▾, Trade ▾, Portfolio); click-open dropdowns with one-line descriptions; mobile menu button (all pages reachable on a 375 px screen). Verified locally desktop + mobile.
 - **Home**: hero with live Pyth prices (SOL, BTC, gold, EUR read from devnet), one primary CTA + demo wallet; live "Open markets" (deduplicated, soonest first); "How cover works" in 3 steps; "Three ways to use Canopy" replaces the module grid; honesty summary kept in text.
 - **Copy fix**: market share text said "Take a side" but only YES can be bought; now "Cover pays $1 per token if YES".
+
+## Tue 8 Dec 2026 ~10:15 WAT — consumer upgrade (YES/NO, home, nav, portfolio, Together, Explore)
+- **YES and NO trading**: `buildBuyTx`/`quoteBuy` take a side (mint_pair + swap_yes_no; direction 0 = YesToNo, 1 = NoToYes per idls/pm_amm.json). Market page: implied chance, YES ¢ / NO ¢ from $1 buy simulations, two-sided trade panel. Protect/Perps still sell cover (YES).
+  - Local NO buy: 5 test-USDC → quoted 6.78 / received 6.78 NO on Fw72HY4g… (`45fNncuREW5qLrtkaPqDq3fLLzDXEJaqG1H87bXmGXa1hrQXf21dDJaK4p4pNgxKptWieQ3zc41Cs5mzY9aKTMT8`).
+  - Live site, wallet 8dGB…enE4: created 10-min SOL-below-59.434 market GAEzt96u… (`MjppH2LjF7VhWqPxq7F79PoYkmA5NxJPxPqcTFifXqawof4TsJbvHX1c9C6JkXUTQJtchjpf73m68gDqba23mds`), seeded 30 (`32SxzYAHXVtrFrvtLWs2vvxF42PGxQjh9xVbRMPfx6EC419jfptHjTz4BBrBMvmrsz2z36N46yhz21yLPHyUaAby`), bought NO 10 → quoted 18.21 / received 18.19 (`56yC4WQkjN73fmEhE5snqRibFmAgDvkVGfMuwzV7CkJ8opM9FRwwqWNSqucGCP9r2KdHQTfaSqJQ7nkjPDZBJzfX`). Settlement + claim: see next entry.
+- **Market page**: on-chain activity (vault collateral, recent tx with explorer links); resolution rule collapsible; trade panel above activity on mobile.
+- **Nav**: Protect ▾ · Markets · Trade ▾ · Together ▾ · Portfolio; mobile bottom tab bar + ☰ menu. Demo-wallet "D" icon replaced.
+- **Home**: "The world is unpredictable. Be prepared." hero with live Pyth prices; open markets with live YES/NO; Protect together with real pools.
+- **Portfolio**: tiles (active, claimable, claimed, in pools); Active (cost from own tx, payout if wins, indicative mark labelled), Settled (inline claim), History (explorer links), Pools.
+- **Together**: pools listed from the pool program before the create form. **Explore**: Open/Settled tabs, dedupe by on-chain params (strike untouched), skeletons, live prices on open cards.
+- Fix: faucet 409 now refreshes balances; create-market panel listens for funding.
+- Not built: price-history chart (no recorded history; none invented), selling before settlement.

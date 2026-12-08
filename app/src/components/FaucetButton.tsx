@@ -13,6 +13,8 @@ export function FaucetButton({ onDone }: { onDone?: () => void }) {
     try {
       const r = await fetch("/api/faucet", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: publicKey!.toBase58() }) });
       const j = await r.json();
+      // 409 = wallet already holds 100+ test-USDC: nothing sent, but balances shown elsewhere may be stale, so refresh them.
+      if (r.status === 409) { setS({ err: "This wallet already has 100+ test-USDC." }); onDone?.(); window.dispatchEvent(new Event("canopy:funded")); return; }
       if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
       setS({ sig: j.sig, amount: j.amount });
       onDone?.(); window.dispatchEvent(new Event("canopy:funded"));
