@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { CoverDisclosure } from "@/components/Disclosures";
 import { DemoWalletButton } from "@/components/DemoWalletButton";
-import { HeroPrices, OpenMarkets, TogetherSection } from "@/components/HomeLive";
+import { HeroPrices, TogetherSection } from "@/components/HomeLive";
+import { MarketsBoard } from "@/components/MarketsBoard";
 
 const STEPS = [
   { n: "1", title: "Pick the price that hurts you", body: "SOL, BTC, gold or EUR/USD, the direction you fear, and the level you worry about." },
@@ -19,24 +20,24 @@ export default function Home() {
   return (
     <div className="space-y-12">
       <section className="overflow-hidden rounded-2xl bg-canopy-900 text-white">
-        <div className="grid gap-8 px-6 py-10 md:grid-cols-5 md:px-10">
+        <div className="grid gap-6 px-6 py-8 md:grid-cols-5 md:px-10">
           <div className="md:col-span-3">
-            <p className="text-xs uppercase tracking-widest text-canopy-100/80">Economic protection layer · Solana</p>
-            <h1 className="mt-3 text-3xl font-semibold leading-tight sm:text-5xl">The world is unpredictable. Be prepared.</h1>
-            <p className="mt-4 max-w-xl text-canopy-100">
-              Predict markets, protect your finances against fuel, currency, gold and crypto moves, and manage risk together. Priced by an on-chain AMM, settled by Pyth.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">Predict the world. Protect what matters.</h1>
+            <p className="mt-3 max-w-xl text-canopy-100">Trade real-world predictions, hedge your exposure and participate with friends.</p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link href="/protect" className="rounded-lg bg-white px-5 py-2.5 font-semibold text-canopy-900 hover:bg-canopy-50">Get protected</Link>
-              <Link href="/explore" className="rounded-lg px-4 py-2.5 font-medium text-white ring-1 ring-white/40 hover:bg-white/10">Explore markets</Link>
+              <DemoWalletButton dark label="No wallet? Try a demo wallet" />
             </div>
-            <div className="mt-4"><DemoWalletButton dark label="No wallet? Try a demo wallet" /></div>
           </div>
           <div className="md:col-span-2 md:self-center"><HeroPrices /></div>
         </div>
       </section>
 
-      <OpenMarkets />
+      <section aria-labelledby="markets-h">
+        <h2 id="markets-h" className="mb-3 text-lg font-semibold">Markets</h2>
+        <MarketsBoard limit={6} />
+        <p className="mt-3 text-sm"><Link href="/explore" className="font-medium text-canopy-700 underline">All markets and price feeds →</Link></p>
+      </section>
 
       <TogetherSection />
 
@@ -75,7 +76,7 @@ export default function Home() {
         </p>
         <p className="mt-3 text-sm text-stone-600">
           Live on devnet: cover markets, Protect, pools and Circles, Guard alerts, Protected Perps. Phoenix market data in Lock is read-only from mainnet.
-          Oil and existing-market discovery are on the roadmap. <Link href="/find" className="font-medium text-canopy-700 underline">Find protection</Link> says honestly what fits your risk today.
+          External markets (Polymarket, via Jupiter) are shown read-only and labelled EXTERNAL. Oil is on the roadmap. <Link href="/find" className="font-medium text-canopy-700 underline">Find protection</Link> says honestly what fits your risk today.
         </p>
       </section>
 

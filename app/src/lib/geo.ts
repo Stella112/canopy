@@ -17,3 +17,7 @@ export function checkCountry(country: string | null): GeoResult {
   const name = BLOCKED[c];
   return { country: c, blocked: !!name, reason: name ? `Phoenix perps are not available in ${name}.` : null, source: "vercel-header" };
 }
+
+// Jupiter prediction: buy orders from these IPs are rejected (developers.jup.ag/docs/prediction/index.md, FACTS P7).
+// Canopy only links out; the link is hidden for these countries.
+export const JUP_LINK_BLOCKED: Record<string, string> = { US: "United States", KR: "South Korea", AU: "Australia" };

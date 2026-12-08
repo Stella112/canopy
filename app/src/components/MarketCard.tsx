@@ -21,7 +21,10 @@ export function MarketCard({ m, prices = false }: { m: CoverMarket; prices?: boo
       className="block rounded-xl border border-stone-200 bg-white p-4 shadow-sm transition hover:border-canopy-600/40 hover:shadow">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-xs uppercase tracking-wide text-stone-500">{m.feed?.category ?? "—"} · {m.feed?.label ?? m.feedId.slice(0, 10)}</p>
+          <p className="flex flex-wrap items-center gap-1.5 text-xs uppercase tracking-wide text-stone-500">
+            <span className="rounded-full bg-canopy-100 px-1.5 py-0.5 font-medium normal-case text-canopy-700 ring-1 ring-inset ring-canopy-600/30">NATIVE</span>
+            {m.feed?.category ?? "—"} · {m.feed?.label ?? m.feedId.slice(0, 10)}
+          </p>
           <p className="mt-1 font-medium">
             Will {shortName(m)} be <span className="font-semibold">{comparatorWord(m.comparator)} {fmtPrice(m.strike, m.expo)}</span> at expiry?
           </p>
@@ -40,6 +43,7 @@ export function MarketCard({ m, prices = false }: { m: CoverMarket; prices?: boo
           m.status === "RESOLVED" ? `Settled from Pyth: ${m.yesWon ? "YES" : "NO"} won at ${fmtPrice(m.resolvedPrice, m.expo)}` :
           m.status === "ADMIN_RESOLVED" ? `Escalated, admin-resolved: ${m.yesWon ? "YES" : "NO"}` : "No valid Pyth price in window — escalated"}
       </p>
+      {kind === "OPEN" && <p className="mt-1 text-xs text-stone-400">Devnet · seeded demo liquidity · test-USDC</p>}
     </Link>
   );
 }
