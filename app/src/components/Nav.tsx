@@ -43,106 +43,52 @@ const isActive = (path: string | null, g: Group) => !!path && g.match.some((m) =
 
 const EXTRA: Item[] = [
   { href: "/connect", label: "Connect your AI", desc: "SDK and MCP server" },
-  { href: "/shield", label: "Canopy Shield", desc: "Post-quantum signed settlement receipts" },
+  { href: "/shield", label: "Shield", desc: "Post-quantum signed settlement receipts" },
 ];
 
-const WALLET_STYLE = { height: 36, fontSize: 14, padding: "0 12px", borderRadius: 8, background: "#c6efb7", color: "#101713" } as const;
+const WALLET_STYLE = { height: 34, fontSize: 13, padding: "0 14px", borderRadius: 999, background: "#f1ede6", color: "#1b1917", fontWeight: 500 } as const;
 
-function SideLink({ href, label, on, strong }: { href: string; label: string; on: boolean; strong?: boolean }) {
-  return (
-    <Link href={href} aria-current={on ? "page" : undefined}
-      className={`block rounded-md px-3 py-1.5 text-sm transition ${on ? "bg-forest text-ivory" : strong ? "text-ivory hover:bg-stone-100" : "text-stone-500 hover:bg-stone-100 hover:text-ivory"}`}>
-      {label}
-    </Link>
-  );
-}
-
+/** Era-style chrome: wordmark row, one row of section tabs, and a sub-tab row for the current section only. */
 export function Nav() {
   const path = usePathname();
   const [menu, setMenu] = useState(false);
   useEffect(() => setMenu(false), [path]);
-  const on = (h: string) => path === h || (h !== "/" && !!path?.startsWith(h + "/"));
+  const current = GROUPS.find((g) => isActive(path, g)) ?? (EXTRA.some((e) => path?.startsWith(e.href)) ? { label: "More", items: EXTRA } as Group : undefined);
+  const tabs = [...GROUPS.map((g) => ({ label: g.label, href: g.tab, on: isActive(path, g) })), { label: "AI", href: "/connect", on: !!path?.startsWith("/connect") || !!path?.startsWith("/shield") }];
   return (
     <>
-    {/* Desktop: compact sidebar */}
-    <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col border-r border-stone-200 bg-canvas md:flex">
-      <div className="flex items-center gap-2 px-5 pb-4 pt-5">
-        <Link href="/" className="rounded"><Wordmark /></Link>
-        <span className="rounded border border-stone-300 px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-stone-500">devnet</span>
-      </div>
-      <nav aria-label="Main" className="flex-1 space-y-4 overflow-y-auto px-3 pb-4 [scrollbar-width:thin]">
-        {GROUPS.map((g) => (
-          <div key={g.label}>
-            {g.items ? (
-              <>
-                <p className={`px-3 pb-1 text-[11px] font-medium uppercase tracking-wider ${isActive(path, g) ? "text-mint" : "text-stone-400"}`}>{g.label}</p>
-                {g.items.map((i) => <SideLink key={i.href} href={i.href} label={i.label} on={path === i.href} />)}
-              </>
-            ) : <SideLink href={g.href!} label={g.label} on={isActive(path, g)} strong />}
-          </div>
-        ))}
-        <div>
-          <p className="px-3 pb-1 text-[11px] font-medium uppercase tracking-wider text-stone-400">Developers</p>
-          {EXTRA.map((i) => <SideLink key={i.href} href={i.href} label={i.label} on={on(i.href)} />)}
-        </div>
-      </nav>
-      <div className="space-y-2 border-t border-stone-200 p-4">
-        <WalletMultiButton style={{ ...WALLET_STYLE, width: "100%", justifyContent: "center" }} />
-        <DemoWalletButton label="Try demo wallet" />
-      </div>
-    </aside>
-
-    {/* Mobile: top bar + menu */}
-    <header className="sticky top-0 z-20 border-b border-stone-200 bg-canvas/90 backdrop-blur md:hidden">
-      <div className="flex items-center gap-3 px-4 py-3">
-        <Link href="/" className="rounded"><Wordmark size="text-lg" /></Link>
+    <header className="sticky top-0 z-20 border-b border-stone-200 bg-canvas/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 pt-4 md:px-8">
+        <Link href="/" className="flex items-baseline gap-3 rounded">
+          <Wordmark />
+          <span className="hidden text-lg font-light text-stone-500 sm:inline">predict &amp; protect</span>
+        </Link>
         <div className="ml-auto flex items-center gap-2">
+          <span className="hidden md:inline"><DemoWalletButton label="Try demo" /></span>
           <WalletMultiButton style={WALLET_STYLE} />
-          <button type="button" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-controls="mobile-menu" aria-label={menu ? "Close menu" : "Open menu"}
-            className="flex h-9 w-9 items-center justify-center rounded-lg ring-1 ring-stone-300">
-            <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">{menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
-          </button>
         </div>
       </div>
-      {menu && (
-        <nav id="mobile-menu" aria-label="Main" className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-stone-200 bg-canvas px-4 pb-4">
-          <div className="py-3"><DemoWalletButton label="Try with a demo wallet" /></div>
-          {[...GROUPS, { label: "Developers", match: [], tab: "/connect", icon: "", items: EXTRA } as Group].map((g) => (
-            <div key={g.label} className="border-b border-stone-100 py-2 last:border-0">
-              {g.items ? (
-                <>
-                  <p className="px-2 pt-1 text-[11px] font-medium uppercase tracking-wider text-stone-400">{g.label}</p>
-                  {g.items.map((i) => (
-                    <Link key={i.href} href={i.href} className={`block rounded-lg px-2 py-2 ${path === i.href ? "bg-forest" : ""}`}>
-                      <span className="block font-medium">{i.label}</span>
-                      <span className="block text-xs text-stone-500">{i.desc}</span>
-                    </Link>
-                  ))}
-                </>
-              ) : (
-                <Link href={g.href!} className={`block rounded-lg px-2 py-2 font-medium ${isActive(path, g) ? "bg-forest" : ""}`}>{g.label}</Link>
-              )}
-            </div>
+      <nav aria-label="Main" className="mx-auto max-w-6xl overflow-x-auto px-4 [scrollbar-width:none] md:px-8">
+        <ul className="flex gap-6 pt-3 text-sm">
+          <li><Link href="/" aria-current={path === "/" ? "page" : undefined} className={`block border-b-2 pb-2.5 ${path === "/" ? "border-ivory text-ivory" : "border-transparent text-stone-500 hover:text-ivory"}`}>Home</Link></li>
+          {tabs.map((t) => (
+            <li key={t.label}><Link href={t.href} aria-current={t.on ? "page" : undefined}
+              className={`block whitespace-nowrap border-b-2 pb-2.5 ${t.on ? "border-ivory text-ivory" : "border-transparent text-stone-500 hover:text-ivory"}`}>{t.label}</Link></li>
           ))}
+        </ul>
+      </nav>
+      {current?.items && (
+        <nav aria-label="Section" className="border-t border-stone-200">
+          <ul className="mx-auto flex max-w-6xl gap-5 overflow-x-auto px-4 py-2.5 text-[13px] [scrollbar-width:none] md:px-8">
+            {current.items.map((i) => (
+              <li key={i.href}><Link href={i.href} aria-current={path === i.href ? "page" : undefined}
+                className={`whitespace-nowrap ${path === i.href ? "text-ivory" : "text-stone-500 hover:text-ivory"}`}>{i.label}</Link></li>
+            ))}
+          </ul>
         </nav>
       )}
     </header>
-      <nav aria-label="Sections" className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-canvas/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
-        <ul className="grid grid-cols-5">
-          {GROUPS.map((g) => {
-            const a = isActive(path, g);
-            return (
-              <li key={g.label}>
-                <Link href={g.tab} aria-current={a ? "page" : undefined}
-                  className={`flex flex-col items-center gap-0.5 py-2 text-[11px] ${a ? "font-semibold text-mint" : "text-stone-500"}`}>
-                  <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={a ? 2.2 : 1.7} strokeLinecap="round" strokeLinejoin="round"><path d={g.icon} /></svg>
-                  {g.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+    {menu && null}
     </>
   );
 }
