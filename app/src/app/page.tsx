@@ -12,7 +12,7 @@ const STEPS = [
 const WAYS = [
   { title: "Protect yourself", body: "Cover for one price, or a Smart Cover ladder that pays more the further the price moves.", href: "/protect", cta: "Protect a position" },
   { title: "Protect together", body: "A family or co-op funds one non-custodial vault, votes to buy cover, and shares the payout. Invite by link.", href: "/pools", cta: "Start a pool" },
-  { title: "Protect a trade", body: "Enter your perp position, see its payoff with and without cover, and get Telegram alerts near liquidation.", href: "/perps", cta: "Protected Perps" },
+  { title: "Protect a trade", body: "View or enter a perpetual position, compare its payoff with and without cover, and set Telegram risk alerts.", href: "/perps", cta: "Protected Perps" },
 ];
 
 export default function Home() {
@@ -21,22 +21,32 @@ export default function Home() {
       <section className="overflow-hidden rounded-2xl bg-canopy-900 text-white">
         <div className="grid gap-8 px-6 py-10 md:grid-cols-5 md:px-10">
           <div className="md:col-span-3">
-            <p className="text-xs uppercase tracking-widest text-canopy-100/80">Economic protection layer · Solana</p>
-            <h1 className="mt-3 text-3xl font-semibold leading-tight sm:text-5xl">Protection against the prices you can&apos;t control.</h1>
+            <p className="text-xs uppercase tracking-widest text-canopy-100/80">Prediction markets for real-world risk · Solana</p>
+            <h1 className="mt-3 text-3xl font-semibold leading-tight sm:text-5xl">The world moves. Be prepared.</h1>
             <p className="mt-4 max-w-xl text-canopy-100">
-              Fuel, currency, gold, crypto. Buy a payout that triggers if a price moves against you. Priced by an on-chain AMM, settled by Pyth.
+              Explore prediction markets and protect yourself against the prices you can&apos;t control. Explore live crypto, gold and EUR/USD cover markets, priced on-chain and settled by Pyth.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link href="/protect" className="rounded-lg bg-white px-5 py-2.5 font-semibold text-canopy-900 hover:bg-canopy-50">Protect a position in 3 steps</Link>
-              <Link href="/explore" className="rounded-lg px-4 py-2.5 font-medium text-white ring-1 ring-white/40 hover:bg-white/10">Browse markets</Link>
+              <Link href="/protect" className="rounded-lg bg-white px-5 py-2.5 font-semibold text-canopy-900 hover:bg-canopy-50">Find my protection</Link>
+              <Link href="/explore" className="rounded-lg px-4 py-2.5 font-medium text-white ring-1 ring-white/40 hover:bg-white/10">Explore markets</Link>
             </div>
-            <div className="mt-4"><DemoWalletButton dark label="No wallet? Try a demo wallet" /></div>
+            <div className="mt-4"><DemoWalletButton dark label="Try free with test funds — no wallet needed" /></div>
           </div>
           <div className="md:col-span-2 md:self-center"><HeroPrices /></div>
         </div>
       </section>
 
       <OpenMarkets />
+
+      <section className="rounded-2xl border border-canopy-100 bg-canopy-50 p-5 sm:p-7">
+        <p className="text-xs font-semibold uppercase tracking-widest text-canopy-700">Better together</p>
+        <h2 className="mt-2 text-2xl font-semibold text-canopy-900">Invite your people. Share the risk.</h2>
+        <p className="mt-2 max-w-2xl text-sm text-stone-700">Share a market with friends, follow the same risks in a Circle, or vote to buy cover together in a program-controlled Pool. Each group can decide how it participates.</p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link href="/circle" className="rounded-lg bg-canopy-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-canopy-900">Explore Circles</Link>
+          <Link href="/pools" className="rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-canopy-700 ring-1 ring-canopy-600/30">Explore Pools</Link>
+        </div>
+      </section>
 
       <section>
         <h2 className="text-lg font-semibold">How cover works</h2>
