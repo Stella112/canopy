@@ -52,3 +52,27 @@ Proof file: `sell_proof.json`.
 | Shield tests `tests/shield.test.mjs` | 7 pass: receipts verify; changed figure, flipped outcome, changed tx, flipped signature byte, unknown key, wrong network all rejected. Full JS suite 19/19 |
 | /shield page (local) | 3 × Verified; "Tamper: change the figure" → Verification failed (signature check ✕) |
 | MCP | 16 tools, 18 calls, 0 isError; `verify_settlement_receipt` by market → ok true; tampered JSON (3.4%) → ok false |
+
+## Final pass — Tue 8 Dec 2026 (~15:45 WAT), after consumer redesign
+
+Raw outputs in `docs/spikes/regression/final/`.
+
+| Check | Result | Evidence |
+|---|---|---|
+| JS unit tests | 19/19 pass | `final/unit.txt` |
+| Typecheck + `next build` | clean; 31 routes | `final/build.txt` |
+| Rust (VPS) | cover 10, pool 12, economy 9 — all pass | `final/rust.txt` |
+| SDK quickstart | exit 0 | `final/sdk_quickstart.txt` |
+| MCP demo client | 16 tools, 18 calls, 0 isError | `final/mcp_demo.txt` |
+| Live route sweep (Vercel) | 25 pages 200; `/api/phoenix` 400 without query (expected), 200 with `?q=markets&symbols=SOL,BTC` | `final/live_routes.txt` |
+| Live buy (SOL market, wallet 9Qpt…) | 10 test-USDC → 22.94 YES, quoted = received | `3ri1sQLPFdqtTxdQyz5Qpdmyot2B2cnwdGkM2kfVoWmEtVyX8AaG2sXAHxtPeJni8PqpbUQrQRgjrHcbJ2T2wUSE` |
+| Live sell 50% | quote 5.02 → received 5.02 | `3f9Fr7JLVS2uEmcTifeVuXSUBFYs5YQjZF6ghxbNQEkmKHwy2PqYjZaPSAcqWpsWgSabbCoi3A4CC2aWeTaz4171` |
+| Live /shield | 3 × Verified; flipping the SOL outcome → Verification failed | browser check |
+| Live mobile /app (375px) | no horizontal overflow (scrollWidth 375), bottom nav, featured market, 12 cards with live prices, 0 "unavailable" | browser check |
+
+### Bugs found by the live E2E and fixed
+1. Portfolio counted sales (`RedeemPair`) as claims → "Claimed so far" was 6.03. Fixed `ac39df2`.
+2. Cost basis did not shrink after a partial sale → P&L −4.96. Fixed `ac39df2` (average cost).
+3. A YES sale was labelled "Sell NO" because of NO dust. Fixed `bd9802d` (label by side whose balance fell).
+   Verified live after deploy: cost 5.02, P&L +0.01, claimed 0.00, history "Sell YES +5.02".
+4. React #418 hydration mismatch on `/app` (date rendered on server vs browser). Fixed `a9d324e` (date set after mount).
