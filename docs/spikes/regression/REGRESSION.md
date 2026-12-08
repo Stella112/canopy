@@ -42,3 +42,4 @@ Pending: gold markets settle 17:00 UTC (18:00 WAT); the ladder positions above a
 | JS unit tests / typecheck / `next build` | 12/12 pass; tsc clean; build OK |
 
 Proof file: `sell_proof.json`.
+| Live site (4c5b72b) sell NO 10% | quote 1.02 → sold 1.02, NO 19.37 → 17.45, tx `Yq5K4mzc…`; health card live on SOL market |

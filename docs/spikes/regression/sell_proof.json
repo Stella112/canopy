@@ -29,5 +29,13 @@
   "market_health": {
     "SOL FyVen7oQ\u2026": "liquidity 600.00 (Canopy seed 100%, other LPs 0), trades 3, volume 25.02, price impact 1 vs 100 test-USDC: 42.5c -> 51.7c (+21.5%)",
     "US CPI 8fAEyqSW\u2026": "liquidity 100.00 (Canopy seed 100%), trades 1, volume 10.00, impact 47.0c -> 60.3c (+28.5%)"
+  },
+  "live_site": {
+    "url": "https://canopy-six-ochre.vercel.app/economy/8fAEyqSWq4ZBoa6vjDkfz1RVMrtNa3Noh8BqJbukvorW",
+    "deploy": "commit 4c5b72b",
+    "wallet": "demo wallet 9Qpt\u20264qqC",
+    "sell": "10% of 19.37 NO; quote 1.02 test-USDC (52.5c/token) -> 'Sold for 1.02 test-USDC'; NO 19.37 -> 17.45",
+    "sell_tx": "Yq5K4mzcodUbL4T2nhdYJSBA8aueZo5XP26WoQSkLTzHUo5hPKf8hPGFQn7nv4rN6vc1Vb1TSLJvv3FuGD5CWy6",
+    "market_health_live": "SOL FyVen7oQ\u2026 page on live: 600.00 liquidity, 100% Canopy seed, 3 trades, 25.02 volume, +21.7% impact"
   }
 }
