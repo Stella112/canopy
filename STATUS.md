@@ -279,3 +279,10 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - Canopy Shield (0e02c82): ML-DSA-65 signed settlement receipts, /shield verifier with tamper demo, SDK verifyReceipt, MCP verify_settlement_receipt. Evidence in docs/spikes/regression/REGRESSION.md.
 - Not built: on-chain anchoring of receipt hashes, signed protection plans, PQ pool auth.
 - Next: live check, gold settlement ~18:05 WAT, video + submission by 19:00.
+
+## 15:50 WAT — Final test pass recorded
+- Unit 19/19, build clean (31 routes), Rust 31/31 (VPS), SDK quickstart exit 0, MCP 16 tools/18 calls 0 errors, live routes 25×200.
+- Live E2E: buy `3ri1sQLP…`, sell `3f9Fr7JL…` (quote = received). Shield tamper is rejected on live. Mobile /app has no overflow.
+- 4 bugs found and fixed: portfolio sale-as-claim, cost basis after a partial sale, sale label (ac39df2, bd9802d), and React #418 hydration (a9d324e); after the fix, live /app loads with no console errors.
+- Evidence: docs/spikes/regression/REGRESSION.md "Final pass" and final/.
+- Next: gold markets settle ~18:05 WAT → claim and record; DEMO.md shot list; human records video + submits by 19:00.
