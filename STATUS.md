@@ -228,3 +228,8 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - Together hub (Predict Together, Circles, Protect Together, Share cards, Pools), market requests (`/request`, link-only), Circles with a name + economy markets + up to 6 external events (`/api/jupiter?ids=`).
 - Local: + Argentina, Turkey; UK + Bank of England, Ofgem (all sources HTTP 200, 8 Dec ~11:35 WAT); per-country economy-market list with "request it" where none exists.
 - Evidence (local browser): /perps shows SOL 60.09, BTC 47588, WTIOIL 81.6, GOLD 3781.2, EURUSD 1.08541 Phoenix marks; Circle `?n=AI Builders&x=POLY-770450` renders the Fed event via Jupiter.
+
+## Tue 8 Dec ~11:05 WAT — canopy_economy deployed to devnet
+- Human sent 5 devnet SOL to the deployer. `solana program deploy` → `284z74QiTmCmzFHvEwzYLGGYVmi8r54yCm2E1QK6BEBJdYQikm5cEhpg1RjwVyxPp8CPfXM1wfG7esth89YrLd1P`; program `BSCtsTVk19jN3tmsuEuMbUEnZ8ymUYhgBTd6udiQHUFk` (ProgramData `JBwfCAAJ…`, slot 530785457, upgrade authority 8VBN…).
+- `initialize_config` → `42LARjGaAA92X2UC9uKidXmwv6eGJ1enGU22JhkHnAs1PMJfU7XRbkXnGkMPzaqVHKkjuAVRKgs9BuwcJ2ZCA5ja`; config `52QFZoXT…`, attester = 8VBN… (Canopy team key on devnet — disclosed in the UI as the trust assumption).
+- Next: human supplies demo market(s) (question, official source, published figure) → create → buy → attest → claim.
