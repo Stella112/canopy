@@ -264,3 +264,6 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - Issue: the public devnet RPC rate-limits (429) and slows pages (FACTS R1); a private RPC needs the human's decision.
 - Docs: README (identity, status labels, economy proof, settlement, SDK/MCP), LIMITATIONS, SUBMISSION, DEMO updated. Unit tests: 12 pass.
 - Next: gold regression ~18:05 WAT; human records the video and submits.
+
+## Tue 8 Dec ~14:25 WAT — Portfolio includes economy markets
+- Regression check found Portfolio read only price markets. It now merges Canopy Economy markets (title = the economy question, link → `/economy/…`). Local browser run, wallet 2JQ3…: History shows "Buy YES … UK CPI Oct … −9.00" (`4Zizb4ni…`) and "Claim … +17.43" (`4r7LNdAr…`); "Claimed so far 17.43". Typecheck clean; unit tests 12 pass.

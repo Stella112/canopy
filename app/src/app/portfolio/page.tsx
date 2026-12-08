@@ -5,7 +5,8 @@ import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { Badge } from "@/components/Badge";
 import { DemoWalletButton } from "@/components/DemoWalletButton";
 import { statusKind } from "@/components/MarketCard";
-import { cents, useCoverMarkets, useNow, useSidePrices } from "@/components/useCanopy";
+import { cents, useCoverMarkets, useEconMarkets, useNow, useSidePrices } from "@/components/useCanopy";
+import { asCover, econQuestion, type EconMarket } from "@/lib/economy";
 import { usePools } from "@/components/usePools";
 import { buildClaimTx, comparatorWord, explorerTx, fmtPrice, fmtUsdc, pdasFromMarket, type CoverMarket } from "@/lib/canopy";
 import { mintIndex, walletBalances, walletHistory, type HistoryItem } from "@/lib/portfolio";
@@ -14,7 +15,11 @@ type Pos = { m: CoverMarket; side: "YES" | "NO"; bal: bigint; cost: bigint; buys
 const TABS = ["Active", "Settled", "History", "Pools"] as const;
 
 const usd = (raw: bigint) => `${raw < 0n ? "−" : ""}${fmtUsdc(raw < 0n ? -raw : raw)}`;
-const title = (m: CoverMarket) => `${m.feed?.label ?? "Price"} ${comparatorWord(m.comparator)} ${fmtPrice(m.strike, m.expo)}`;
+// Economy (official-data) markets share the CoverMarket shape via asCover; this map gives them their own title and page.
+const ECON = new Map<string, EconMarket>();
+const econOf = (m: CoverMarket) => ECON.get(m.pmMarket.toBase58());
+const title = (m: CoverMarket) => { const e = econOf(m); return e ? econQuestion(e) : `${m.feed?.label ?? "Price"} ${comparatorWord(m.comparator)} ${fmtPrice(m.strike, m.expo)}`; };
+const hrefOf = (m: CoverMarket) => (econOf(m) ? `/economy/${m.pmMarket.toBase58()}` : `/market/${m.address.toBase58()}`);
 const settledOf = (m: CoverMarket) => m.status === "RESOLVED" || m.status === "ADMIN_RESOLVED";
 
 function Tile({ label, value, sub }: { label: string; value: string; sub?: string }) {
@@ -33,7 +38,7 @@ function ActiveRow({ p }: { p: Pos }) {
   const px = sp ? (p.side === "YES" ? sp.yes : sp.no) : null;
   const mark = px !== null ? BigInt(Math.round(Number(p.bal) * px)) : null;
   return (
-    <Link href={`/market/${p.m.address.toBase58()}`} className="block rounded-xl border border-stone-200 bg-white p-4 hover:border-canopy-600/40">
+    <Link href={hrefOf(p.m)} className="block rounded-xl border border-stone-200 bg-white p-4 hover:border-canopy-600/40">
       <div className="flex items-center justify-between gap-2">
         <p className="font-medium">{title(p.m)}</p>
         <Badge kind={statusKind(p.m, now)} />
@@ -74,7 +79,7 @@ function SettledRow({ p, onClaimed }: { p: Pos; onClaimed: () => void }) {
   return (
     <div className="rounded-xl border border-stone-200 bg-white p-4">
       <div className="flex items-center justify-between gap-2">
-        <Link href={`/market/${p.m.address.toBase58()}`} className="font-medium hover:underline">{title(p.m)}</Link>
+        <Link href={hrefOf(p.m)} className="font-medium hover:underline">{title(p.m)}</Link>
         <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${won ? "bg-canopy-100 text-canopy-700" : "bg-stone-200 text-stone-600"}`}>{won ? "Won" : "Lost"}</span>
       </div>
       <p className="mt-1 text-sm text-stone-600 tabular-nums">{p.side} · {fmtUsdc(p.bal)} tokens{p.cost > 0n && <> · cost {fmtUsdc(p.cost)}</>} · {p.m.yesWon ? "YES" : "NO"} won</p>
@@ -92,7 +97,13 @@ function SettledRow({ p, onClaimed }: { p: Pos; onClaimed: () => void }) {
 export default function PortfolioPage() {
   const { connection } = useConnection();
   const { publicKey } = useWallet();
-  const { markets, error } = useCoverMarkets(30000);
+  const { markets: coverMarkets, error } = useCoverMarkets(30000);
+  const { markets: econMarkets } = useEconMarkets(30000);
+  const markets = useMemo(() => {
+    if (!coverMarkets) return null;
+    for (const e of econMarkets ?? []) ECON.set(e.pmMarket.toBase58(), e);
+    return [...coverMarkets, ...(econMarkets ?? []).map(asCover)];
+  }, [coverMarkets, econMarkets]);
   const { pools, members } = usePools();
   const [bals, setBals] = useState<Map<string, bigint> | null>(null);
   const [hist, setHist] = useState<HistoryItem[] | null>(null);
