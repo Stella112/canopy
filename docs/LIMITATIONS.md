@@ -22,7 +22,7 @@ Everything that Canopy does **not** do, or does only partly, in one place. The R
 - **The faucet** tops wallets up to 100 test-USDC and 0.05 devnet SOL from a team wallet; it is rate-limited per IP in memory and
   stops working when that wallet runs out of devnet SOL (devnet airdrops are rate-limited).
 - **Oil cover is ROADMAP.** Pyth oil prices need a Pyth Pro entitlement the free key does not have. Oil hedging is in Lock only.
-- **No naira, inflation or country markets.** No verified Pyth feed exists for them.
+- **No naira price market.** No verified Pyth NGN feed exists. Country economic markets (inflation, rates) run on Canopy Economy instead; today they exist for the UK and US only, other countries show "No market yet · request it".
 - **World and DFlow market discovery is ROADMAP.** World's API needs a key we don't have; DFlow's prediction-market dev host no longer
   resolves (`docs/spikes/t12_dflow_recheck.txt`).
 - **Phoenix is read-only.** Market data and positions are read from Phoenix's public API; Canopy places no perp orders.
@@ -31,7 +31,10 @@ Everything that Canopy does **not** do, or does only partly, in one place. The R
 - **Guard monitors and alerts only.** It cannot guarantee that liquidation is avoided and never trades.
 
 ## Settlement
-- **No dispute window.** Markets settle from the first valid Pyth update inside a short publish window; there is no challenge period.
+- **No dispute window.** Price markets settle from the first valid Pyth update inside a short publish window; economy markets settle as soon as the attester submits the figure. Neither has a challenge period.
+- **Economy markets trust one attester.** On devnet the attester is Canopy's team key. It submits the published figure, an evidence link and a hash; the program picks the side from the stored rule, but the figure itself is trusted. Anyone can check it against the official source; nobody can dispute it on-chain yet. If no figure arrives by the deadline, anyone can mark the market UNRESOLVED.
+- **Economy evidence links are limited to 96 characters on-chain**, so a market may store an official landing page rather than the exact bulletin URL; the bulletin is recorded in `docs/FACTS.md`.
+- **On-chain economy edge cases** (a NO outcome, the UNRESOLVED path, a non-attester being rejected) are covered by the program's unit tests but were not run on devnet.
 - **Fallback is a human.** If no valid update arrives in the window, anyone can flag the market UNRESOLVED and only then the admin
   resolves it; such markets are shown as ADMIN_RESOLVED.
 - **The keepers run on the team's machines** (resolver on a VPS, Guard on a laptop). `resolve` itself is permissionless.
@@ -46,7 +49,19 @@ Everything that Canopy does **not** do, or does only partly, in one place. The R
 - **Canopy Local** has no local prices, exchange rates or oil-to-pump conversion; the calculator is the user's own arithmetic. Official links were checked to load on 8 Dec; four sites that didn't load from our machine are left out.
 
 ## Social
+- **Opinions** are free on-chain notes (a 0-lamport self-transfer that references a marker address; devnet fee only). One per wallet, latest counts; tallies read the last 200 per side. They are sentiment, never a price or volume, and a wallet can be created freely, so they are not sybil-resistant.
+- **Market requests are links only.** Nothing is stored or counted; a request does not create a market.
 - **Sharing is links only.** No social feed, profiles, followers or comments (out of scope by design). Share cards show on-chain balances only: no premium paid, and a claimed position reads as zero. Circle activity is not built. "Share this plan" shares the recommended market link only, never position size, entry or liquidation price.
+
+## Developer tools
+- **The SDK is not published to npm.** It is built from this repo (`sdk/`) by bundling the app's own modules. It is read-only.
+- **The MCP server runs locally over stdio**; it is not hosted. All 14 tools are read-only: no signing, no keys, no trading.
+- Both use the public devnet RPC by default, which is rate-limited; set `CANOPY_RPC_URL` for a private RPC.
+
+## Untested or partly tested
+- Reading a real Phoenix position (no test wallet holds one); typed-in positions are tested.
+- The live site uses the public devnet RPC, so market pages can take ~10 s to load and may hit rate limits (HTTP 429) under load.
+- Opinion.trade: its public API answers, but it is BNB Chain and restricts US/UK users; not integrated.
 
 ## Security
 - **No audit.** Not insurance. Not financial advice.

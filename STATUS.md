@@ -255,3 +255,12 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
   - Every transaction verified with getTransaction (err null). FACTS E7.
 - The new demo wallet got 0.05 devnet SOL from the faucet wallet. The first quote failed with InvalidAccountForFee because the wallet had 0 SOL. The UI "Get test-USDC" button doesn't add SOL; the nav "demo wallet" button does.
 - Next: README, LIMITATIONS and SUBMISSION updates for Economy, Perps, Together and Local, plus the claim corrections. Gold regression at ~18:05 WAT.
+
+## Tue 8 Dec ~14:30 WAT — SDK, MCP, Opinions, live-site check, docs
+- **SDK** (`sdk/`): read-only facade bundled from `app/src/lib` (no logic duplicated): native/economy markets, quotes, Smart Cover, protection quote, fuel/inflation exposure, perp analysis, Phoenix, Jupiter, portfolio, opinions, `verifySettlement` (rule + evidence hash; recomputed hash matches on-chain). Run: `sdk/examples/quickstart.output.txt`. Not published.
+- **MCP** (`mcp/`): 14 read-only tools on the SDK; demo with the official client: 15 calls, 0 errors (`mcp/demo-output.txt`). Connection instructions for Claude Code and Claude Desktop from the official docs (FACTS D4).
+- **Opinions:** free YES/NO per market (on-chain reference transfer, devnet fee only), on market and economy pages; vote and change of vote tested (FACTS O2). Opinion.trade API checked: keyless and works, but BNB Chain and geo-restricted, so not integrated (O1).
+- **Live site** (https://canopy-six-ochre.vercel.app, deploy of `a78768e`): 20 routes HTTP 200. Rendered and checked: home (NATIVE + EXTERNAL), economy page (resolved, evidence, Opinions), Perps (5 Phoenix markets, geo gate), Local (all 8 countries; UK/US show economy markets, perp link hidden), request link, Circle invite (economy + external), Pools, demo wallet onboarding ("Demo wallet ready"). Mobile 375 px: no horizontal overflow on home, perps, local, asset/gold, economy, circle.
+- Issue: the public devnet RPC rate-limits (429) and slows pages (FACTS R1); a private RPC needs the human's decision.
+- Docs: README (identity, status labels, economy proof, settlement, SDK/MCP), LIMITATIONS, SUBMISSION, DEMO updated. Unit tests: 12 pass.
+- Next: gold regression ~18:05 WAT; human records the video and submits.

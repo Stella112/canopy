@@ -1,16 +1,23 @@
-# 🌳 Canopy — protection against the prices you can't control
+# 🌳 Canopy — predict the world, protect what matters
 
 **Live demo (devnet):** https://canopy-six-ochre.vercel.app · **Code:** https://github.com/Stella112/canopy
 
+Canopy is a prediction-market platform on Solana with **integrated perpetual risk management**, **native economic markets**
+(Canopy Economy, settled from official statistics), **social protection** (Circles, Pools, Opinions) and **developer
+infrastructure** (a TypeScript SDK and an MCP server for AI agents). Native markets run on the original, unmodified pm-AMM.
+
 > Canopy Cover is a conditional payout market. It is not insurance and not financial advice.
 > Payouts depend on the price at expiry and do not prevent liquidation before expiry.
-> **Devnet demo. Test funds only.**
+> **Devnet demo. Test funds only.** Seeded prices are market prices from Canopy's own demo liquidity, not reliable probabilities.
 
 ## Why it stands out
 
-- **A Pyth oracle adapter for the pm-AMM.** The pm-AMM settles by admin signature only; Canopy's program makes every market
-  **settle itself from a verified Pyth price**, permissionlessly, with an on-chain rule and an honest UNRESOLVED fallback — without
-  changing pm-AMM code.
+- **Two native settlement systems for the pm-AMM.** The pm-AMM settles by admin signature only. Canopy's programs make each market
+  settle from evidence under a rule stored on-chain, without changing pm-AMM code:
+  - **Prices → Pyth.** `canopy_cover` settles permissionlessly from a verified Pyth price, with an honest UNRESOLVED fallback.
+  - **Economic data → official statistics.** `canopy_economy` (Canopy Economy) takes the published figure (e.g. UK CPI from the ONS)
+    with an evidence link and hash from a configured attester; the **program** compares it with the stored threshold and settles.
+    Trust assumption: the attester is Canopy's key on devnet and reports honestly; there is **no dispute window** yet.
 - **Try it in one click.** A browser demo wallet is created and funded with test-USDC and devnet SOL — no extension, no network switching.
 - **Protection people understand.** "I hold 100 SOL and fear 55" → the payout you'd need → its live cost from the AMM → buy.
   A **Smart Cover ladder** pays more for a bigger move; a **payoff chart** shows a perp position's result with and without cover.
@@ -27,8 +34,17 @@ cannot control, and today's hedging tools are built for traders, not for them.
 
 ## What Canopy does
 
+Status labels: **LIVE** = built and exercised with real devnet transactions or live API data (evidence below or in `STATUS.md`);
+**BUILT, PARTLY TESTED** = built and checked, with the gap stated; **ROADMAP** = not built.
+
 | Module | What it does | Status |
 |---|---|---|
+| **Canopy Economy** (native economic markets) | Markets on official figures (inflation, rates, regulated fuel prices) per country: indicator, reference period, official source URL, threshold and close stored on-chain. After close the attester submits the published figure + evidence; the program applies the rule and settles the pm-AMM market; anyone can mark it UNRESOLVED after the deadline. Live markets: UK CPI Oct (settled YES from ONS 3.6%, twice — full buy → settle → claim), UK CPI Nov > 3.6%, US CPI Nov m/m > 0.3%. | **LIVE (devnet)**. On-chain NO outcome, UNRESOLVED path and non-attester rejection covered by 9 unit tests only |
+| **Opinions** | Free YES/NO view on any Canopy market, without buying tokens: a 0-lamport self-transfer that references the market's opinion marker (devnet fee only). One per wallet, latest counts. Shown apart from prices: **not a market price and not volume**. | **LIVE (devnet)** — vote and change of vote tested in the browser |
+| **Perps** | A destination page for Phoenix perps (SOL, BTC, WTI oil, gold, EUR/USD): mark, max leverage, taker fee, funding interval, the Canopy markets that can offset part of a loss, your Phoenix positions (read-only) and a geo-gated link to trade **on Phoenix**. Canopy never places perp orders. | **LIVE** (Phoenix mainnet data, read-only). Position discovery not tested with a wallet that holds a real Phoenix position |
+| **Together** | Predict Together (share any market), Circles (interest groups: Canopy, economy and external markets in one link), Protect Together (Pools), Share cards, Market requests (`/request`, a shareable link; nothing is traded) and Circle invitations. | **LIVE (devnet)**; recipient view of request and Circle links tested on the live site |
+| **Canopy SDK** (`sdk/`) | Read-only TypeScript facade over the app's own modules: market discovery, quotes, economy markets, exposure maths, Smart Cover, protection quotes, Phoenix data, portfolio, opinions and **settlement verification** (re-applies the rule, recomputes the evidence hash). | **BUILT, tested locally** (`sdk/examples/quickstart.output.txt`). **Not published to npm** |
+| **Canopy MCP** (`mcp/`) | MCP server with 14 read-only tools for Claude or any MCP agent (search markets, quotes, economy markets, exposure, protection, perp analysis, portfolio, opinions, verify settlement). No signing, no keys, no trading. | **BUILT, tested locally** over stdio with the official MCP client (`mcp/demo-output.txt`, 15 calls, 0 errors). Runs on your machine; not hosted |
 | **Cover** | Buy a payout that pays 1 test-USDC per YES token if a price is past a threshold at expiry. Markets run on the open-source **pm-AMM**; each one **settles on-chain from a Pyth price** under a written rule. | **LIVE (devnet)** |
 | **Markets: YES and NO** | Every market page shows the market-implied chance and YES/NO prices from live pm-AMM quotes, and lets you buy either side (YES = cover, NO = the other side of the prediction). On-chain activity panel: collateral in the market vault and the market's recent transactions with explorer links. Hold to settlement; selling early is not built. | **LIVE (devnet)** |
 | **Portfolio** | Active positions with cost (from the wallet's own transactions), payout if the side wins and an indicative mark; settled wins with an inline Claim; full history with explorer links; pool shares. | **LIVE (devnet)** |
@@ -41,15 +57,16 @@ cannot control, and today's hedging tools are built for traders, not for them.
 | **Share & invite** | Every market, pool and Circle has WhatsApp / Telegram / X / copy-link buttons. A shared market link unfurls with a preview image showing the question, the live YES price quoted from the pm-AMM, and expiry. A Circle link opens with an invite banner and a one-click demo wallet, so a friend can take their own position in two clicks. **Share cards**: "Make a share card of my position" renders a card (cover size, side, or result after settlement) read live from the wallet's on-chain balances, never typed in. Premium is not shown (not stored on-chain); a claimed position reads as zero. | **LIVE (devnet)** |
 | **Guard** | Telegram alerts when the Pyth price gets close to your liquidation price, when a market is about to expire, and when it settles. **Monitor only — Guard never trades.** | **LIVE (devnet)** — alert service runs on the team's machine for the demo |
 | **Lock** | Hedge calculator: size a perp hedge from your exposure using **live Phoenix market data** (mark price, max leverage, taker fee); link out to Phoenix behind a geo gate. | Phoenix data **LIVE (mainnet, read-only)**; order placement **ROADMAP** |
-| **Protected Perps** | One screen: your perp position (read from Phoenix by wallet, or entered by you) + the recommended cover with a live quote + a **payoff chart of the result at expiry with and without cover** + a Guard alert. | **LIVE (devnet)**; a position you type in is labelled "entered by you (not read from Phoenix)" |
+| **Protected Perps** | One screen: your perp position (read from Phoenix by wallet, or entered by you) + the recommended cover with a live quote + a **payoff chart of the result at expiry with and without cover** + a Guard alert. | **LIVE (devnet)**; a position you type in is labelled "entered by you (not read from Phoenix)". Reading a real Phoenix position not tested (no test wallet holds one) |
 | **Find protection** | Map a worry (fuel, inflation, naira, euro, gold, SOL, BTC) to an open market, a market you create yourself, or an honest "not yet". | **LIVE (devnet)** |
 | Oil (Brent/WTI) cover | Pyth's oil prices are not published on Solana devnet, so oil cover can't settle there yet. Oil hedging is available in Lock. | **ROADMAP** |
 | **Markets home** | The home page is the market board: Trending · AI · Technology · Economy · Crypto · Energy · Metals · Currency · Culture · World. Canopy's own markets carry a **NATIVE** badge and "seeded demo liquidity"; empty categories say "coming soon". | **LIVE (devnet)** |
 | **External markets (via Jupiter · Polymarket)** | Real-money prediction markets from Jupiter's Prediction API, read-only, with an **EXTERNAL** badge, their own prices and volume (never merged with ours) and a "View on Jupiter" link (hidden for US/South Korea/Australia). A filter hides markets about deaths, health, private lives or crime. If the API fails the panel says **UNAVAILABLE**. Canopy places no Jupiter orders. | **LIVE (mainnet data, read-only)** |
 | **Asset pages: Gold, SOL, BTC** | One page per asset: Pyth price and trading hours, Phoenix mark/funding interval/leverage, Canopy strike ladder with live YES/NO quotes, your Phoenix position (or one you type) → recommended cover → payoff chart → Guard alert, Lock calculator, geo-gated "Open on Phoenix". | **LIVE (devnet)** + Phoenix **LIVE (mainnet data)** |
-| **Canopy Local** | Nigeria, Ghana, Kenya, UK, Netherlands, US: local risks, links to official statistics/regulator sites, a fuel-cost calculator on *your own* numbers in your currency, and an honest list of what can protect you there today. No built-in local prices, exchange rates or oil-to-pump conversion. | **LIVE** (calculator); oil cover **ROADMAP** |
+| **Canopy Local** | Nigeria, Ghana, Kenya, UK, Netherlands, US, Argentina, Turkey: local risks, links to official statistics/regulator sites, a fuel- or spending-cost calculator on *your own* numbers in your currency, the country's Canopy Economy markets (or "no market yet · request it"), and an honest list of what can protect you there today. No built-in local prices, exchange rates or oil-to-pump conversion. Perp links are hidden for the UK and US. | **LIVE** — all 8 countries checked on the live site |
 | World / DFlow discovery | World's API needs a key; DFlow no longer documents its prediction-market API (`docs/spikes/S6.md`). Jupiter replaced them for read-only discovery. | **ROADMAP** |
-| Mainnet, live perp orders, inflation market | Approval-gated stretch goals. | **ROADMAP** |
+| Opinion.trade discovery | Its public market API answers without a key (`docs/spikes/s9/`), but its markets are on BNB Chain and its terms restrict US, UK and other users. Not integrated. | **ROADMAP** |
+| Mainnet, live perp orders, buying external markets | Approval-gated or out of scope. External markets trade only on their original venues where eligible. | **ROADMAP** |
 
 Live assets: **SOL/USD, BTC/USD, Gold (XAU/USD), EUR/USD** — the Pyth feeds verified to update on Solana devnet. No naira market: there is no verified Pyth NGN feed.
 
@@ -74,6 +91,19 @@ Browser buys from a real wallet in the app: [`5GiaHtoR…`](https://explorer.sol
 
 **Pool, automatic payout** (`scripts/pool-run.mjs --auto-claim`, log `docs/spikes/t9_pool_autoclaim.txt`): after the pool bought cover, no member signed anything. The keeper settled the market from Pyth (59.125 < 59.233 → YES) and claimed +92.997960 test-USDC into the vault — [`AV2wLHMn…`](https://explorer.solana.com/tx/AV2wLHMnqNeZSarUtaVrJgTpzWcEsuzuZz53RVvFkS8bqwyRVU4Mh1fXoMJqkpELWk8oT1ByVyzhq9UHLpjvXfh?cluster=devnet); members then withdrew 60.0000% / 40.0000%.
 
+**Canopy Economy, official data, end to end** (FACTS E1–E7): demo market "UK CPI 12-month rate for October 2026 above 3.5%?"; the ONS published 3.6%.
+
+| Step | Transaction |
+|---|---|
+| Browser demo wallet buys YES: 9 test-USDC → 17.433768 YES (quoted 17.44) | [`4Zizb4ni…`](https://explorer.solana.com/tx/4Zizb4ni8JT1zUDNdDrnSDBxkPPwatsv7kGUBjeDoQAUZvb1GAdYpQndKy7noUDPijRR8bDR6r4b8o7TCtLU7thF?cluster=devnet) |
+| Attest before close → rejected `TradingStillOpen` (first demo market) | — |
+| After close, attester submits 3.6% + ONS link; the program settles YES | [`5SmSmn4z…`](https://explorer.solana.com/tx/5SmSmn4zBBo3JUc8sUcrmE7ZVZSnEjVNqZEkhysEPViE1aXbWwPPZ8o1XVaRgeyusejUq1uqkx3V5raNQFnyPTBC?cluster=devnet) |
+| Buyer claims 17.433768 test-USDC (balance 91 → 108.433768) | [`4r7LNdAr…`](https://explorer.solana.com/tx/4r7LNdArUeGSh8jGQCiaNdH18i2kpgYzdtxsh1xdQUQi4XwiMGEj69E2PyHjDUT8pftnuFUzTc9cgUNziKYzTUFH?cluster=devnet) |
+
+`sdk.verifySettlement()` and the MCP `verify_settlement` tool re-apply the rule and recompute the evidence hash; it matches on-chain (`mcp/demo-output.txt`).
+
+**Opinions:** a free YES opinion ([`y34MjpV6…`](https://explorer.solana.com/tx/y34MjpV6EQDXS96nxdbtrzJYiCQzvSG1qZ8j8C9kBwMqajMRaRqC99dPrLeifEvhTmxtdheoshEdRXaWW4upMzQ?cluster=devnet)), then a change to NO from the same wallet; the tally shows 1 wallet, NO (latest counts).
+
 **Guard** (`docs/spikes/t3_guard_alerts.txt`): real Telegram alerts — price within 5% of a liquidation level (from the live Pyth price), market expiring in 10 min, expired, and settled YES (sent ~4 s after the on-chain resolution).
 
 All transactions are on **devnet with a Canopy test-USDC mint that has no value**. The other side of every Cover trade is **seed liquidity provided by Canopy**, not other users. No user, volume or traction numbers are claimed.
@@ -86,6 +116,13 @@ transaction and only accepts a fully verified update published **at or after exp
 The program — not a keeper — decides YES or NO and resolves the pm-AMM market as its authority (a program-derived address).
 If no valid price lands in the window, the market is flagged **UNRESOLVED** and escalated to a human; no price is picked silently. A price exactly equal to the strike pays NO.
 
+**Economy markets** (`canopy_economy`) store country, indicator, reference period, official source URL, comparator, threshold, close time
+and a resolve deadline. Creation is permissionless (test-USDC collateral). After close, only the configured **attester** can call
+`attest_and_resolve(value, evidence_url, evidence_hash)`; the program checks that trading is closed and the deadline has not passed, compares the
+value with the stored threshold (equality pays NO) and resolves the pm-AMM market by CPI. The attester submits a number, not a side, and
+there is no admin override. After the deadline with no figure, anyone can mark the market UNRESOLVED. **Trust assumption:** on devnet the
+attester is Canopy's team key and is trusted to report the published figure honestly; there is no dispute window.
+
 ## Architecture
 
 ```
@@ -93,6 +130,9 @@ app/        Next.js 16 (App Router) + Tailwind + Solana wallet adapter — the U
 programs/
   canopy_cover/  Anchor 1.2.2: market wrapper; on-chain Pyth resolution rule (rule.rs, unit-tested); CPI into pm-AMM
   canopy_pool/   Anchor 1.2.2: pooled vault, share math (math.rs, unit-tested), share-weighted voting, CPI buy/claim
+  canopy_economy/ Anchor 1.2.2: official-data markets; attested figure → on-chain rule (rule.rs, unit-tested) → CPI resolve
+sdk/        Read-only TypeScript SDK bundled from app/src/lib (not published to npm)
+mcp/        Read-only MCP server (14 tools) on the SDK, with a demo client
 keeper/     resolver.mjs (triggers resolve after expiry) · guard.mjs (Telegram alerts, SQLite chat map, monitor only)
 scripts/    admin (init, mint test-USDC, create market), demo-run.mjs, pool-run.mjs, spikes
 docs/       FACTS.md (fact ledger with evidence), SPEC.md (decisions), spikes/ (S0–S6 + run logs), DEMO.md
@@ -103,6 +143,7 @@ docs/       FACTS.md (fact ledger with evidence), SPEC.md (decisions), spikes/ (
 | pm-AMM (third-party, unmodified) | `8V872cTKfH1gC5zBvQhrQN2DXSmRNokPPjPsBE46MZNj` |
 | canopy_cover | `9rzc1Lizcmf3a7x3hrVR41ARvCbmCN3XeWNdZQEv1U29` |
 | canopy_pool | `HFA2b2KFk9ys4x6G7GYzbprLtJ9mNvLQE8DksGGTzbY4` |
+| canopy_economy | `BSCtsTVk19jN3tmsuEuMbUEnZ8ymUYhgBTd6udiQHUFk` |
 | Pyth receiver | `rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ` |
 | Canopy test-USDC (no value) | `2sLHgXTt89g94NwZQfwMEpUJ2Q7uLESqiD1tim6wjk9X` |
 
@@ -133,7 +174,9 @@ Programs are built as **SBPF v3** (devnet disables v0–v2 deploys, SIMD-0500) w
 - `canopy_cover` resolution rule: 10 unit tests (update before expiry, window edges, low confidence, partial verification, non-positive price, equality pays NO, both comparators, UNRESOLVED only after the window) — `cargo test -p canopy_cover --lib`
 - `canopy_pool` share math: 12 unit tests (first deposit, pro-rata, rounding never overpays, threshold strictly greater, no deposit/withdraw during a proposal, double vote, donation can't move share price) — `cargo test -p canopy_pool --lib`
 - Guard rules: 7 tests (payload codec within Telegram's 64-char limit, distance, state transitions); payoff maths: 2 tests (incl. $2,000 gold long at 3,800 → −105.26 unprotected, −23.26 protected); fuel calculator: 3 tests — `node --test tests/*.test.mjs` (12 pass)
-- On-chain negative cases exercised on devnet in `pool-run.mjs` (see log).
+- `canopy_economy` rule: 9 unit tests (trading still open, past deadline, above/below, equality pays NO) — `cargo test -p canopy_economy --lib`
+- SDK and MCP: real runs against devnet and the live API — `sdk/examples/quickstart.output.txt`, `mcp/demo-output.txt` (14 tools, 15 calls, 0 errors)
+- On-chain negative cases exercised on devnet in `pool-run.mjs` (see log), plus the economy attest-before-close rejection.
 
 ## pm-AMM bounty
 
@@ -141,7 +184,7 @@ Why the pm-AMM, how deeply Canopy uses it, and the real (devnet) traction number
 
 ## Built during the hackathon vs reused
 
-**Built during the hackathon (7–8 Dec 2026):** both Anchor programs (`canopy_cover`, `canopy_pool`), the Pyth resolution rule, the Next.js app, Guard and resolver keepers, all scripts, tests and docs.
+**Built during the hackathon (7–8 Dec 2026):** the three Anchor programs (`canopy_cover`, `canopy_pool`, `canopy_economy`), the Pyth and official-data resolution rules, the Next.js app (markets, Perps, Local, Together, Opinions), the SDK and MCP server, Guard and resolver keepers, all scripts, tests and docs.
 
 **Reused (with thanks):**
 - **pm-AMM** by Mattdgn — https://github.com/Mattdgn/pm-amm (MIT), an implementation of the Paradigm pm-AMM paper (Moallemi & Robinson, 2024). Used **unmodified** via its devnet deployment and IDL.
@@ -154,5 +197,5 @@ Infrastructure: **Helius** devnet RPC (hackathon developer plan) powers our scri
 
 ## Limits and honest notes
 
-Devnet only, Canopy's own seed liquidity, cover pays on the expiry price only, no dispute window, no audit — the full list is in
+Devnet only and test funds, Canopy's own seed liquidity, a trusted economic-data attester with no dispute window, external markets read-only, Phoenix execution external, cover pays on the expiry price only, no audit — the full list is in
 [docs/LIMITATIONS.md](docs/LIMITATIONS.md). Not insurance. Not financial advice.

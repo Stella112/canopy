@@ -18,17 +18,26 @@ Rule for the whole video: say what is **LIVE (devnet)**, **LIVE (mainnet data)**
 
 | # | Time | Screen | Say (plain language) |
 |---|---|---|---|
-| 1 | 0:00–0:20 | Home | "A transport operator in Lagos lives and dies by diesel prices. Canopy lets people buy protection against prices they can't control — fuel, currency, gold, crypto — on Solana." Point at the LIVE / ROADMAP labels. |
-| 2 | 0:20–0:40 | **Find** → "Fuel / diesel costs" | "Oil cover isn't on devnet yet — Pyth doesn't publish oil there — so Canopy says so, and offers a hedge in Lock instead." Click Lock → show the WTI hedge sized from live Phoenix data. |
-| 3 | 0:40–1:20 | **Explore** → the new 5-minute SOL market → **Buy** 10 test-USDC | "Strike is the current price, expiry in five minutes — so whichever way SOL moves, one side pays." Show the quote, sign, show **Quoted X · received X** and the transaction link. Read the resolution rule box aloud (first valid Pyth price after expiry, confidence limit, else UNRESOLVED). |
-| 4 | 1:20–1:45 | **Guard** → "Alert me" on that market → Telegram Start | "Guard watches; it never trades." Show the confirmation message in Telegram. |
-| 5 | 1:45–2:10 | **Pools** → the Lagos Transport Co-op pool / Circle link | "A co-op funds one vault no admin can touch. Members vote with their shares; payouts go back to the vault and everyone withdraws pro-rata." Show the 60/40 withdrawals from `docs/spikes/t2_pool_run.txt` (README table). Open the Circle link on a phone. |
-| 6 | 2:10–2:40 | Back to the market after expiry | Telegram buzzes ("expired", then "settled"). Market shows **Settled from Pyth**. Click **Claim** → balance goes up. "The Canopy program read the Pyth price inside the settlement transaction — no one picked the price." |
-| 7 | 2:40–3:00 | **Perps** → enter liquidation 55 | "For traders: your position, the cover that matches your liquidation price with a live quote, and an alert — one screen." Hover the **payoff chart**: "dashed is the position alone, green is with cover — cover lifts the result below the strike and costs the premium above it. It pays at expiry; it doesn't stop a liquidation before then." End on the disclosure box and the GitHub link. |
-| (opt.) | +0:20 | **Protect** → Smart Cover ladder | Click **Try demo** first if no wallet. "Three strikes, one approval: a small drop pays the first rung, a bigger drop pays more." Show the payout table and the three transaction links. |
+| 1 | 0:00–0:15 | Home | "Canopy: predict the world, protect what matters. Canopy's own markets settle on-chain from evidence; real-money markets from elsewhere are shown read-only." Point at NATIVE vs EXTERNAL badges and "Devnet · seeded demo liquidity". |
+| 2 | 0:15–0:45 | **Short SOL market** (created in pre-flight) → **Buy** 10 test-USDC | "Strike is the current price, expiry in five minutes, so whichever way SOL moves, one side pays." Show **Quoted X · received X** and the transaction link. Read the rule box: first valid Pyth price after expiry, else UNRESOLVED. |
+| 3 | 0:45–1:20 | **Economy** → short demo UK CPI market | "Canopy Economy: markets on official statistics. The ONS published 3.6%." Buy YES, wait for close, then on the VPS run the attest command (pre-flight). The page flips to **YES won · Published figure 3.6% vs 3.5%** with the evidence link. Click **Claim**. Say the trust assumption: "our attester submits the figure; the program picks the side; there's no dispute window yet." |
+| 4 | 1:20–1:45 | **Perps** → Gold → Protected Perps | "Phoenix perps, read-only: mark, leverage, funding. Which Canopy markets could offset part of a loss, and the payoff with and without cover. Trading happens on Phoenix." Show the geo gate. |
+| 5 | 1:45–2:05 | **Local** → Nigeria → United Kingdom | "Eight countries: your own fuel or spending numbers, the official sources, and the country's markets, or 'no market yet · request it'." Show the UK CPI market listed. |
+| 6 | 2:05–2:30 | **Together** → Circle link on a phone → Opinions | "Share a market, start a Circle, pool money in a vault no admin can move, or just say what you think for free. Opinions are kept apart from prices and volume." Tap "I think YES". |
+| 7 | 2:30–2:50 | Back to the SOL market after expiry | "Settled from Pyth inside the transaction; nobody picked the price." Click **Claim**. (Telegram Guard alert buzzes, if running.) |
+| 8 | 2:50–3:00 | Terminal: `node mcp/demo-client.mjs` (or Claude with the Canopy MCP) | "Developers and AI agents read all of it through the Canopy SDK and MCP server, including checking a settlement's evidence." End on the disclosures and the GitHub link. |
+
+Pre-flight additions for scene 3 (VPS, ~8 min before):
+```
+CLOSE=$(date -u -d "+6 min" +%Y-%m-%dT%H:%M:%SZ); DL=$(date -u -d "+2 days" +%Y-%m-%dT%H:%M:%SZ)
+ADMIN_KEYPAIR=../deployer.json node scripts/admin/economy.mjs create --country GB --indicator "CPI 12-month rate" --period 2026-10 --cmp ABOVE --threshold 3.5 --decimals 1 --source https://www.ons.gov.uk/economy/inflationandpriceindices --close $CLOSE --deadline $DL --seed 100 --label "DEMO UK CPI Oct > 3.5%"
+# after close:
+ADMIN_KEYPAIR=../deployer.json node scripts/admin/economy.mjs attest --market <pmMarket> --value 3.6 --decimals 1 --evidence https://www.ons.gov.uk/economy/inflationandpriceindices
+```
+Use the nav **"Try with a demo wallet"** button (it adds devnet SOL as well as test-USDC); the market page's "Get test-USDC" button adds no SOL.
 
 ## If time is short
-Cut scene 2 and scene 7 to five seconds each. Scenes 3, 4 and 6 are the money shot and must stay.
+Cut scenes 4, 5 and 8 to five seconds each. Scenes 2, 3 and 7 (buy → settle → claim, price and official data) must stay.
 
 ## After recording
 - Paste the new transaction signatures (buy, resolve, claim) into STATUS.md.
