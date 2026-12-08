@@ -1,17 +1,95 @@
 @import "tailwindcss";
 
+/*
+ * Canopy dark theme. The app's existing utility classes are kept; the palette behind them is remapped:
+ * stone runs dark → ivory (stone-50 = canvas, stone-900 = ivory text), "white" is the card surface,
+ * canopy-600/700 are the mint accent (with dark text on it), tints become dark tints.
+ */
 @theme {
-  --color-canopy-50: #effaf3;
-  --color-canopy-100: #d8f3e1;
-  --color-canopy-600: #16794a;
-  --color-canopy-700: #0f5f3a;
-  --color-canopy-900: #0b3a25;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #101713;
+  --color-surface: #19231d;
+  --color-forest: #294432;
+  --color-mint: #c6efb7;
+  --color-ivory: #f4f6ed;
+
+  --color-white: #19231d;
+  --color-black: #f4f6ed;
+
+  --color-stone-50: #141d18;
+  --color-stone-100: #1f2a23;
+  --color-stone-200: #2a362f;
+  --color-stone-300: #3a4740;
+  --color-stone-400: #707c74;
+  --color-stone-500: #97a19a;
+  --color-stone-600: #b3bcb5;
+  --color-stone-700: #ccd3cd;
+  --color-stone-800: #e2e7e0;
+  --color-stone-900: #f4f6ed;
+
+  --color-canopy-50: #1d2b22;
+  --color-canopy-100: #294432;
+  --color-canopy-600: #c6efb7;
+  --color-canopy-700: #b2e39f;
+  --color-canopy-800: #d6f5c9;
+  --color-canopy-900: #0d1510;
+
+  --color-red-50: #2b1616;
+  --color-red-100: #3a1c1c;
+  --color-red-600: #f08a8a;
+  --color-red-700: #f3a5a5;
+  --color-red-800: #f6b9b9;
+  --color-red-900: #f9cccc;
+
+  --color-amber-50: #262012;
+  --color-amber-100: #33291a;
+  --color-amber-300: #5c4c22;
+  --color-amber-700: #e8cf86;
+  --color-amber-800: #eed99d;
+  --color-amber-900: #f2e2b2;
+
+  --color-emerald-50: #17281f;
+  --color-emerald-100: #1f3528;
+  --color-emerald-700: #9fe3b9;
+  --color-emerald-800: #b6ebca;
+
+  --color-sky-50: #14222b;
+  --color-sky-600: #8fcff0;
+  --color-sky-700: #a8dbf4;
+  --color-sky-800: #c0e5f7;
+  --color-sky-100: #1a2c38;
+  --color-sky-300: #2f5266;
+  --color-indigo-50: #1a1d33;
+  --color-indigo-100: #22264a;
+  --color-indigo-300: #3d4380;
+  --color-indigo-600: #a9b0f5;
+  --color-indigo-800: #c3c8f8;
+  --color-violet-50: #221a33;
+  --color-violet-100: #2c2142;
+  --color-violet-200: #3d2e5c;
+  --color-violet-600: #c7a9f5;
+  --color-violet-800: #dcc8fa;
+  --color-orange-100: #33221a;
+  --color-orange-600: #f5b48a;
+  --color-orange-800: #f8c8a8;
+  --color-amber-600: #e8c370;
 }
 
-body { @apply bg-stone-50 text-stone-900 antialiased; }
+
+html { color-scheme: dark; }
+body { @apply bg-canvas text-ivory antialiased; font-feature-settings: "ss01", "cv11"; }
+h1, h2 { letter-spacing: -0.02em; }
 
 /* Accessibility: visible keyboard focus everywhere (T4). */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid #16794a;
+  outline: 2px solid #c6efb7;
   outline-offset: 2px;
 }
+
+input, select, textarea { background-color: #141d18; color: #f4f6ed; }
+input::placeholder, textarea::placeholder { color: #707c74; }
+
+/* Wallet adapter modal on the dark theme */
+.wallet-adapter-button-trigger { background: #c6efb7 !important; color: #101713 !important; }
+.wallet-adapter-modal-wrapper { background: #19231d !important; }

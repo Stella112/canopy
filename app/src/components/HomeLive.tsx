@@ -9,9 +9,9 @@ import { usePools } from "@/components/usePools";
 function PriceTile({ f }: { f: Feed }) {
   const p = usePythPrice(f, 10000);
   return (
-    <div className="rounded-xl bg-white/10 px-3 py-2.5 ring-1 ring-white/15">
-      <p className="text-xs text-canopy-100/80">{f.label}</p>
-      <p className="text-lg font-semibold tabular-nums text-white">{p ? fmtPrice(p.price, p.expo) : "…"}</p>
+    <div className="rounded-lg border border-stone-200 bg-stone-50 px-3 py-2.5">
+      <p className="text-xs text-stone-500">{f.label}</p>
+      <p className="text-lg font-semibold tabular-nums text-ivory">{p ? fmtPrice(p.price, p.expo) : "…"}</p>
     </div>
   );
 }
@@ -21,7 +21,7 @@ export function HeroPrices() {
   const live = FEEDS.filter((f) => f.status === "LIVE");
   return (
     <div>
-      <p className="mb-2 text-xs uppercase tracking-widest text-canopy-100/70">Market watch · live Pyth prices (devnet)</p>
+      <p className="mb-2 text-[11px] uppercase tracking-wider text-stone-500">Market watch · live Pyth prices (devnet)</p>
       <div className="grid grid-cols-2 gap-2">{live.map((f) => <PriceTile key={f.key} f={f} />)}</div>
     </div>
   );
