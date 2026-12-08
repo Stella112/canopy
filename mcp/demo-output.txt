@@ -73,13 +73,13 @@ tools/list → 14 tools: search_markets, list_native_markets, get_market, quote_
       "provider": "polymarket",
       "imageUrl": "https://polymarket-upload.s3.us-east-2.amazonaws.com/fed-decision-in-september-762-c4RyWuxRPo1L.jpg",
       "closeTime": "2026-12-09T23:59:00Z",
-      "volumeUsd": 125278499,
+      "volumeUsd": 125736623,
       "outcomes": [
         {
           "marketId": "POLY-3215008",
           "title": "25 bps increase",
           "yes": 0.978,
-          "no": 0.023,
+          "no": 0.024,
           "closeTime": 1796860740
         },
         {
@@ -119,15 +119,15 @@ tools/list → 14 tools: search_markets, list_native_markets, get_market, quote_
 {
   "side": "YES",
   "pay": 10,
-  "tokensOut": 23.603529,
-  "pricePerDollarPayout": 0.42366546121132986,
+  "tokensOut": 23.592068,
+  "pricePerDollarPayout": 0.4238712774140868,
   "note": "Simulated on devnet against seeded demo liquidity; a market price, not a reliable probability."
 }
 
 ### tools/call quote_protection {"feedKey":"SOL","exposureUsd":1000,"fearedPrice":55,"hurtsWhen":"falls"}
 {
-  "spot": 59.85810523,
-  "loss": 81.16035767141504,
+  "spot": 59.805803420000004,
+  "loss": 80.35680728591078,
   "market": {
     "kind": "native-price",
     "address": "GsbhzwYiKFyN87fBzco8HEQdGQpVJNbLSs6YhYX4LPX2",
@@ -141,7 +141,7 @@ tools/list → 14 tools: search_markets, list_native_markets, get_market, quote_
     "status": "OPEN",
     "yesWon": null,
     "resolvedPrice": null,
-    "rule": "Pays 1 test-USDC per YES token if the Pyth SOL / USD price is below 56.456 at expiry (Tue, 08 Dec 2026 19:12:13 GMT), otherwise 0. Settled on-chain by the Canopy program from the Pyth price update read in the resolve transaction, which must be published between expiry and expiry + 300s, be fully verified, and have a confidence interval of at most 0.50% of the price. If no such update is av
+    "rule": "Pays 1 test-USDC per YES token if the Pyth SOL / USD price is below 56.456 at expiry (Tue, 08 Dec 2026 19:12:13 GMT), otherwise 0. Settled on-chain by the Canopy program from the Pyth price update read in the resolve transaction, which must be published between expiry and expiry + 300s, be fully verified, and have a confidence interval of at most 0.50% of the price. If no such updat
 …(truncated)
 
 ### tools/call exposure_calculator {"kind":"fuel","unitsPerMonth":1000,"pricePerUnit":1000,"increasePct":10}
@@ -219,7 +219,7 @@ tools/list → 14 tools: search_markets, list_native_markets, get_market, quote_
       "fundingIntervalSeconds": 3600
     }
   ],
-  "fetchedAt": "2026-12-08T13:03:44.248Z"
+  "fetchedAt": "2026-12-08T13:17:56.137Z"
 }
 
 ### tools/call smart_cover {"feedKey":"SOL","direction":"BELOW","payPerRungUsdc":5}

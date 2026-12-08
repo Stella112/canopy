@@ -1,0 +1,37 @@
+== canopy_cover
+test rule::tests::above_yes_and_no ... ok
+test rule::tests::below_yes_and_no ... ok
+test rule::tests::comparator_decoding ... ok
+test rule::tests::equality_resolves_no_both_ways ... ok
+test rule::tests::low_confidence_rejected ... ok
+test rule::tests::non_positive_price_rejected ... ok
+test rule::tests::partial_verification_rejected ... ok
+test rule::tests::stale_update_before_expiry_rejected ... ok
+test rule::tests::unresolved_flag_only_after_window ... ok
+test rule::tests::window_edges ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== canopy_pool
+test math::tests::deposit_rounds_down_in_pools_favour ... ok
+test math::tests::donation_does_not_change_share_price ... ok
+test math::tests::first_deposit_is_one_to_one ... ok
+test math::tests::double_vote_rejected ... ok
+test math::tests::later_deposit_is_pro_rata ... ok
+test math::tests::losing_position_pays_zero_without_panic ... ok
+test math::tests::no_deposit_or_withdraw_while_proposed_or_holding ... ok
+test math::tests::threshold_is_strictly_greater ... ok
+test math::tests::withdraw_more_than_owned_rejected ... ok
+test math::tests::withdraw_pro_rata_two_members ... ok
+test math::tests::withdraw_rounding_never_overpays ... ok
+test math::tests::no_deposit_into_shares_backed_by_nothing ... ok
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== canopy_economy
+test rule::tests::above_yes_when_figure_exceeds_threshold ... ok
+test rule::tests::below_yes_when_figure_under_threshold ... ok
+test rule::tests::cannot_attest_after_deadline ... ok
+test rule::tests::above_no_when_figure_below_threshold ... ok
+test rule::tests::cannot_attest_while_trading_open ... ok
+test rule::tests::equality_pays_no_both_ways ... ok
+test rule::tests::negative_figures_supported ... ok
+test rule::tests::unresolved_only_after_deadline ... ok
+test rule::tests::window_edges_inclusive ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

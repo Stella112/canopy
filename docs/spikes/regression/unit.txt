@@ -1,0 +1,15 @@
+2026-12-08T13:17:22Z
+594c0aa Portfolio: include Canopy Economy positions and history
+✔ gold example: $2,000 long at 3,800, premium 18, pays 100 below 3,700, expiry 3,600 (1.135ms)
+✔ cover does not pay when the condition is false: only the premium is lost (0.1454ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 206.5619
+sdk exit 0
+mcp exit 0
+rust exit 0
