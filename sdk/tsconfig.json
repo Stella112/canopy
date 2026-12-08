@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "esnext", "moduleResolution": "bundler", "strict": true, "noEmit": true,
+    "skipLibCheck": true, "resolveJsonModule": true, "esModuleInterop": true, "lib": ["es2022", "dom"], "types": ["node"],
+    "baseUrl": ".", "paths": { "@/*": ["../app/src/*"], "*": ["../app/node_modules/*", "../app/node_modules/@types/*"] },
+    "typeRoots": ["../app/node_modules/@types"]
+  },
+  "include": ["src/**/*.ts"]
+}

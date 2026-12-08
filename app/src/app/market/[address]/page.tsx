@@ -2,6 +2,7 @@
 import { use, useEffect, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { ShareBar } from "@/components/ShareBar";
+import { OpinionPanel } from "@/components/OpinionPanel";
 import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { BuyPanel } from "@/components/BuyPanel";
@@ -90,6 +91,7 @@ export default function MarketPage({ params }: { params: Promise<{ address: stri
           {kind === "OPEN" ? <BuyPanel twoSided m={m} onBought={() => setBought((n) => n + 1)} /> : <ClaimPanel m={m} />}
           {kind === "OPEN" && <div className="mt-4 border-t border-stone-100 pt-3"><ClaimPanel m={m} refreshKey={bought} /></div>}
         </div>
+        <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"><OpinionPanel market={m.pmMarket} /></div>
         <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
           <ShareBar path={`/market/${address}`} text={`${m.feed?.label ?? "Price"} ${comparatorWord(m.comparator)} ${fmtPrice(m.strike, m.expo)} at expiry? Cover pays $1 per token if YES. Buy yours on Canopy (devnet).`} title="Share this market" />
           {publicKey && (

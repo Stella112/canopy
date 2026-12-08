@@ -1,0 +1,256 @@
+tools/list → 14 tools: search_markets, list_native_markets, get_market, quote_market, economy_markets, country_profile, exposure_calculator, quote_protection, smart_cover, analyze_perp, phoenix_markets, portfolio, verify_settlement, market_opinions
+
+### tools/call economy_markets {"country":"GB"}
+[
+  {
+    "kind": "native-economy",
+    "address": "3WXEqNT4SNX1b8HXgLDgsc54jC6XHrXqRd29GcM4U18e",
+    "pmMarket": "GKcejHjryTydSei4pp8nBKGbVzswFvGhDaMZf9bBPRt2",
+    "question": "Will the UK's CPI 12-month rate for October 2026 be above 3.5%?",
+    "condition": "the official United Kingdom CPI 12-month rate for October 2026 is above 3.5%",
+    "country": "GB",
+    "countryName": "United Kingdom",
+    "indicator": "CPI 12-month rate",
+    "period": "2026-10",
+    "threshold": "3.5%",
+    "closes": "2026-12-08T10:10:28.000Z",
+    "resolveDeadline": "2026-12-10T10:04:28.000Z",
+    "officialSource": "https://www.ons.gov.uk/economy/inflationandpriceindices",
+    "status": "RESOLVED",
+    "yesWon": true,
+    "attestedValue": "3.6%",
+    "evidenceUrl": "https://www.ons.gov.uk/economy/inflationandpriceindices",
+    "label": "DEMO UK CPI Oct > 3.5%",
+    "trust": "Settled by Canopy's attester ke
+…(truncated)
+
+### tools/call verify_settlement {"address":"GKcejHjryTydSei4pp8nBKGbVzswFvGhDaMZf9bBPRt2"}
+{
+  "kind": "economy",
+  "settled": true,
+  "question": "Will the UK's CPI 12-month rate for October 2026 be above 3.5%?",
+  "attestedValue": "3.6%",
+  "threshold": "3.5%",
+  "outcomeOnChain": "YES",
+  "ruleAppliedLocally": "YES",
+  "ruleConsistent": true,
+  "evidenceUrl": "https://www.ons.gov.uk/economy/inflationandpriceindices",
+  "evidenceHashOnChain": "3448878bf3cbe894344aecb3a1d417435d6ef389a9b610f4916297bda5257521",
+  "evidenceHashRecomputed": "3448878bf3cbe894344aecb3a1d417435d6ef389a9b610f4916297bda5257521",
+  "evidenceHashMatches": true,
+  "attestedAt": "2026-12-08T12:31:01.000Z",
+  "officialSource": "https://www.ons.gov.uk/economy/inflationandpriceindices",
+  "trust": "The figure was submitted by Canopy's attester key; check it against the official source. No dispute window."
+}
+
+### tools/call search_markets {"query":"gold","includeExternal":false}
+{
+  "native": [
+    {
+      "kind": "native-price",
+      "address": "5qgWXjwaTzEh2SsMMmMUKRUtmBebpM7nz1bjica4GM7Z",
+      "pmMarket": "C7H4fue8BPqYmNuCQe2BXYx3uUDNRCfTkAgf48gS6S3C",
+      "question": "Gold (XAU / USD) above 3,811.18 at expiry?",
+      "asset": "Gold (XAU / USD)",
+      "feedKey": "XAU",
+      "comparator": "ABOVE",
+      "strike": 3811.184,
+      "expiry": "2026-12-08T17:00:17.000Z",
+      "status": "OPEN",
+      "yesWon": null,
+      "resolvedPrice": null,
+      "rule": "Pays 1 test-USDC per YES token if the Pyth Gold (XAU / USD) price is above 3,811.18 at expiry (Tue, 08 Dec 2026 17:00:17 GMT), otherwise 0. Settled on-chain by the Canopy program from the Pyth price update read in the resolve transaction, which must be published between expiry and expiry + 300s, be fully verified, and have a confidence interval of at most 0.50% of the price. If no such update is availa
+…(truncated)
+
+### tools/call search_markets {"query":"Fed","externalCategory":"Economy"}
+{
+  "native": [],
+  "external": [
+    {
+      "eventId": "POLY-770450",
+      "title": "Fed Decision in December?",
+      "category": "economics",
+      "provider": "polymarket",
+      "imageUrl": "https://polymarket-upload.s3.us-east-2.amazonaws.com/fed-decision-in-september-762-c4RyWuxRPo1L.jpg",
+      "closeTime": "2026-12-09T23:59:00Z",
+      "volumeUsd": 125278499,
+      "outcomes": [
+        {
+          "marketId": "POLY-3215008",
+          "title": "25 bps increase",
+          "yes": 0.978,
+          "no": 0.023,
+          "closeTime": 1796860740
+        },
+        {
+          "marketId": "POLY-3215007",
+          "title": "No change",
+          "yes": 0.014,
+          "no": 0.987,
+          "closeTime": 1796860740
+        },
+        {
+          "marketId": "POLY-3215009",
+          "title": "50+ bps increase",
+          "yes": 0.008,
+          "no": 0.993,
+          "closeTime": 
+…(truncated)
+
+### tools/call list_native_markets {"status":"OPEN","feedKey":"SOL"}
+[
+  {
+    "kind": "native-price",
+    "address": "FyVen7oQ3aVZYx3cgbaA5MHF5vaZcBvi6A4bj7YycLGX",
+    "pmMarket": "DCSTPs2NfhGcu7Nyr4XYSw62BWRRimycc9r1zyL8Nz2a",
+    "question": "SOL / USD below 58.834 at expiry?",
+    "asset": "SOL / USD",
+    "feedKey": "SOL",
+    "comparator": "BELOW",
+    "strike": 58.83350598,
+    "expiry": "2026-12-08T19:12:37.000Z",
+    "status": "OPEN",
+    "yesWon": null,
+    "resolvedPrice": null,
+    "rule": "Pays 1 test-USDC per YES token if the Pyth SOL / USD price is below 58.834 at expiry (Tue, 08 Dec 2026 19:12:37 GMT), otherwise 0. Settled on-chain by the Canopy program from the Pyth price update read in the resolve transaction, which must be published between expiry and expiry + 300s, be fully verified, and have a confidence interval of at most 0.50% of the price. If no such update is available in that window the market is flagged UNRESOLVED and escalate
+…(truncated)
+
+### tools/call quote_market {"pmMarket":"DCSTPs2NfhGcu7Nyr4XYSw62BWRRimycc9r1zyL8Nz2a","side":"YES","amountUsdc":10}
+{
+  "side": "YES",
+  "pay": 10,
+  "tokensOut": 23.603529,
+  "pricePerDollarPayout": 0.42366546121132986,
+  "note": "Simulated on devnet against seeded demo liquidity; a market price, not a reliable probability."
+}
+
+### tools/call quote_protection {"feedKey":"SOL","exposureUsd":1000,"fearedPrice":55,"hurtsWhen":"falls"}
+{
+  "spot": 59.85810523,
+  "loss": 81.16035767141504,
+  "market": {
+    "kind": "native-price",
+    "address": "GsbhzwYiKFyN87fBzco8HEQdGQpVJNbLSs6YhYX4LPX2",
+    "pmMarket": "JiLJSBmSE72Jsshr3zcoMNqHXqZsG9rPXeaAeEVHtRZ",
+    "question": "SOL / USD below 56.456 at expiry?",
+    "asset": "SOL / USD",
+    "feedKey": "SOL",
+    "comparator": "BELOW",
+    "strike": 56.456394620000005,
+    "expiry": "2026-12-08T19:12:13.000Z",
+    "status": "OPEN",
+    "yesWon": null,
+    "resolvedPrice": null,
+    "rule": "Pays 1 test-USDC per YES token if the Pyth SOL / USD price is below 56.456 at expiry (Tue, 08 Dec 2026 19:12:13 GMT), otherwise 0. Settled on-chain by the Canopy program from the Pyth price update read in the resolve transaction, which must be published between expiry and expiry + 300s, be fully verified, and have a confidence interval of at most 0.50% of the price. If no such update is av
+…(truncated)
+
+### tools/call exposure_calculator {"kind":"fuel","unitsPerMonth":1000,"pricePerUnit":1000,"increasePct":10}
+{
+  "monthlyCost": 1000000,
+  "extraPerMonth": 100000,
+  "extraPerYear": 1200000
+}
+
+### tools/call exposure_calculator {"kind":"inflation","monthlySpend":2000,"increasePct":3.6}
+{
+  "monthlyCost": 2000,
+  "extraPerMonth": 72,
+  "extraPerYear": 864
+}
+
+### tools/call country_profile {"country":"NG"}
+{
+  "code": "NG",
+  "name": "Nigeria",
+  "currency": "NGN",
+  "risks": [
+    "Diesel and petrol costs",
+    "Naira moves against the dollar",
+    "Inflation"
+  ],
+  "sources": [
+    {
+      "label": "National Bureau of Statistics (inflation, fuel price watch)",
+      "url": "https://nigerianstat.gov.ng/"
+    },
+    {
+      "label": "NMDPRA (downstream petroleum regulator)",
+      "url": "https://www.nmdpra.gov.ng/"
+    },
+    {
+      "label": "Central Bank of Nigeria (exchange rates)",
+      "url": "https://www.cbn.gov.ng/"
+    }
+  ],
+  "phoenixAllowed": true,
+  "jupiterLinkAllowed": true
+}
+
+### tools/call analyze_perp {"side":"L","size":2,"entry":3780,"price":3776,"liq":3600}
+{
+  "analysis": {
+    "liquidationDistancePct": 4.661016949152542
+  }
+}
+
+### tools/call phoenix_markets {"symbols":["GOLD","SOL"]}
+{
+  "markets": [
+    {
+      "symbol": "SOL",
+      "name": "Solana",
+      "assetClass": "crypto",
+      "status": "active",
+      "marketPubkey": "71Si24E4uc3oCaPbPZTozC1ptSNNqygjjebxSmErSsC2",
+      "takerFee": 0.00035,
+      "makerFee": 0.00005,
+      "maxLeverage": 25,
+      "fundingIntervalSeconds": 3600
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "assetClass": "commodities",
+      "status": "active",
+      "marketPubkey": "7B7hDscDNBGFpNGypFygoiANCpdM3JR2PY3JbvPvQtmk",
+      "takerFee": 0.00035,
+      "makerFee": 0.00005,
+      "maxLeverage": 25,
+      "fundingIntervalSeconds": 3600
+    }
+  ],
+  "fetchedAt": "2026-12-08T13:03:44.248Z"
+}
+
+### tools/call smart_cover {"feedKey":"SOL","direction":"BELOW","payPerRungUsdc":5}
+[
+  {
+    "kind": "native-price",
+    "address": "FyVen7oQ3aVZYx3cgbaA5MHF5vaZcBvi6A4bj7YycLGX",
+    "pmMarket": "DCSTPs2NfhGcu7Nyr4XYSw62BWRRimycc9r1zyL8Nz2a",
+    "question": "SOL / USD below 58.834 at expiry?",
+    "asset": "SOL / USD",
+    "feedKey": "SOL",
+    "comparator": "BELOW",
+    "strike": 58.83350598,
+    "expiry": "2026-12-08T19:12:37.000Z",
+    "status": "OPEN",
+    "yesWon": null,
+    "resolvedPrice": null,
+    "rule": "Pays 1 test-USDC per YES token if the Pyth SOL / USD price is below 58.834 at expiry (Tue, 08 Dec 2026 19:12:37 GMT), otherwise 0. Settled on-chain by the Canopy program from the Pyth price update read in the resolve transaction, which must be published between expiry and expiry + 300s, be fully verified, and have a confidence interval of at most 0.50% of the price. If no such update is available in that window the market is flagged UNRESOLVED and escalate
+…(truncated)
+
+### tools/call portfolio {"wallet":"2JQ384mtZ2uxWxFdWwV3J1dVpJwKBmwGHqJXE8Bg2qEK"}
+{
+  "wallet": "2JQ384mtZ2uxWxFdWwV3J1dVpJwKBmwGHqJXE8Bg2qEK",
+  "testUsdc": 108.433768,
+  "positions": []
+}
+
+### tools/call market_opinions {"pmMarket":"2YYJFqBuktGNniVPwHCXSQyGiaxjA8GC3WJhdTA6Hxde"}
+{
+  "yes": 0,
+  "no": 1,
+  "wallets": 1,
+  "note": "Community opinion recorded free on devnet. Not a market price, not volume."
+}

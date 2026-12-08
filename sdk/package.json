@@ -1,0 +1,18 @@
+{
+  "name": "@canopy/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read-only TypeScript SDK for Canopy on Solana devnet (not published to npm).",
+  "type": "module",
+  "main": "dist/index.mjs",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "example": "node examples/quickstart.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

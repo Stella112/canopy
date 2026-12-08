@@ -6,6 +6,7 @@ import { BuyPanel } from "@/components/BuyPanel";
 import { ClaimPanel } from "@/components/ClaimPanel";
 import { CoverDisclosure } from "@/components/Disclosures";
 import { ShareBar } from "@/components/ShareBar";
+import { OpinionPanel } from "@/components/OpinionPanel";
 import { cents, countdown, useEconMarkets, useNow, useSidePrices } from "@/components/useCanopy";
 import { explorerAddr } from "@/lib/canopy";
 import { asCover, countryName, econCondition, econQuestion, fmtEcon, fmtPeriod, fmtScaled } from "@/lib/economy";
@@ -77,6 +78,7 @@ export default function EconomyMarketPage({ params }: { params: Promise<{ market
           {open ? <BuyPanel twoSided m={m} condition={econCondition(e)} onBought={() => setBought((n) => n + 1)} /> : <ClaimPanel m={m} />}
           {open && <div className="mt-4 border-t border-stone-100 pt-3"><ClaimPanel m={m} refreshKey={bought} /></div>}
         </div>
+        <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"><OpinionPanel market={m.pmMarket} /></div>
         <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
           <ShareBar path={`/economy/${market}`} text={`${econQuestion(e)} Trade it on Canopy (devnet).`} title="Share this market" />
         </div>
