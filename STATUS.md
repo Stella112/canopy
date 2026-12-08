@@ -216,3 +216,6 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - Gold journeys on /asset/gold: (1) saver buys BELOW cover from the ladder; (2) perp trader — Phoenix GOLD position discovery or typed position → cover + payoff + Guard; (3) business sizes a GOLD hedge in Lock → geo-gated Phoenix link.
 - `/local`: config/countries.json (NG, GH, KE, GB, NL, US: currency, risks, verified official links, Phoenix/Jupiter flags; no prices). Fuel calculator from the user's own units × price × %, in local currency. Honest instrument list (oil ROADMAP; WTI perp proxy hedge only where Phoenix allowed; no NGN/GHS/KES/GBP feed; gold + EUR/USD LIVE; Jupiter economy markets "Informational, not a hedge").
 - Evidence: browser run, 1000 units × 2 × 10% → 2,000/mo, +200/mo, +2,400/yr in NGN, GHS, KES, £, €, US$; UK and US show "Not available in …" instead of a perp link. `node --test tests/*.test.mjs` → 12 pass.
+
+## Tue 8 Dec ~10:36 WAT — JUP_API_KEY live
+- Human created a Jupiter **server** key; copied from local .env into Vercel Production via `vercel env add` (value never printed), redeployed. Live `/api/jupiter?category=Crypto` → `keyed: true`, 6 events, not unavailable.
