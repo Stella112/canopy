@@ -25,14 +25,14 @@ export function HeroPrices() {
   );
 }
 
-/** One card per distinct open market (same feed, side, strike and expiry minute = duplicate), soonest expiry first. */
+/** One card per distinct open market (same feed, side, strike, exponent and exact expiry = duplicate), soonest expiry first. */
 function distinctOpen(ms: CoverMarket[], now: number) {
   const seen = new Set<string>();
   return ms
     .filter((m) => m.status === "OPEN" && m.expiry > now)
     .sort((a, b) => a.expiry - b.expiry)
     .filter((m) => {
-      const k = `${m.feedId}|${m.comparator}|${m.strike}|${Math.round(m.expiry / 60)}`;
+      const k = `${m.feedId}|${m.comparator}|${m.strike}|${m.expo}|${m.expiry}`;
       if (seen.has(k)) return false;
       seen.add(k);
       return true;
@@ -48,7 +48,7 @@ export function OpenMarkets({ limit = 4 }: { limit?: number }) {
       <div className="mb-3 flex items-end justify-between">
         <div>
           <h2 className="text-lg font-semibold">Open markets</h2>
-          <p className="text-sm text-stone-600">Read live from devnet. Each one settles from a Pyth price at expiry.</p>
+          <p className="text-sm text-stone-600">Explore active prediction markets. Each resolves under its published Pyth settlement rule.</p>
         </div>
         <Link href="/explore" className="shrink-0 text-sm font-medium text-canopy-700 hover:underline">See all →</Link>
       </div>
@@ -58,7 +58,7 @@ export function OpenMarkets({ limit = 4 }: { limit?: number }) {
       )}
       {markets && open.length === 0 && (
         <p className="rounded-xl border border-dashed border-stone-300 p-6 text-center text-sm text-stone-500">
-          No open markets right now. <Link href="/protect" className="font-medium text-canopy-700 underline">Create one in Protect</Link>.
+          No open markets right now. <Link href="/protect" className="font-medium text-canopy-700 underline">Find or create protection</Link>, or <Link href="/explore" className="font-medium text-canopy-700 underline">browse settled markets</Link>.
         </p>
       )}
       <div className="grid gap-3 sm:grid-cols-2">{open.slice(0, limit).map((m) => <MarketCard key={m.address.toBase58()} m={m} />)}</div>
