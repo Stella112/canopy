@@ -78,6 +78,7 @@
 
 
 html { color-scheme: dark; }
+body { overflow-x: hidden; }
 body { @apply bg-canvas text-ivory antialiased; font-feature-settings: "ss01", "cv11"; }
 h1, h2 { letter-spacing: -0.02em; }
 

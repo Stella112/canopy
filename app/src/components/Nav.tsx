@@ -53,13 +53,14 @@ export function Nav() {
   const path = usePathname();
   const [menu, setMenu] = useState(false);
   useEffect(() => setMenu(false), [path]);
+  if (path === "/") return null; // the landing page has its own header
   const current = GROUPS.find((g) => isActive(path, g)) ?? (EXTRA.some((e) => path?.startsWith(e.href)) ? { label: "More", items: EXTRA } as Group : undefined);
   const tabs = [...GROUPS.map((g) => ({ label: g.label, href: g.tab, on: isActive(path, g) })), { label: "AI", href: "/connect", on: !!path?.startsWith("/connect") || !!path?.startsWith("/shield") }];
   return (
     <>
     <header className="sticky top-0 z-20 border-b border-stone-200 bg-canvas/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 pt-4 md:px-8">
-        <Link href="/" className="flex items-baseline gap-3 rounded">
+        <Link href="/app" className="flex items-baseline gap-3 rounded">
           <Wordmark />
           <span className="hidden text-lg font-light text-stone-500 sm:inline">predict &amp; protect</span>
         </Link>
@@ -70,7 +71,7 @@ export function Nav() {
       </div>
       <nav aria-label="Main" className="mx-auto max-w-6xl overflow-x-auto px-4 [scrollbar-width:none] md:px-8">
         <ul className="flex gap-6 pt-3 text-sm">
-          <li><Link href="/" aria-current={path === "/" ? "page" : undefined} className={`block border-b-2 pb-2.5 ${path === "/" ? "border-ivory text-ivory" : "border-transparent text-stone-500 hover:text-ivory"}`}>Home</Link></li>
+          <li><Link href="/app" aria-current={path === "/app" ? "page" : undefined} className={`block border-b-2 pb-2.5 ${path === "/app" ? "border-ivory text-ivory" : "border-transparent text-stone-500 hover:text-ivory"}`}>Home</Link></li>
           {tabs.map((t) => (
             <li key={t.label}><Link href={t.href} aria-current={t.on ? "page" : undefined}
               className={`block whitespace-nowrap border-b-2 pb-2.5 ${t.on ? "border-ivory text-ivory" : "border-transparent text-stone-500 hover:text-ivory"}`}>{t.label}</Link></li>
