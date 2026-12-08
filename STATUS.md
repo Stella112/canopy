@@ -185,3 +185,5 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - **Together**: pools listed from the pool program before the create form. **Explore**: Open/Settled tabs, dedupe by on-chain params (strike untouched), skeletons, live prices on open cards.
 - Fix: faucet 409 now refreshes balances; create-market panel listens for funding.
 - Not built: price-history chart (no recorded history; none invented), selling before settlement.
+- **NO-side E2E on the live site (wallet 8dGB…enE4)**: market GAEzt96u… settled on-chain from Pyth, NO won (59.450 vs strike 59.434, published 08:15:20 UTC, ~18 s after expiry). Share card showed "NO won: 18.19 test-USDC payout". Claimed 18.19 from Portfolio → Settled (`46M4AunrcnJqVKsKUP853tWpS9Nmj1T752gfmj46LkJW65HDwRUEVhAEgtALTPfoFiyHdvPgHyHAn1Hx9YErCqCh`).
+- Fix found by that run: Portfolio history stalled on the public devnet RPC (batched getParsedTransactions); now single requests, 3 in parallel, shown as they arrive, last 60 tx. Dust under 0.01 token hidden.

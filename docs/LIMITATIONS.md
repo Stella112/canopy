@@ -10,7 +10,7 @@ Everything that Canopy does **not** do, or does only partly, in one place. The R
 
 ## Product
 - **YES and NO can be bought, not sold.** Positions are held to settlement; selling early (swap back + `redeem_pair`) is not built. Portfolio's "indicative mark" is tokens × the price of a $1 buy now, labelled as not a price you can get.
-- **Cost basis and history read only the wallet's last 100 transactions.** Older buys are not counted.
+- **Cost basis and history read only the wallet's last 60 transactions.** Older buys are not counted.
 - **Market prices (YES ¢ / NO ¢, implied chance) come from simulating a $1 buy** on the pm-AMM, so they include that trade's slippage; YES + NO can add up to slightly over $1. There is no price-history chart: Canopy does not record past prices and none is invented.
 - **Cover pays on the price at expiry.** It does not prevent a liquidation that happens before expiry, and it is all-or-nothing
   per market (a bigger move is not paid extra; the Smart Cover ladder approximates that with several markets).

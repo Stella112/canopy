@@ -97,6 +97,7 @@ export default function PortfolioPage() {
   const [bals, setBals] = useState<Map<string, bigint> | null>(null);
   const [hist, setHist] = useState<HistoryItem[] | null>(null);
   const [histErr, setHistErr] = useState<string | null>(null);
+  const [histDone, setHistDone] = useState(false);
   const [tab, setTab] = useState<(typeof TABS)[number]>("Active");
   const [bump, setBump] = useState(0);
   const key = publicKey?.toBase58();
@@ -105,7 +106,8 @@ export default function PortfolioPage() {
   const load = useCallback(() => {
     if (!publicKey || !markets) return;
     walletBalances(connection, publicKey).then(setBals).catch(() => setBals(new Map()));
-    walletHistory(connection, publicKey, markets).then((h) => { setHist(h); setHistErr(null); })
+    setHistDone(false);
+    walletHistory(connection, publicKey, markets, 60, (h) => setHist(h)).then((h) => { setHist(h); setHistErr(null); setHistDone(true); })
       .catch((e) => setHistErr(e instanceof Error ? e.message : String(e)));
   }, [connection, key, marketsKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { load(); }, [load, bump]);
@@ -116,7 +118,7 @@ export default function PortfolioPage() {
     const out: Pos[] = [];
     for (const [mint, bal] of bals) {
       const leg = idx.get(mint);
-      if (!leg || bal === 0n) continue;
+      if (!leg || bal < 10_000n) continue; // ignore dust under 0.01 token left by swap rounding
       const buys = (hist ?? []).filter((h) => h.market?.address.equals(leg.market.address) && h.kind === `Buy ${leg.side}`);
       out.push({ m: leg.market, side: leg.side, bal, cost: buys.reduce((a, h) => a - h.usdc, 0n), buys: buys.length });
     }
@@ -148,13 +150,13 @@ export default function PortfolioPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold">Your portfolio</h1>
-        <p className="text-sm text-stone-600">Balances read from your wallet on devnet. Cost and history come from your last 100 transactions. Test-USDC only.</p>
+        <p className="text-sm text-stone-600">Balances read from your wallet on devnet. Cost and history come from your last 60 transactions. Test-USDC only.</p>
       </div>
       {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Tile label="Active positions" value={loading ? "…" : String(active.length)} sub={loading ? undefined : `pay up to ${fmtUsdc(maxPayout)} if they win`} />
         <Tile label="Claimable now" value={loading ? "…" : fmtUsdc(claimable)} sub="test-USDC from settled wins" />
-        <Tile label="Claimed so far" value={hist ? fmtUsdc(claims) : "…"} sub="test-USDC paid out to you" />
+        <Tile label="Claimed so far" value={hist ? fmtUsdc(claims) : "…"} sub={histDone ? "test-USDC paid out to you" : "reading your history…"} />
         <Tile label="In pools" value={pools ? fmtUsdc(poolValue) : "…"} sub={`${myPools.length} pool${myPools.length === 1 ? "" : "s"}, your share`} />
       </div>
 
@@ -186,8 +188,8 @@ export default function PortfolioPage() {
       {tab === "History" && (
         <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
           {histErr && <p className="p-3 text-sm text-red-800">Could not load history: {histErr}</p>}
-          {!hist && !histErr && <p className="p-4 text-sm text-stone-500">Reading your transactions from devnet…</p>}
-          {hist && hist.length === 0 && <p className="p-6 text-center text-sm text-stone-500">No Canopy transactions yet.</p>}
+          {!histDone && !histErr && <p className="p-3 text-sm text-stone-500">Reading your transactions from devnet{hist ? ` (${hist.length} found so far)` : ""}…</p>}
+          {histDone && hist && hist.length === 0 && <p className="p-6 text-center text-sm text-stone-500">No Canopy transactions yet.</p>}
           {hist && hist.length > 0 && (
             <table className="w-full text-sm">
               <thead className="bg-stone-50 text-left text-xs uppercase tracking-wide text-stone-500">

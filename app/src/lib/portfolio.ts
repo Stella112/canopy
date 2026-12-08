@@ -44,20 +44,26 @@ function deltas(tx: ParsedTransactionWithMeta, owner: string) {
 }
 
 /** The wallet's recent transactions that touch the pm-AMM or the pool program, classified from its own balance changes. */
-export async function walletHistory(conn: Connection, owner: PublicKey, markets: CoverMarket[], limit = 100): Promise<HistoryItem[]> {
+export async function walletHistory(conn: Connection, owner: PublicKey, markets: CoverMarket[], limit = 60,
+  onProgress?: (items: HistoryItem[]) => void): Promise<HistoryItem[]> {
   const sigs = (await conn.getSignaturesForAddress(owner, { limit }, "confirmed")).filter((s) => !s.err);
   const idx = mintIndex(markets);
   const usdcMint = CFG.collateralMint ?? "";
   const me = owner.toBase58();
-  const items: HistoryItem[] = [];
-  for (let i = 0; i < sigs.length; i += 10) {
-    const chunk = sigs.slice(i, i + 10);
-    const txs = await conn.getParsedTransactions(chunk.map((s) => s.signature), { maxSupportedTransactionVersion: 0, commitment: "confirmed" });
-    txs.forEach((tx, j) => {
-      if (!tx) return;
+  const found: (HistoryItem | null)[] = new Array(sigs.length).fill(null);
+  const emit = () => onProgress?.(found.filter((x): x is HistoryItem => !!x));
+  // Single-transaction requests, 3 at a time: the public devnet RPC throttles batched getParsedTransactions.
+  let next = 0;
+  const worker = async () => {
+    while (next < sigs.length) {
+      const k = next++;
+      const s = sigs[k];
+      let tx: ParsedTransactionWithMeta | null = null;
+      try { tx = await conn.getParsedTransaction(s.signature, { maxSupportedTransactionVersion: 0, commitment: "confirmed" }); } catch { continue; }
+      if (!tx) continue;
       const progs = tx.transaction.message.instructions.map((x) => x.programId.toBase58());
       const pm = progs.includes(PM.toBase58()), pool = progs.includes(POOL_PROGRAM.toBase58());
-      if (!pm && !pool) return;
+      if (!pm && !pool) continue;
       const d = deltas(tx, me);
       const usdc = d.get(usdcMint) ?? 0n;
       let leg: Leg | undefined; let tokens = 0n;
@@ -66,8 +72,10 @@ export async function walletHistory(conn: Connection, owner: PublicKey, markets:
       if (pool && !pm) kind = usdc < 0n ? "Pool deposit" : usdc > 0n ? "Pool withdraw" : "Other";
       else if (leg && tokens > 0n && usdc < 0n) kind = leg.side === "YES" ? "Buy YES" : "Buy NO";
       else if (usdc > 0n && leg) kind = "Claim";
-      items.push({ sig: chunk[j].signature, time: chunk[j].blockTime ?? null, kind, market: leg?.market, usdc, tokens });
-    });
-  }
-  return items;
+      found[k] = { sig: s.signature, time: s.blockTime ?? null, kind, market: leg?.market, usdc, tokens };
+      emit();
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  return found.filter((x): x is HistoryItem => !!x);
 }
