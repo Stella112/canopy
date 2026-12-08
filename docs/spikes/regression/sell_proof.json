@@ -1,0 +1,33 @@
+{
+  "what": "Early exit (sell YES before settlement) via unmodified pm-AMM swap_yes_no + redeem_pair, from the app's SellPanel (localhost, devnet)",
+  "checked_utc": "2026-12-08T13:35Z",
+  "market": "FyVen7oQ3aVZYx3cgbaA5MHF5vaZcBvi6A4bj7YycLGX (SOL/USD below 58.834)",
+  "buy_tx": "4jSPeaAq1m8KGDSb3hB6t3UEsWdipKps7d1nirAT2woNSj8YokSNMABqkc8P9NNPYTcNgbdbZP3zvgdDk1doRLy5",
+  "buy": "10 test-USDC -> quoted 23.58 YES, received 23.58 YES",
+  "sell_tx": "MSpYGmugHyJzsB7oGnrhLjLfSm44WsXDy9K4emJeT9P2T4LiSZWyAy37iecx9aniYngYVqPXvPG8CvwGckhvnWv",
+  "sell_slot": 530839172,
+  "sell_ui": "50% slider; quote 'You receive about 5.02 test-USDC (42.5c per token ... at least this amount or the sale fails)'; result 'Sold for 5.02 test-USDC'",
+  "onchain_balances": {
+    "collateral 2sLHgXTt\u00e2\u20ac\u00a6": "98.433768 -> 103.449551 (+5.015783)",
+    "YES 3ifj7ZqY\u00e2\u20ac\u00a6": "23.579906 -> 11.837288",
+    "NO BhrffDbR\u00e2\u20ac\u00a6": "0 -> 0.050609 (dust left by the swap leg)"
+  },
+  "instructions": [
+    "SwapYesNo",
+    "RedeemPair"
+  ],
+  "err": null,
+  "slippage_protection": "swap leg min_output = 99% of simulated output; redeem amount <= that floor, so the tx fails rather than paying less than the quote",
+  "sell_no": {
+    "market": "8fAEyqSWq4ZBoa6vjDkfz1RVMrtNa3Noh8BqJbukvorW (US CPI Nov m/m, economy page)",
+    "buy_tx": "37EwpLtX7fHcfubT7gVAw9iEAKAigPdB2vR2T8D43f5EDvN4DviMBwBheo4CMK5Ce9xPYBtg39WZ27CLtoTj92fg",
+    "buy": "5 test-USDC -> quoted 9.26 NO, received 9.26 NO",
+    "sell_tx": "44uwiJqU1KjqNhQ8bZe13KYWKWBVpCdxqvCeRB5Vdc9sPYomdb8ZbCy3muUtPeALZLcgs2tj2XGZrNPv9vcCXe6q",
+    "sell_ui": "100%; quote 4.95 test-USDC (53.5c/token); result 'Sold for 4.95 test-USDC'; no cover warning shown for NO",
+    "remainder": "0.05 YES + 0.05 NO left (1% slippage floor)"
+  },
+  "market_health": {
+    "SOL FyVen7oQ\u2026": "liquidity 600.00 (Canopy seed 100%, other LPs 0), trades 3, volume 25.02, price impact 1 vs 100 test-USDC: 42.5c -> 51.7c (+21.5%)",
+    "US CPI 8fAEyqSW\u2026": "liquidity 100.00 (Canopy seed 100%), trades 1, volume 10.00, impact 47.0c -> 60.3c (+28.5%)"
+  }
+}

@@ -123,5 +123,12 @@ server.registerTool("market_opinions", {
   annotations: RO,
 }, wrap(({ pmMarket }) => canopy.opinions(pmMarket)));
 
+server.registerTool("market_health", {
+  title: "Market health",
+  description: "Health of a Canopy pm-AMM market on devnet: liquidity deposited (Canopy seed vs other LPs), number of trades and test-USDC volume, and the AMM's own price impact for a 1 vs 100 test-USDC YES buy (simulated, no funds move).",
+  inputSchema: { pmMarket: z.string() },
+  annotations: RO,
+}, wrap(({ pmMarket }) => canopy.marketHealth(pmMarket)));
+
 await server.connect(new StdioServerTransport());
 console.error("canopy-mcp ready (stdio, read-only, devnet)");

@@ -2,7 +2,7 @@
 
 An MCP server that lets Claude, or any MCP-compatible agent, read Canopy: native and external prediction markets, country economic markets, exposure maths, protection quotes, perp analysis, portfolios and settlement evidence. It is built on the [Canopy SDK](../sdk/README.md), so it runs the same code as the app.
 
-- **Status:** built and tested locally over stdio with the official MCP client. The real run is in `demo-output.txt` (14 tools listed, 15 calls, 0 errors). Not published to npm.
+- **Status:** built and tested locally over stdio with the official MCP client. The real run is in `demo-output.txt` (15 tools listed, 16 calls, 0 errors). Not published to npm.
 - **Read-only:** no tool signs or sends a transaction, holds a private key, or trades. Buying and claiming happen in the Canopy app with the user's own wallet.
 - **Network:** Solana devnet, test-USDC, seeded demo liquidity. External markets (Jupiter/Polymarket) and Phoenix data are read-only and never presented as Canopy markets.
 

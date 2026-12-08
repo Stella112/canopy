@@ -1,4 +1,4 @@
-tools/list → 14 tools: search_markets, list_native_markets, get_market, quote_market, economy_markets, country_profile, exposure_calculator, quote_protection, smart_cover, analyze_perp, phoenix_markets, portfolio, verify_settlement, market_opinions
+tools/list → 15 tools: search_markets, list_native_markets, get_market, quote_market, economy_markets, country_profile, exposure_calculator, quote_protection, smart_cover, analyze_perp, phoenix_markets, portfolio, verify_settlement, market_opinions, market_health
 
 ### tools/call economy_markets {"country":"GB"}
 [
@@ -119,15 +119,15 @@ tools/list → 14 tools: search_markets, list_native_markets, get_market, quote_
 {
   "side": "YES",
   "pay": 10,
-  "tokensOut": 23.592068,
-  "pricePerDollarPayout": 0.4238712774140868,
+  "tokensOut": 22.988421,
+  "pricePerDollarPayout": 0.4350016036334118,
   "note": "Simulated on devnet against seeded demo liquidity; a market price, not a reliable probability."
 }
 
 ### tools/call quote_protection {"feedKey":"SOL","exposureUsd":1000,"fearedPrice":55,"hurtsWhen":"falls"}
 {
-  "spot": 59.805803420000004,
-  "loss": 80.35680728591078,
+  "spot": 59.84780537,
+  "loss": 81.00222455993466,
   "market": {
     "kind": "native-price",
     "address": "GsbhzwYiKFyN87fBzco8HEQdGQpVJNbLSs6YhYX4LPX2",
@@ -141,7 +141,7 @@ tools/list → 14 tools: search_markets, list_native_markets, get_market, quote_
     "status": "OPEN",
     "yesWon": null,
     "resolvedPrice": null,
-    "rule": "Pays 1 test-USDC per YES token if the Pyth SOL / USD price is below 56.456 at expiry (Tue, 08 Dec 2026 19:12:13 GMT), otherwise 0. Settled on-chain by the Canopy program from the Pyth price update read in the resolve transaction, which must be published between expiry and expiry + 300s, be fully verified, and have a confidence interval of at most 0.50% of the price. If no such updat
+    "rule": "Pays 1 test-USDC per YES token if the Pyth SOL / USD price is below 56.456 at expiry (Tue, 08 Dec 2026 19:12:13 GMT), otherwise 0. Settled on-chain by the Canopy program from the Pyth price update read in the resolve transaction, which must be published between expiry and expiry + 300s, be fully verified, and have a confidence interval of at most 0.50% of the price. If no such update is av
 …(truncated)
 
 ### tools/call exposure_calculator {"kind":"fuel","unitsPerMonth":1000,"pricePerUnit":1000,"increasePct":10}
@@ -197,17 +197,6 @@ tools/list → 14 tools: search_markets, list_native_markets, get_market, quote_
 {
   "markets": [
     {
-      "symbol": "SOL",
-      "name": "Solana",
-      "assetClass": "crypto",
-      "status": "active",
-      "marketPubkey": "71Si24E4uc3oCaPbPZTozC1ptSNNqygjjebxSmErSsC2",
-      "takerFee": 0.00035,
-      "makerFee": 0.00005,
-      "maxLeverage": 25,
-      "fundingIntervalSeconds": 3600
-    },
-    {
       "symbol": "GOLD",
       "name": "Gold",
       "assetClass": "commodities",
@@ -217,9 +206,20 @@ tools/list → 14 tools: search_markets, list_native_markets, get_market, quote_
       "makerFee": 0.00005,
       "maxLeverage": 25,
       "fundingIntervalSeconds": 3600
+    },
+    {
+      "symbol": "SOL",
+      "name": "Solana",
+      "assetClass": "crypto",
+      "status": "active",
+      "marketPubkey": "71Si24E4uc3oCaPbPZTozC1ptSNNqygjjebxSmErSsC2",
+      "takerFee": 0.00035,
+      "makerFee": 0.00005,
+      "maxLeverage": 25,
+      "fundingIntervalSeconds": 3600
     }
   ],
-  "fetchedAt": "2026-12-08T13:17:56.137Z"
+  "fetchedAt": "2026-12-08T13:40:43.198Z"
 }
 
 ### tools/call smart_cover {"feedKey":"SOL","direction":"BELOW","payPerRungUsdc":5}
@@ -243,9 +243,36 @@ tools/list → 14 tools: search_markets, list_native_markets, get_market, quote_
 ### tools/call portfolio {"wallet":"2JQ384mtZ2uxWxFdWwV3J1dVpJwKBmwGHqJXE8Bg2qEK"}
 {
   "wallet": "2JQ384mtZ2uxWxFdWwV3J1dVpJwKBmwGHqJXE8Bg2qEK",
-  "testUsdc": 108.433768,
-  "positions": []
-}
+  "testUsdc": 103.401445,
+  "positions": [
+    {
+      "market": "DCSTPs2NfhGcu7Nyr4XYSw62BWRRimycc9r1zyL8Nz2a",
+      "question": "SOL / USD below 58.834 at expiry?",
+      "side": "YES",
+      "tokens": 11.837288,
+      "status": "OPEN",
+      "claimable": false
+    },
+    {
+      "market": "8fAEyqSWq4ZBoa6vjDkfz1RVMrtNa3Noh8BqJbukvorW",
+      "question": "Will the US's CPI monthly change SA for November 2026 be above 0.3%?",
+      "side": "NO",
+      "tokens": 0.04642,
+      "status": "OPEN",
+      "claimable": false
+    },
+    {
+      "market": "DCSTPs2NfhGcu7Nyr4XYSw62BWRRimycc9r1zyL8Nz2a",
+      "question": "SOL / USD below 58.834 at expiry?",
+      "side": "NO",
+      "tokens": 0.050609,
+      "status": "OPEN",
+      "claimable": false
+    },
+    {
+      "market": "8fAEyqSWq4ZBoa6vjDkfz1RVMrtNa3Noh8BqJbukvorW",
+      "q
+…(truncated)
 
 ### tools/call market_opinions {"pmMarket":"2YYJFqBuktGNniVPwHCXSQyGiaxjA8GC3WJhdTA6Hxde"}
 {
@@ -253,4 +280,25 @@ tools/list → 14 tools: search_markets, list_native_markets, get_market, quote_
   "no": 1,
   "wallets": 1,
   "note": "Community opinion recorded free on devnet. Not a market price, not volume."
+}
+
+### tools/call market_health {"pmMarket":"8fAEyqSWq4ZBoa6vjDkfz1RVMrtNa3Noh8BqJbukvorW"}
+{
+  "liquidity": {
+    "totalUsdc": 100,
+    "canopySeedUsdc": 100,
+    "otherLpUsdc": 0,
+    "otherLps": 0
+  },
+  "trades": {
+    "count": 3,
+    "volumeUsdc": 19.951894,
+    "txScanned": 5
+  },
+  "priceImpact": {
+    "per1Usdc": 0.4695267733556703,
+    "per100Usdc": 0.6032699960566653,
+    "impactPct": 28.48468506814701
+  },
+  "note": "Devnet test-USDC. Canopy seed is Canopy's admin wallet. Price impact is a simulated buy; no funds move."
 }

@@ -9,7 +9,7 @@ Everything that Canopy does **not** do, or does only partly, in one place. The R
 - **No real users or volume yet.** Traction numbers in `docs/PM_AMM_BOUNTY.md` are read from chain and are mostly team wallets.
 
 ## Product
-- **YES and NO can be bought, not sold.** Positions are held to settlement; selling early (swap back + `redeem_pair`) is not built. Portfolio's "indicative mark" is tokens × the price of a $1 buy now, labelled as not a price you can get.
+- **Selling early is basic.** Sell (swap_yes_no + redeem_pair) shows proceeds and a 1% slippage floor; about 1% of the position can remain as a small YES + NO balance. Realized P&L per sale is not computed. The sell quote runs ~12 simulations, so it takes a few seconds. Market health counts trades in the market's last 100 transactions only, and all liquidity today is Canopy's own seed (shown as such). Portfolio's "indicative mark" is tokens × the price of a $1 buy now, labelled as not a price you can get.
 - **Cost basis and history read only the wallet's last 60 transactions.** Older buys are not counted.
 - **Market prices (YES ¢ / NO ¢, implied chance) come from simulating a $1 buy** on the pm-AMM, so they include that trade's slippage; YES + NO can add up to slightly over $1. There is no price-history chart: Canopy does not record past prices and none is invented.
 - **Cover pays on the price at expiry.** It does not prevent a liquidation that happens before expiry, and it is all-or-nothing
@@ -55,7 +55,7 @@ Everything that Canopy does **not** do, or does only partly, in one place. The R
 
 ## Developer tools
 - **The SDK is not published to npm.** It is built from this repo (`sdk/`) by bundling the app's own modules. It is read-only.
-- **The MCP server runs locally over stdio**; it is not hosted. All 14 tools are read-only: no signing, no keys, no trading.
+- **The MCP server runs locally over stdio**; it is not hosted. All 15 tools are read-only: no signing, no keys, no trading.
 - Both use the public devnet RPC by default, which is rate-limited; set `CANOPY_RPC_URL` for a private RPC.
 
 ## Untested or partly tested

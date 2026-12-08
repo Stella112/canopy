@@ -7,10 +7,12 @@ import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { BuyPanel } from "@/components/BuyPanel";
 import { ClaimPanel } from "@/components/ClaimPanel";
+import { SellPanel } from "@/components/SellPanel";
 import { CoverDisclosure } from "@/components/Disclosures";
 import { statusKind } from "@/components/MarketCard";
 import { cents, countdown, useCoverMarket, useNow, usePythPrice, useSidePrices } from "@/components/useCanopy";
 import { MarketStats } from "@/components/MarketStats";
+import { MarketHealth } from "@/components/MarketHealth";
 import { canopySeeded, comparatorWord, explorerAddr, fmtPrice, ruleText } from "@/lib/canopy";
 
 export default function MarketPage({ params }: { params: Promise<{ address: string }> }) {
@@ -87,9 +89,10 @@ export default function MarketPage({ params }: { params: Promise<{ address: stri
       <aside className="space-y-4 md:col-span-2">
         <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
           <h2 className="mb-1 font-semibold">{kind === "OPEN" ? "Trade" : "Your position"}</h2>
-          {kind === "OPEN" && <p className="mb-3 text-xs text-stone-500">YES is the cover: it pays if the condition is true. NO pays if it is not. You hold until settlement; selling early is not built yet.</p>}
+          {kind === "OPEN" && <p className="mb-3 text-xs text-stone-500">YES is the cover: it pays if the condition is true. NO pays if it is not. You can hold until settlement or sell early below.</p>}
           {kind === "OPEN" ? <BuyPanel twoSided m={m} onBought={() => setBought((n) => n + 1)} /> : <ClaimPanel m={m} />}
           {kind === "OPEN" && <div className="mt-4 border-t border-stone-100 pt-3"><ClaimPanel m={m} refreshKey={bought} /></div>}
+          {kind === "OPEN" && <div className="mt-4 border-t border-stone-100 pt-3"><SellPanel m={m} refreshKey={bought} onSold={() => setBought((n) => n + 1)} /></div>}
         </div>
         <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"><OpinionPanel market={m.pmMarket} /></div>
         <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
@@ -100,6 +103,7 @@ export default function MarketPage({ params }: { params: Promise<{ address: stri
             </Link>
           )}
         </div>
+        <MarketHealth pmMarket={m.pmMarket} open={kind === "OPEN"} />
         <MarketStats m={m} />
         <CoverDisclosure compact />
       </aside>

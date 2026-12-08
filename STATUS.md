@@ -267,3 +267,9 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 
 ## Tue 8 Dec ~14:25 WAT — Portfolio includes economy markets
 - Regression check found Portfolio read only price markets. It now merges Canopy Economy markets (title = the economy question, link → `/economy/…`). Local browser run, wallet 2JQ3…: History shows "Buy YES … UK CPI Oct … −9.00" (`4Zizb4ni…`) and "Claim … +17.43" (`4r7LNdAr…`); "Claimed so far 17.43". Typecheck clean; unit tests 12 pass.
+
+## 2026-12-08 14:45 WAT — Early selling + market health
+- Changed: SellPanel (market + economy pages): sell YES/NO 10–100% via unmodified pm-AMM swap_yes_no + redeem_pair, live simulated quote, 1% slippage floor, cover warning on YES. MarketHealth card: LP split (Canopy seed vs others), trades/volume, 1 vs 100 test-USDC price impact. SDK `marketHealth`, MCP `market_health` (15 tools).
+- Evidence: sell YES `MSpYGmug…` (quote 5.02 = received 5.02), sell NO `44uwiJqU…` (4.95 = 4.95); docs/spikes/regression/sell_proof.json; MCP 16 calls 0 errors; JS 12/12; next build OK.
+- Not done (cut for the 15:30 feature freeze): Signals, Creator Studio, referrals, recurring series, private-company discovery. Realized P&L per sale not shown.
+- Next: commit, push, verify Vercel, live sell check; gold settlement ~18:05 WAT.

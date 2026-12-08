@@ -30,3 +30,15 @@ Code under test: commit `594c0aa` (deployed to https://canopy-six-ochre.vercel.a
 Earlier today (same deploy family): economy full cycle buy → attest → claim (FACTS E7), Local 8 countries, Circle and request links as a recipient, mobile 375 px no overflow, demo wallet onboarding.
 
 Pending: gold markets settle 17:00 UTC (18:00 WAT); the ladder positions above are the claim test.
+
+## Added 8 Dec 14:45 WAT — early selling and market health
+
+| Check | Result |
+|---|---|
+| Sell YES 50% (SOL market FyVen7oQ…, localhost) | quote 5.02 → sold 5.02 test-USDC; on-chain collateral +5.015783, YES 23.579906 → 11.837288; tx `MSpYGmug…` (SwapYesNo + RedeemPair, err null) |
+| Sell NO 100% (US CPI economy market 8fAEyqSW…) | buy 5 → 9.26 NO (`37EwpLtX…`); quote 4.95 → sold 4.95 (`44uwiJqU…`); 0.05 YES + 0.05 NO remain (1% floor) |
+| Market health card (both pages) | SOL: 600.00 liquidity, 100% Canopy seed, 3 trades, 25.02 volume, +21.5% impact at 100. US CPI: 100.00, 1 trade then 3 after the NO round trip, impact +28.5% |
+| MCP `market_health` | `mcp/demo-output.txt`: 15 tools, 16 calls, 0 errors; same numbers as the UI |
+| JS unit tests / typecheck / `next build` | 12/12 pass; tsc clean; build OK |
+
+Proof file: `sell_proof.json`.

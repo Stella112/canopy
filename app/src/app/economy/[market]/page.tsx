@@ -4,9 +4,11 @@ import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { BuyPanel } from "@/components/BuyPanel";
 import { ClaimPanel } from "@/components/ClaimPanel";
+import { SellPanel } from "@/components/SellPanel";
 import { CoverDisclosure } from "@/components/Disclosures";
 import { ShareBar } from "@/components/ShareBar";
 import { OpinionPanel } from "@/components/OpinionPanel";
+import { MarketHealth } from "@/components/MarketHealth";
 import { cents, countdown, useEconMarkets, useNow, useSidePrices } from "@/components/useCanopy";
 import { explorerAddr } from "@/lib/canopy";
 import { asCover, countryName, econCondition, econQuestion, fmtEcon, fmtPeriod, fmtScaled } from "@/lib/economy";
@@ -77,8 +79,10 @@ export default function EconomyMarketPage({ params }: { params: Promise<{ market
           <h2 className="mb-1 font-semibold">{open ? "Trade" : "Your position"}</h2>
           {open ? <BuyPanel twoSided m={m} condition={econCondition(e)} onBought={() => setBought((n) => n + 1)} /> : <ClaimPanel m={m} />}
           {open && <div className="mt-4 border-t border-stone-100 pt-3"><ClaimPanel m={m} refreshKey={bought} /></div>}
+          {open && <div className="mt-4 border-t border-stone-100 pt-3"><SellPanel m={m} refreshKey={bought} onSold={() => setBought((n) => n + 1)} /></div>}
         </div>
         <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"><OpinionPanel market={m.pmMarket} /></div>
+        <MarketHealth pmMarket={m.pmMarket} open={open} />
         <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
           <ShareBar path={`/economy/${market}`} text={`${econQuestion(e)} Trade it on Canopy (devnet).`} title="Share this market" />
         </div>

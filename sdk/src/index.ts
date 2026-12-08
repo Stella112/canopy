@@ -19,6 +19,7 @@ import { walletBalances, mintIndex } from "@/lib/portfolio";
 import type { ExtEvent } from "@/lib/jupiter";
 import countries from "@/config/countries.json";
 import { fetchOpinions } from "@/lib/opinions";
+import { fetchLpSplit, fetchPriceImpact, fetchTradeStats } from "@/lib/health";
 
 export const DEFAULT_API_BASE = "https://canopy-six-ochre.vercel.app";
 export const NETWORK = "devnet" as const;
@@ -200,6 +201,21 @@ export function createCanopy(opts: CanopyOptions = {}) {
     async opinions(pmMarket: string) {
       const t = await fetchOpinions(conn, new PublicKey(pmMarket));
       return { yes: t.yes, no: t.no, wallets: t.total, note: "Community opinion recorded free on devnet. Not a market price, not volume." };
+    },
+
+    /** Market health from devnet: liquidity split (Canopy seed vs other LPs), trades and volume, and the AMM's price impact (1 vs 100 test-USDC, simulated). */
+    async marketHealth(pmMarket: string) {
+      const pk = new PublicKey(pmMarket);
+      const usd = (raw: bigint) => Number(raw) / 1e6;
+      const lp = await fetchLpSplit(conn, pk);
+      const tr = await fetchTradeStats(conn, pk);
+      const pi = await fetchPriceImpact(conn, pk).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
+      return {
+        liquidity: { totalUsdc: usd(lp.canopyRaw + lp.otherRaw), canopySeedUsdc: usd(lp.canopyRaw), otherLpUsdc: usd(lp.otherRaw), otherLps: lp.otherLps },
+        trades: { count: tr.trades, volumeUsdc: usd(tr.volumeRaw), txScanned: tr.txScanned },
+        priceImpact: "error" in pi ? pi : { per1Usdc: pi.smallPerDollar, per100Usdc: pi.largePerDollar, impactPct: pi.impactPct },
+        note: "Devnet test-USDC. Canopy seed is Canopy's admin wallet. Price impact is a simulated buy; no funds move.",
+      };
     },
 
     /** Country config: local risks, official sources, what is allowed (no prices). */

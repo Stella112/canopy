@@ -38,5 +38,6 @@ await call("smart_cover", { feedKey: "SOL", direction: "BELOW", payPerRungUsdc: 
 await call("portfolio", { wallet: "2JQ384mtZ2uxWxFdWwV3J1dVpJwKBmwGHqJXE8Bg2qEK" });
 
 await call("market_opinions", { pmMarket: "2YYJFqBuktGNniVPwHCXSQyGiaxjA8GC3WJhdTA6Hxde" });
+await call("market_health", { pmMarket: "8fAEyqSWq4ZBoa6vjDkfz1RVMrtNa3Noh8BqJbukvorW" });
 
 await client.close();

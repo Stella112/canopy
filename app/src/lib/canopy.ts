@@ -22,6 +22,7 @@ const D = {
   mintPair: [19, 149, 94, 110, 181, 186, 33, 107],
   swapYesNo: [169, 106, 120, 195, 169, 11, 252, 52],
   claimWinnings: [161, 215, 24, 59, 14, 236, 242, 221],
+  redeemPair: [157, 102, 125, 192, 31, 48, 165, 114], // idls/pm_amm.json redeem_pair
   accCoverMarket: [218, 0, 52, 133, 138, 239, 201, 161],
   accMarket: [219, 190, 213, 55, 0, 227, 198, 154],
   // sha256("global:<name>")[0..8]; deposit_liquidity matches idls/pm_amm.json.
@@ -150,6 +151,61 @@ export function buildBuyTx(owner: PublicKey, p: MarketPdas, side: Side, amountRa
     pmIx(D.swapYesNo, [m(owner, true, true), m(p.market, true), m(p.yesMint), m(p.noMint), m(p.poolYes, true), m(p.poolNo, true),
       m(a.yes, true), m(a.no, true), m(TOKEN_PROGRAM_ID)], Buffer.concat([u8(side === "YES" ? 1 : 0), u64(amountRaw), u64(minOut)])),
   );
+}
+
+/**
+ * Sell (early exit) without any pm-AMM change: swap_yes_no turns part of the held side into the other side, then
+ * redeem_pair burns equal YES+NO for collateral 1:1 (idls/pm_amm.json; the upstream README documents this sell path).
+ * swapIn = tokens of `side` swapped, minSwapOut = slippage floor on the other side, pairs = pairs redeemed (= proceeds).
+ */
+export function buildSellTx(owner: PublicKey, p: MarketPdas, side: Side, swapIn: bigint, minSwapOut: bigint, pairs: bigint): Transaction {
+  const a = userAtas(owner, p);
+  const mint = collateralMint();
+  return new Transaction().add(
+    ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }),
+    createAssociatedTokenAccountIdempotentInstruction(owner, a.collateral, owner, mint),
+    pmIx(D.swapYesNo, [m(owner, true, true), m(p.market, true), m(p.yesMint), m(p.noMint), m(p.poolYes, true), m(p.poolNo, true),
+      m(a.yes, true), m(a.no, true), m(TOKEN_PROGRAM_ID)], Buffer.concat([u8(side === "YES" ? 0 : 1), u64(swapIn), u64(minSwapOut)])),
+    pmIx(D.redeemPair, [m(owner, true, true), m(p.market), m(mint), m(p.yesMint, true), m(p.noMint, true), m(p.vault, true),
+      m(a.yes, true), m(a.no, true), m(a.collateral, true), m(TOKEN_PROGRAM_ID)], u64(pairs)),
+  );
+}
+
+export interface SellQuote { side: Side; tokensRaw: bigint; swapIn: bigint; swapOut: bigint; pairs: bigint; proceedsRaw: bigint; minSwapOut: bigint; pricePerToken: number }
+
+/** Other-side tokens received for swapping `amountIn` of `side`: a simulation of the swap alone (the AMM's own answer). */
+async function simulateSwapOut(conn: Connection, owner: PublicKey, p: MarketPdas, side: Side, amountIn: bigint, blockhash: string, before: bigint): Promise<bigint> {
+  const a = userAtas(owner, p);
+  const other = side === "YES" ? a.no : a.yes;
+  const tx = new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }), pmIx(D.swapYesNo, [m(owner, true, true), m(p.market, true), m(p.yesMint), m(p.noMint), m(p.poolYes, true), m(p.poolNo, true),
+    m(a.yes, true), m(a.no, true), m(TOKEN_PROGRAM_ID)], Buffer.concat([u8(side === "YES" ? 0 : 1), u64(amountIn), u64(0)])));
+  tx.feePayer = owner; tx.recentBlockhash = blockhash;
+  const sim = await conn.simulateTransaction(tx, undefined, [other]);
+  if (sim.value.err) throw new Error(`Sell quote failed: ${(sim.value.logs ?? []).find((l) => l.includes("Error")) ?? JSON.stringify(sim.value.err)}`);
+  const acc = sim.value.accounts?.[0];
+  if (!acc) throw new Error("Sell quote failed: no simulated account data");
+  return AccountLayout.decode(Buffer.from(acc.data[0], "base64")).amount - before;
+}
+
+/**
+ * Sell quote for `tokensRaw` of `side`: find the swap size s where (tokens − s) ≈ swap output, by bisection over real
+ * simulations, then redeem that many pairs. Proceeds are what redeem_pair pays (1 collateral per pair).
+ */
+export async function quoteSell(conn: Connection, owner: PublicKey, p: MarketPdas, side: Side, tokensRaw: bigint): Promise<SellQuote> {
+  const { blockhash } = await conn.getLatestBlockhash("confirmed");
+  const a = userAtas(owner, p);
+  const before = await tokenBalance(conn, side === "YES" ? a.no : a.yes);
+  let lo = 0n, hi = tokensRaw, bestS = 0n, bestOut = 0n;
+  for (let i = 0; i < 12 && hi - lo > 1n; i++) {
+    const s = (lo + hi) / 2n;
+    const out = await simulateSwapOut(conn, owner, p, side, s, blockhash, before);
+    if (tokensRaw - s > out) { lo = s; } else { hi = s; }
+    bestS = s; bestOut = out;
+  }
+  const pairs0 = bestOut < tokensRaw - bestS ? bestOut : tokensRaw - bestS;
+  const minSwapOut = (bestOut * 99n) / 100n; // 1% slippage tolerance on the swap leg
+  const pairs = pairs0 < minSwapOut ? pairs0 : minSwapOut; // redeem no more than the slippage floor guarantees
+  return { side, tokensRaw, swapIn: bestS, swapOut: bestOut, pairs, proceedsRaw: pairs, minSwapOut, pricePerToken: Number(pairs) / Number(tokensRaw) };
 }
 
 export function buildBuyYesTx(owner: PublicKey, p: MarketPdas, amountRaw: bigint, minOut: bigint): Transaction {
