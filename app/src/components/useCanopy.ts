@@ -90,3 +90,16 @@ export function useSidePrices(m: CoverMarket | null | undefined, refreshMs = 300
 }
 
 export const cents = (p: number) => `${Math.round(p * 100)}¢`;
+
+/** canopy_economy markets (official statistics). */
+export function useEconMarkets(refreshMs = 20000) {
+  const { connection } = useConnection();
+  const [markets, setMarkets] = useState<import("@/lib/economy").EconMarket[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const load = useCallback(async () => {
+    try { const { fetchEconMarkets } = await import("@/lib/economy"); setMarkets(await fetchEconMarkets(connection)); setError(null); }
+    catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+  }, [connection]);
+  useEffect(() => { load(); const t = setInterval(load, refreshMs); return () => clearInterval(t); }, [load, refreshMs]);
+  return { markets, error, reload: load };
+}

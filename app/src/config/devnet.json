@@ -12,5 +12,7 @@
   "quoteWallet": "8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg",
   "_quoteWallet": "Public address used only as the fee payer in simulateTransaction quotes for sizing (holds devnet test-USDC; never signs from the app).",
   "admin": "8VBN39V6ytLC3z6YBu5s5GyqRP3oxULSY7uBKyAQigYg",
-  "_admin": "canopy_cover config admin (on-chain Config.admin, read 2026-12-07 in docs/spikes/t7_user_market.txt)"
+  "_admin": "canopy_cover config admin (on-chain Config.admin, read 2026-12-07 in docs/spikes/t7_user_market.txt)",
+  "economyProgram": "BSCtsTVk19jN3tmsuEuMbUEnZ8ymUYhgBTd6udiQHUFk",
+  "_economyProgram": "canopy_economy (programs/canopy_economy): official-statistics markets resolved by an attested figure under an on-chain rule. Attester = Config.attester on-chain."
 }

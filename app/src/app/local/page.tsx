@@ -6,6 +6,9 @@ import { CoverDisclosure } from "@/components/Disclosures";
 import { ShareBar } from "@/components/ShareBar";
 import cfg from "@/config/countries.json";
 import { fuelExposure } from "@/lib/fuel";
+import { EconomyCard } from "@/components/EconomyCard";
+import { RequestMarket, requestPath } from "@/components/RequestMarket";
+import { useEconMarkets } from "@/components/useCanopy";
 
 type Country = (typeof cfg.countries)[number];
 interface Instrument { title: string; body: string; badge: BadgeKind; badgeText?: string; href?: string; cta?: string }
@@ -39,6 +42,10 @@ export default function LocalPage() {
   const [pct, setPct] = useState("10");
   useEffect(() => { const q = new URLSearchParams(window.location.search).get("c")?.toUpperCase(); if (q && cfg.countries.some((c) => c.code === q)) setCode(q); }, []);
   const c = cfg.countries.find((x) => x.code === code)!;
+  const { markets: econ } = useEconMarkets();
+  const local = (econ ?? []).filter((e) => e.country === c.code);
+  const words = (t: string) => t.toLowerCase().split(/\W+/).filter((w) => w.length > 2);
+  const hasMarket = (topic: string) => local.some((e) => words(topic).some((w) => e.indicator.toLowerCase().includes(w)));
   const r = fuelExposure({ units: Number(units), pricePerUnit: Number(price), increasePct: Number(pct) });
   const unit = c.fuelUnit;
 
@@ -73,6 +80,22 @@ export default function LocalPage() {
           <p className="text-xs text-stone-500">Simple arithmetic on your own numbers: {unit}s × price × % change. Canopy has no local pump price, exchange rate or oil-to-pump conversion, and doesn&apos;t invent one.</p>
         </div>
 
+        <div className="space-y-3 rounded-xl border border-stone-200 bg-white p-4">
+          <div className="flex flex-wrap items-center gap-2"><h2 className="font-semibold">{c.name} economy markets</h2><Badge kind="LIVE (devnet)">Canopy Economy · official data</Badge></div>
+          <p className="text-sm text-stone-600">Markets on official {c.name} figures, settled on-chain from the published number. Anyone, anywhere can take part where eligible.</p>
+          {local.length > 0 && <div className="grid gap-3 sm:grid-cols-2">{local.map((e) => <EconomyCard key={e.address.toBase58()} e={e} prices />)}</div>}
+          <ul className="divide-y divide-stone-100 text-sm">
+            {c.opportunities.map((t) => (
+              <li key={t} className="flex items-center justify-between gap-2 py-2">
+                <span>{t}</span>
+                {hasMarket(t) ? <span className="text-xs font-medium text-canopy-700">Market live ↑</span>
+                  : <Link className="text-xs font-medium text-canopy-700 underline" href={requestPath(`${c.name}: ${t} market`, c.code)}>No market yet · request it</Link>}
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-stone-500">A market opens only where the official source and its settlement are verified. Requests are links you share; Canopy stores nothing.</p>
+        </div>
+
         <div className="space-y-3">
           <h2 className="font-semibold">What can protect you in {c.name} today</h2>
           {instruments(c).map((i) => (
@@ -93,6 +116,7 @@ export default function LocalPage() {
           <ul className="mt-2 space-y-1">{c.sources.map((s) => <li key={s.url}><a className="text-canopy-700 underline" href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a></li>)}</ul>
           <p className="mt-2 text-xs text-stone-500">Check your local price here; Canopy doesn&apos;t copy or republish these figures.</p>
         </div>
+        <div className="rounded-xl border border-stone-200 bg-white p-4"><RequestMarket country={c.code} suggestions={c.opportunities.map((t) => `${c.name}: ${t}`)} /></div>
         <div className="rounded-xl border border-stone-200 bg-white p-4 text-sm">
           <h2 className="mb-2 font-semibold">Share with your co-op or family</h2>
           <ShareBar path={`/local?c=${c.code}`} text={`Fuel and currency risk in ${c.name}: what can protect us? Canopy Local (devnet demo)`} />

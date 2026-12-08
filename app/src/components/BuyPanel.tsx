@@ -8,10 +8,10 @@ import { cents, useSidePrices } from "@/components/useCanopy";
 
 /** Quote = simulation of the exact buy transaction against the live pm-AMM. Never a formula. */
 /** `twoSided` shows a YES/NO switch (market page); Protect and Perps sell cover, which is always YES. */
-export function BuyPanel({ m, defaultAmount = 10, onBought, twoSided = false }: { m: CoverMarket; defaultAmount?: number; onBought?: (sig: string) => void; twoSided?: boolean }) {
+export function BuyPanel({ m, defaultAmount = 10, onBought, twoSided = false, condition }: { m: CoverMarket; defaultAmount?: number; onBought?: (sig: string) => void; twoSided?: boolean; condition?: string }) {
   const [side, setSide] = useState<Side>("YES");
   const prices = useSidePrices(twoSided ? m : null);
-  const cond = `${m.feed?.label ?? "the price"} is ${comparatorWord(m.comparator)} ${fmtPrice(m.strike, m.expo)} at expiry`;
+  const cond = condition ?? `${m.feed?.label ?? "the price"} is ${comparatorWord(m.comparator)} ${fmtPrice(m.strike, m.expo)} at expiry`;
   const { connection } = useConnection();
   const { publicKey, signTransaction } = useWallet();
   const [amount, setAmount] = useState(String(defaultAmount));

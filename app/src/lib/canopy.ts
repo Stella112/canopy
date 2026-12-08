@@ -261,7 +261,7 @@ export function ruleText(cm: CoverMarket): string {
 
 // Minimal base58 encoder (for the memcmp filter) to avoid an extra dependency.
 const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
-function bs58encode(buf: Buffer): string {
+export function bs58encode(buf: Buffer): string {
   let n = BigInt("0x" + (buf.toString("hex") || "0"));
   let out = "";
   while (n > 0n) { out = B58[Number(n % 58n)] + out; n /= 58n; }

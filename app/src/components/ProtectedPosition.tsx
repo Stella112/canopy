@@ -20,13 +20,13 @@ const feedForSymbol = (sym: string) => Object.entries(PHOENIX_FOR_FEED).find(([,
 
 /** Protected Perps (T3): position (Phoenix read-only, or user-entered) + recommended Cover (live AMM quote) + Guard alert.
  *  `lockFeed` pins the asset (asset pages); otherwise the user picks it. */
-export function ProtectedPosition({ lockFeed }: { lockFeed?: string }) {
+export function ProtectedPosition({ lockFeed, initialFeed }: { lockFeed?: string; initialFeed?: string }) {
   const { publicKey } = useWallet();
   const live = FEEDS.filter((f) => f.status === "LIVE" && PHOENIX_FOR_FEED[f.key]);
   const [phx, setPhx] = useState<{ positions: PhoenixPosition[]; state: string } | null>(null);
   const [phxErr, setPhxErr] = useState<string | null>(null);
   const [src, setSrc] = useState<Source>({ kind: "manual" });
-  const [feedKey, setFeedKey] = useState(lockFeed ?? live[0].key);
+  const [feedKey, setFeedKey] = useState(lockFeed ?? (live.some((f) => f.key === initialFeed) ? initialFeed! : live[0].key));
   const [side, setSide] = useState<"L" | "S">("L");
   const [size, setSize] = useState("10");
   const [entry, setEntry] = useState("");

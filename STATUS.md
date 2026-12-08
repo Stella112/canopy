@@ -219,3 +219,12 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 
 ## Tue 8 Dec ~10:36 WAT — JUP_API_KEY live
 - Human created a Jupiter **server** key; copied from local .env into Vercel Production via `vercel env add` (value never printed), redeployed. Live `/api/jupiter?category=Crypto` → `keyed: true`, 6 events, not unavailable.
+
+## Tue 8 Dec ~11:00 WAT — Expanded spec: economy resolver (code), Perps destination, Together, Local 8 countries
+- Human approved native inflation/economy markets ("build what is left … exactly as described"). New program `canopy_economy` (programs/canopy_economy, ID `BSCtsTVk19jN3tmsuEuMbUEnZ8ymUYhgBTd6udiQHUFk`): permissionless create (country, indicator, period, official source URL, comparator, threshold, close, deadline), `attest_and_resolve` by the configured attester — the program compares the figure to the stored threshold and CPI-resolves the pm-AMM; `mark_unresolved` after the deadline; no admin override. pm-AMM unmodified. Built on VPS SBPF v3 (e_flags=0x3, 225,064 bytes); rule tests 9/9 (`cargo test -p canopy_economy --lib`). **Not deployed yet**: deployer has 0.20 devnet SOL, deploy needs ~1.2; human is sending devnet SOL.
+- Scripts: `scripts/lib/economy.mjs`, `scripts/admin/economy.mjs` (init | create | attest | list; attest takes the figure + evidence URL you give it, never invents one).
+- App: `/economy/[market]` page (rule, official source, trust assumption, attested figure + evidence), EconomyCard on the board (Economy/Trending) and Local; BuyPanel `condition` prop.
+- `/perps` is now the Perps destination: 5 Phoenix markets (mark, leverage, fee, funding interval), protection status per market, open Canopy market counts, your Phoenix positions → protection; Protected Perps moved to `/perps/protected?feed=`.
+- Together hub (Predict Together, Circles, Protect Together, Share cards, Pools), market requests (`/request`, link-only), Circles with a name + economy markets + up to 6 external events (`/api/jupiter?ids=`).
+- Local: + Argentina, Turkey; UK + Bank of England, Ofgem (all sources HTTP 200, 8 Dec ~11:35 WAT); per-country economy-market list with "request it" where none exists.
+- Evidence (local browser): /perps shows SOL 60.09, BTC 47588, WTIOIL 81.6, GOLD 3781.2, EURUSD 1.08541 Phoenix marks; Circle `?n=AI Builders&x=POLY-770450` renders the Fed event via Jupiter.

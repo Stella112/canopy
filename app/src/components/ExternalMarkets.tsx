@@ -10,14 +10,15 @@ const cents = (p: number | null) => (p === null ? "—" : p < 0.01 ? "<1¢" : `$
 const usd = (n: number | null) => (n === null ? "—" : n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${(n / 1e3).toFixed(0)}K` : `$${n.toFixed(0)}`);
 
 /** External prediction markets, read-only, via Jupiter (Polymarket). Never merged with Canopy's own markets or volume. */
-export function ExternalMarkets({ category, onCount }: { category: string; onCount?: (n: number) => void }) {
+export function ExternalMarkets({ category, ids, onCount, pick }: { category?: string; ids?: string[]; onCount?: (n: number) => void; pick?: { selected: string[]; toggle: (id: string) => void } }) {
+  const q = ids?.length ? `ids=${ids.map(encodeURIComponent).join(",")}` : `category=${encodeURIComponent(category ?? "Trending")}`;
   const [data, setData] = useState<Resp | null>(null);
   const [country, setCountry] = useState<string | null>(null);
   useEffect(() => {
     setData(null);
-    fetch(`/api/jupiter?category=${encodeURIComponent(category)}`).then((r) => r.json()).then((d: Resp) => { setData(d); onCount?.(d.events.length); })
+    fetch(`/api/jupiter?${q}`).then((r) => r.json()).then((d: Resp) => { setData(d); onCount?.(d.events.length); })
       .catch(() => { setData({ events: [], unavailable: true, note: "network error" }); onCount?.(0); });
-  }, [category, onCount]);
+  }, [q, onCount]);
   useEffect(() => { fetch("/api/geo").then((r) => r.json()).then((g) => setCountry(g.country)).catch(() => {}); }, []);
   const linkBlocked = country ? JUP_LINK_BLOCKED[country] : undefined;
 
@@ -39,6 +40,11 @@ export function ExternalMarkets({ category, onCount }: { category: string; onCou
               <span className="text-stone-500">via Jupiter · {e.provider === "polymarket" ? "Polymarket" : e.provider}</span>
             </div>
             <h3 className="mt-2 font-semibold leading-snug">{e.title}</h3>
+            {pick && (
+              <label className="mt-1 flex items-center gap-2 text-xs text-stone-600">
+                <input type="checkbox" checked={pick.selected.includes(e.eventId)} onChange={() => pick.toggle(e.eventId)} /> Add to my Circle
+              </label>
+            )}
             <ul className="mt-2 space-y-1">
               {e.outcomes.map((o) => (
                 <li key={o.marketId} className="flex items-center justify-between gap-2">

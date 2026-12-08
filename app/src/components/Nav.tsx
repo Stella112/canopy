@@ -20,7 +20,8 @@ const GROUPS: Group[] = [
     { href: "/asset/btc", label: "Bitcoin", desc: "Strike ladder, Phoenix BTC, protect a position" },
   ] },
   { label: "Perps", tab: "/perps", icon: "M3 17l6-6 4 4 8-8m0 0h-5m5 0v5", match: ["/perps", "/lock", "/guard"], items: [
-    { href: "/perps", label: "Protected Perps", desc: "Your perp, its cover and alerts on one screen" },
+    { href: "/perps", label: "Perp markets", desc: "Phoenix markets with their predictions, hedge and protection" },
+    { href: "/perps/protected", label: "Protected Perps", desc: "Your perp, its cover and alerts on one screen" },
     { href: "/lock", label: "Lock", desc: "Size a hedge, view Phoenix markets" },
     { href: "/guard", label: "Guard", desc: "Telegram alerts near liquidation or expiry" },
   ] },
@@ -29,9 +30,10 @@ const GROUPS: Group[] = [
     { href: "/find", label: "Find protection", desc: "Say what worries you, see what fits" },
     { href: "/local", label: "Canopy Local", desc: "Fuel and currency risk in your country" },
   ] },
-  { label: "Together", tab: "/pools", icon: "M8 11a3 3 0 100-6 3 3 0 000 6zm8 0a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5m0-5c1-.6 2-.9 3-.9 3 0 5 2 5 5", match: ["/pools", "/pool", "/circle"], items: [
-    { href: "/pools", label: "Pools", desc: "Fund one vault together, vote to buy cover" },
-    { href: "/circle", label: "Circles", desc: "Share a watchlist and pool by link" },
+  { label: "Together", tab: "/pools", icon: "M8 11a3 3 0 100-6 3 3 0 000 6zm8 0a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5m0-5c1-.6 2-.9 3-.9 3 0 5 2 5 5", match: ["/pools", "/pool", "/circle", "/request"], items: [
+    { href: "/pools", label: "Together", desc: "Predict together, Circles, Pools, share cards" },
+    { href: "/circle", label: "Circles", desc: "Interest groups with a shared watchlist" },
+    { href: "/request", label: "Request a market", desc: "Suggest a market and share the request" },
   ] },
   { label: "Portfolio", tab: "/portfolio", icon: "M4 7h16v12H4zM8 7V5h8v2", match: ["/portfolio", "/card"], href: "/portfolio" },
 ];

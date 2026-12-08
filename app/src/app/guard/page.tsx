@@ -52,7 +52,7 @@ export default function GuardPage() {
             <input inputMode="decimal" value={liq} onChange={(e) => setLiq(e.target.value)} placeholder="e.g. 52.5" className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 tabular-nums" />
           </label>
           <GuardLink feed={feed.key} side={side} liq={liqNum} price={price} />
-          <p className="text-xs text-stone-500">Have a perp on Phoenix? <Link className="underline" href="/perps">Protected Perps</Link> reads it by wallet address and fills this in.</p>
+          <p className="text-xs text-stone-500">Have a perp on Phoenix? <Link className="underline" href="/perps/protected">Protected Perps</Link> reads it by wallet address and fills this in.</p>
         </div>
 
         <div className="space-y-3 rounded-xl border border-stone-200 bg-white p-4">

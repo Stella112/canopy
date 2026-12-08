@@ -13,7 +13,7 @@ const STEPS = [
 const WAYS = [
   { title: "Protect yourself", body: "Cover for one price, or a Smart Cover ladder that pays more the further the price moves.", href: "/protect", cta: "Protect a position" },
   { title: "Protect together", body: "A family or co-op funds one non-custodial vault, votes to buy cover, and shares the payout. Invite by link.", href: "/pools", cta: "Start a pool" },
-  { title: "Protect a trade", body: "Enter your perp position, see its payoff with and without cover, and get Telegram alerts near liquidation.", href: "/perps", cta: "Protected Perps" },
+  { title: "Protect a trade", body: "Enter your perp position, see its payoff with and without cover, and get Telegram alerts near liquidation.", href: "/perps/protected", cta: "Protected Perps" },
 ];
 
 export default function Home() {

@@ -1,59 +1,238 @@
 {
-  "_source": "Official-source URLs each returned HTTP 200 (or a 307 redirect) on 8 Dec 2026 ~10:20 WAT (curl, docs/FACTS.md L1). Phoenix flag from app/src/lib/geo.ts (Phoenix Terms §2.2, docs/spikes/S3.md §4). Jupiter flag from FACTS P7. No prices, rates or coefficients are stored here: the user types their own.",
+  "_source": "Official-source URLs each returned HTTP 200 (or a 307 redirect) on 8 Dec 2026 ~10:20 WAT (AR/TR/BoE/Ofgem ~11:35 WAT) (curl, docs/FACTS.md L1). Phoenix flag from app/src/lib/geo.ts (Phoenix Terms §2.2, docs/spikes/S3.md §4). Jupiter flag from FACTS P7. No prices, rates or coefficients are stored here: the user types their own.",
   "countries": [
     {
-      "code": "NG", "name": "Nigeria", "currency": "NGN", "fuelUnit": "litre",
-      "risks": ["Diesel and petrol costs", "Naira moves against the dollar", "Inflation"],
-      "sources": [
-        { "label": "National Bureau of Statistics (inflation, fuel price watch)", "url": "https://nigerianstat.gov.ng/" },
-        { "label": "NMDPRA (downstream petroleum regulator)", "url": "https://www.nmdpra.gov.ng/" },
-        { "label": "Central Bank of Nigeria (exchange rates)", "url": "https://www.cbn.gov.ng/" }
+      "code": "NG",
+      "name": "Nigeria",
+      "currency": "NGN",
+      "fuelUnit": "litre",
+      "risks": [
+        "Diesel and petrol costs",
+        "Naira moves against the dollar",
+        "Inflation"
       ],
-      "phoenixAllowed": true, "jupiterLinkAllowed": true
+      "sources": [
+        {
+          "label": "National Bureau of Statistics (inflation, fuel price watch)",
+          "url": "https://nigerianstat.gov.ng/"
+        },
+        {
+          "label": "NMDPRA (downstream petroleum regulator)",
+          "url": "https://www.nmdpra.gov.ng/"
+        },
+        {
+          "label": "Central Bank of Nigeria (exchange rates)",
+          "url": "https://www.cbn.gov.ng/"
+        }
+      ],
+      "phoenixAllowed": true,
+      "jupiterLinkAllowed": true,
+      "opportunities": [
+        "Inflation",
+        "Petrol price",
+        "Diesel price",
+        "Exchange rate"
+      ]
     },
     {
-      "code": "GH", "name": "Ghana", "currency": "GHS", "fuelUnit": "litre",
-      "risks": ["Fuel costs", "Cedi moves against the dollar", "Gold-linked income"],
-      "sources": [
-        { "label": "Ghana Statistical Service (inflation)", "url": "https://statsghana.gov.gh/" },
-        { "label": "Bank of Ghana (exchange rates)", "url": "https://www.bog.gov.gh/" }
+      "code": "GH",
+      "name": "Ghana",
+      "currency": "GHS",
+      "fuelUnit": "litre",
+      "risks": [
+        "Fuel costs",
+        "Cedi moves against the dollar",
+        "Gold-linked income"
       ],
-      "phoenixAllowed": true, "jupiterLinkAllowed": true
+      "sources": [
+        {
+          "label": "Ghana Statistical Service (inflation)",
+          "url": "https://statsghana.gov.gh/"
+        },
+        {
+          "label": "Bank of Ghana (exchange rates)",
+          "url": "https://www.bog.gov.gh/"
+        }
+      ],
+      "phoenixAllowed": true,
+      "jupiterLinkAllowed": true,
+      "opportunities": [
+        "Inflation",
+        "Fuel price",
+        "Cedi exchange rate"
+      ]
     },
     {
-      "code": "KE", "name": "Kenya", "currency": "KES", "fuelUnit": "litre",
-      "risks": ["Fuel costs", "Shilling moves against the dollar", "Inflation"],
-      "sources": [
-        { "label": "Kenya National Bureau of Statistics (inflation)", "url": "https://www.knbs.or.ke/" },
-        { "label": "Central Bank of Kenya (exchange rates)", "url": "https://www.centralbank.go.ke/" }
+      "code": "KE",
+      "name": "Kenya",
+      "currency": "KES",
+      "fuelUnit": "litre",
+      "risks": [
+        "Fuel costs",
+        "Shilling moves against the dollar",
+        "Inflation"
       ],
-      "phoenixAllowed": true, "jupiterLinkAllowed": true
+      "sources": [
+        {
+          "label": "Kenya National Bureau of Statistics (inflation)",
+          "url": "https://www.knbs.or.ke/"
+        },
+        {
+          "label": "Central Bank of Kenya (exchange rates)",
+          "url": "https://www.centralbank.go.ke/"
+        }
+      ],
+      "phoenixAllowed": true,
+      "jupiterLinkAllowed": true,
+      "opportunities": [
+        "Monthly regulated fuel prices",
+        "Inflation"
+      ]
     },
     {
-      "code": "GB", "name": "United Kingdom", "currency": "GBP", "fuelUnit": "litre",
-      "risks": ["Fuel costs", "Pound moves against the euro and dollar", "Inflation"],
-      "sources": [
-        { "label": "Office for National Statistics (inflation)", "url": "https://www.ons.gov.uk/" },
-        { "label": "GOV.UK weekly road fuel prices", "url": "https://www.gov.uk/government/statistics/weekly-road-fuel-prices" }
+      "code": "GB",
+      "name": "United Kingdom",
+      "currency": "GBP",
+      "fuelUnit": "litre",
+      "risks": [
+        "Fuel costs",
+        "Pound moves against the euro and dollar",
+        "Inflation"
       ],
-      "phoenixAllowed": false, "jupiterLinkAllowed": true
+      "sources": [
+        {
+          "label": "Office for National Statistics (inflation)",
+          "url": "https://www.ons.gov.uk/"
+        },
+        {
+          "label": "GOV.UK weekly road fuel prices",
+          "url": "https://www.gov.uk/government/statistics/weekly-road-fuel-prices"
+        },
+        {
+          "label": "Bank of England (Bank Rate)",
+          "url": "https://www.bankofengland.co.uk/"
+        },
+        {
+          "label": "Ofgem (energy price cap)",
+          "url": "https://www.ofgem.gov.uk/"
+        }
+      ],
+      "phoenixAllowed": false,
+      "jupiterLinkAllowed": true,
+      "opportunities": [
+        "Interest rates",
+        "Inflation",
+        "Energy costs"
+      ]
     },
     {
-      "code": "NL", "name": "Netherlands", "currency": "EUR", "fuelUnit": "litre",
-      "risks": ["Fuel costs", "Euro moves against the dollar", "Energy bills"],
-      "sources": [
-        { "label": "CBS Statistics Netherlands (inflation, fuel prices)", "url": "https://www.cbs.nl/" }
+      "code": "NL",
+      "name": "Netherlands",
+      "currency": "EUR",
+      "fuelUnit": "litre",
+      "risks": [
+        "Fuel costs",
+        "Euro moves against the dollar",
+        "Energy bills"
       ],
-      "phoenixAllowed": true, "jupiterLinkAllowed": true
+      "sources": [
+        {
+          "label": "CBS Statistics Netherlands (inflation, fuel prices)",
+          "url": "https://www.cbs.nl/"
+        }
+      ],
+      "phoenixAllowed": true,
+      "jupiterLinkAllowed": true,
+      "opportunities": [
+        "Inflation",
+        "Petrol price",
+        "Household energy"
+      ]
     },
     {
-      "code": "US", "name": "United States", "currency": "USD", "fuelUnit": "gallon",
-      "risks": ["Gasoline and diesel costs", "Inflation", "Interest rates"],
-      "sources": [
-        { "label": "EIA gasoline and diesel fuel update", "url": "https://www.eia.gov/petroleum/gasdiesel/" },
-        { "label": "Federal Reserve (interest rates)", "url": "https://www.federalreserve.gov/" }
+      "code": "US",
+      "name": "United States",
+      "currency": "USD",
+      "fuelUnit": "gallon",
+      "risks": [
+        "Gasoline and diesel costs",
+        "Inflation",
+        "Interest rates"
       ],
-      "phoenixAllowed": false, "jupiterLinkAllowed": false
+      "sources": [
+        {
+          "label": "EIA gasoline and diesel fuel update",
+          "url": "https://www.eia.gov/petroleum/gasdiesel/"
+        },
+        {
+          "label": "Federal Reserve (interest rates)",
+          "url": "https://www.federalreserve.gov/"
+        }
+      ],
+      "phoenixAllowed": false,
+      "jupiterLinkAllowed": false,
+      "opportunities": [
+        "CPI",
+        "Federal Reserve rates",
+        "Gasoline price"
+      ]
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "currency": "ARS",
+      "fuelUnit": "litre",
+      "risks": [
+        "Monthly inflation",
+        "Peso moves against the dollar"
+      ],
+      "sources": [
+        {
+          "label": "INDEC (national statistics, inflation)",
+          "url": "https://www.indec.gob.ar/"
+        },
+        {
+          "label": "Banco Central de la República Argentina (exchange rates)",
+          "url": "https://www.bcra.gob.ar/"
+        }
+      ],
+      "phoenixAllowed": true,
+      "jupiterLinkAllowed": true,
+      "opportunities": [
+        "Monthly inflation",
+        "Currency movements"
+      ]
+    },
+    {
+      "code": "TR",
+      "name": "Turkey",
+      "currency": "TRY",
+      "fuelUnit": "litre",
+      "risks": [
+        "Inflation",
+        "Lira depreciation",
+        "Fuel costs"
+      ],
+      "sources": [
+        {
+          "label": "TurkStat (inflation)",
+          "url": "https://data.tuik.gov.tr/"
+        },
+        {
+          "label": "Central Bank of the Republic of Türkiye (exchange rates)",
+          "url": "https://www.tcmb.gov.tr/"
+        },
+        {
+          "label": "EPDK (energy market regulator)",
+          "url": "https://www.epdk.gov.tr/"
+        }
+      ],
+      "phoenixAllowed": true,
+      "jupiterLinkAllowed": true,
+      "opportunities": [
+        "Inflation",
+        "Currency depreciation"
+      ]
     }
   ]
 }

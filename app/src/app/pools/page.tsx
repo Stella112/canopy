@@ -10,6 +10,8 @@ import { useSendTx } from "@/components/useSendTx";
 import { createPoolTx } from "@/lib/pool";
 import { PoolCard } from "@/components/PoolCard";
 import { usePools } from "@/components/usePools";
+import Link from "next/link";
+import { RequestMarket } from "@/components/RequestMarket";
 
 export default function PoolsPage() {
   const router = useRouter();
@@ -34,8 +36,26 @@ export default function PoolsPage() {
       <section className="space-y-5 md:col-span-3">
         <div>
           <div className="flex items-center gap-2"><h1 className="text-2xl font-semibold">Together</h1><Badge kind="LIVE (devnet)" /></div>
-          <p className="mt-1 text-stone-600">
-            Protect together. A family, co-op or community funds one vault; members vote with their share to buy cover;
+          <p className="mt-1 text-stone-600">Predict and protect with friends, families and communities — whether you follow AI, music, gold or fuel prices.</p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {[
+            { t: "Predict Together", b: "Share any market by WhatsApp, Telegram, X or link. Friends open the exact market and take their own YES or NO.", href: "/explore", cta: "Pick a market" },
+            { t: "Circles", b: "Interest groups with a shared watchlist: Canopy markets, economy markets and events elsewhere. One link, no sign-up.", href: "/circle", cta: "Start a Circle" },
+            { t: "Protect Together", b: "Share a protection plan as a link to its market. Friends size their own cover; your position stays private.", href: "/perps/protected", cta: "Make a plan" },
+            { t: "Share cards", b: "A card of your position or its result, read from the chain, ready to post.", href: "/portfolio", cta: "From your portfolio" },
+          ].map((x) => (
+            <Link key={x.t} href={x.href} className="group rounded-xl border border-stone-200 bg-white p-4 text-sm transition hover:border-canopy-600/40">
+              <p className="font-semibold">{x.t}</p><p className="mt-1 text-stone-600">{x.b}</p>
+              <p className="mt-2 font-medium text-canopy-700 group-hover:underline">{x.cta} →</p>
+            </Link>
+          ))}
+        </div>
+        <div className="rounded-xl border border-stone-200 bg-white p-4"><RequestMarket /></div>
+        <div>
+          <h2 className="text-lg font-semibold">Pools · protect together</h2>
+          <p className="mt-1 text-sm text-stone-600">
+            A family, co-op or community funds one vault; members vote with their share to buy cover;
             payouts return to the vault and everyone withdraws their share. The vault is a program address — no one, not even
             the creator, can move member funds outside these rules.
           </p>
