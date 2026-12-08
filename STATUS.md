@@ -168,3 +168,8 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 4. **Share cards** — `/card/<market>/<wallet>` page + preview image, built only from on-chain balances and market state (`lib/card.ts`). Verified locally: wallet 8dGB…enE4 on Fw72HY4g… shows "Pays 38.91 test-USDC if YES".
 - Not built (forbidden by CLAUDE.md §3.4): social feed, public profiles/performance, followers. Not built: copy-a-plan links, Circle activity.
 - Limit: premium is not on the card (not stored on-chain); after claiming, the position reads as zero.
+
+## Tue 8 Dec 2026 — UI: nav, home, copy fix
+- **Nav**: 9 links → 5 (Protect ▾, Markets, Groups ▾, Trade ▾, Portfolio); click-open dropdowns with one-line descriptions; mobile menu button (all pages reachable on a 375 px screen). Verified locally desktop + mobile.
+- **Home**: hero with live Pyth prices (SOL, BTC, gold, EUR read from devnet), one primary CTA + demo wallet; live "Open markets" (deduplicated, soonest first); "How cover works" in 3 steps; "Three ways to use Canopy" replaces the module grid; honesty summary kept in text.
+- **Copy fix**: market share text said "Take a side" but only YES can be bought; now "Cover pays $1 per token if YES".

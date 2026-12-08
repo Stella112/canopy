@@ -4,7 +4,7 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import { DEMO_WALLET_NAME } from "@/lib/demoWallet";
 
 /** One click: select the in-browser demo wallet, then fund it from the faucet (test-USDC + a little devnet SOL). */
-export function DemoWalletButton({ className = "", label = "Try instantly with a demo wallet" }: { className?: string; label?: string }) {
+export function DemoWalletButton({ className = "", label = "Try instantly with a demo wallet", dark = false }: { className?: string; label?: string; dark?: boolean }) {
   const { wallet, publicKey, select, connected } = useWallet();
   const [msg, setMsg] = useState<string | null>(null);
   const asked = useRef(false);
@@ -28,7 +28,7 @@ export function DemoWalletButton({ className = "", label = "Try instantly with a
           {label}
         </button>
       )}
-      {msg && <p className="mt-1 text-xs text-stone-600" aria-live="polite">{msg}</p>}
+      {msg && <p className={`mt-1 text-xs ${dark ? "text-canopy-100" : "text-stone-600"}`} aria-live="polite">{msg}</p>}
     </div>
   );
 }
