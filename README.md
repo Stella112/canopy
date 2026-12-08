@@ -1,14 +1,39 @@
-# 🌳 Canopy — predict the world, protect what matters
+# 🌳 Canopy: predict the world, protect what matters
 
-**Live demo (devnet):** https://canopy-six-ochre.vercel.app · **Code:** https://github.com/Stella112/canopy
+**Prediction markets that work like protection, on Solana.** Pick the price or event that would hurt you. If it happens, your position pays out.
 
-Canopy is a prediction-market platform on Solana with **integrated perpetual risk management**, **native economic markets**
-(Canopy Economy, settled from official statistics), **social protection** (Circles, Pools, Opinions) and **developer
-infrastructure** (a TypeScript SDK and an MCP server for AI agents). Native markets run on the original, unmodified pm-AMM.
+**[▶ Live demo (devnet)](https://canopy-six-ochre.vercel.app)** · [Try it in 60 seconds](#try-it-in-60-seconds) · [Screenshots](#screenshots) · [Proof on-chain](#proof-it-works-devnet-transactions) · [Architecture](#architecture) · [Limits](docs/LIMITATIONS.md)
+
+![Canopy landing page](docs/screenshots/landing.jpg)
+
+A Lagos transport operator worried about diesel, a family worried about inflation, a trader worried about a liquidation: Canopy turns each of those risks into a market you can understand and buy. Native markets run on the open-source **pm-AMM** (unmodified) and **settle on-chain from evidence**: **Pyth** prices for assets and attested **official statistics** for the economy. Around that core: **Smart Cover** ladders, **Protected Perps** (Phoenix), **Pools** that buy cover together, **Canopy Shield** post-quantum settlement receipts, and an **SDK + MCP server** for AI agents.
 
 > Canopy Cover is a conditional payout market. It is not insurance and not financial advice.
 > Payouts depend on the price at expiry and do not prevent liquidation before expiry.
 > **Devnet demo. Test funds only.** Seeded prices are market prices from Canopy's own demo liquidity, not reliable probabilities.
+
+## Try it in 60 seconds
+
+No wallet extension needed.
+
+1. Open **https://canopy-six-ochre.vercel.app** and press **Launch app**.
+2. Press **Try demo**. Canopy creates a browser wallet on devnet and funds it with test-USDC and devnet SOL.
+3. Open any market on **Explore**, enter an amount and buy **YES** or **NO**. The quote you see is a simulation of the exact pm-AMM transaction, so it is what you receive; the transaction link opens in Solana Explorer.
+4. Go to **Portfolio** to sell early or claim after settlement. Try **Protect** to price cover for your own exposure, and **Shield** to verify (and tamper with) a signed settlement receipt.
+
+Want a real wallet? Use Phantom or Solflare set to **Devnet**.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Explore](docs/screenshots/explore.jpg) **Explore**: native markets with live Pyth prices, plus read-only Polymarket markets via Jupiter. | ![Market](docs/screenshots/market.jpg) **Market**: live AMM quote, sell early, opinions, market health and on-chain activity. |
+| ![Canopy Economy](docs/screenshots/economy.jpg) **Canopy Economy**: UK CPI market settled by the program from the ONS figure (3.6% → YES). | ![Protect](docs/screenshots/protect.jpg) **Protect**: tell Canopy what hurts; it finds the market and prices the cover. |
+| ![Protected Perps](docs/screenshots/protected.jpg) **Protected Perps**: a Phoenix position, the cover that offsets it, and the payoff with and without. | ![Guard](docs/screenshots/guard.jpg) **Guard**: Telegram alerts near liquidation and before expiry or settlement. |
+| ![Pools](docs/screenshots/pools.jpg) **Together**: Circles, market requests and non-custodial Pools. | ![Canopy Local](docs/screenshots/local.jpg) **Canopy Local**: local risks, official sources and a cost calculator for 8 countries. |
+| ![Canopy Shield](docs/screenshots/shield.jpg) **Canopy Shield**: ML-DSA-65 (FIPS 204) settlement receipts, verified in the browser. | ![Connect your AI](docs/screenshots/connect.jpg) **Connect your AI**: SDK + MCP server with 16 read-only tools. |
+
+<p align="center"><img src="docs/screenshots/mobile.jpg" alt="Canopy on mobile" width="260"><br><em>Mobile-first: bottom navigation, same live data.</em></p>
 
 ## Why it stands out
 
