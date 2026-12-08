@@ -244,3 +244,14 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - **Claim NOT done:** the browser pane's storage was reset when the app session restarted, so the demo-wallet key for 5NzJ is gone (it was never saved anywhere else, by design). Its 19.36 YES can't be claimed. The pm-AMM claim path itself has been proven on earlier Pyth markets.
 - UI: question wording now uses month names and units ("October 2026", "3.5%").
 - Next: decide whether to run a second short demo market (create → buy → attest → claim). Update the docs (README, LIMITATIONS, SUBMISSION). Gold regression at ~18:05 WAT.
+
+## Tue 8 Dec ~13:45 WAT — Official-data market: full cycle incl. claim
+- Human approved a second short demo market so the claim step is shown ("Yes, create it").
+- "DEMO 2" pm `5QqEWkyN…`:
+  - Create, then seed 100 test-USDC.
+  - The browser demo wallet 2JQ3…2qEK buys YES: 9 test-USDC → 17.433768 YES, tx `4Zizb4ni…`.
+  - Close, then attest the ONS 3.6%. The program resolves YES, tx `5SmSmn4z…`.
+  - The browser shows "Claim 17.43 test-USDC". Claimed, tx `4r7LNdAr…`, test-USDC 91 → 108.433768.
+  - Every transaction verified with getTransaction (err null). FACTS E7.
+- The new demo wallet got 0.05 devnet SOL from the faucet wallet. The first quote failed with InvalidAccountForFee because the wallet had 0 SOL. The UI "Get test-USDC" button doesn't add SOL; the nav "demo wallet" button does.
+- Next: README, LIMITATIONS and SUBMISSION updates for Economy, Perps, Together and Local, plus the claim corrections. Gold regression at ~18:05 WAT.
