@@ -51,22 +51,34 @@ export async function walletHistory(conn: Connection, owner: PublicKey, markets:
   const usdcMint = CFG.collateralMint ?? "";
   const me = owner.toBase58();
   const found: (HistoryItem | null)[] = new Array(sigs.length).fill(null);
+  // Classified transactions never change, so cache them per wallet in this browser (key: signature).
+  const ck = `canopy-hist-v1-${me}`;
+  type Cached = { kind: HistoryItem["kind"]; market?: string; usdc: string; tokens: string } | null;
+  let cache: Record<string, Cached> = {};
+  try { cache = JSON.parse((typeof localStorage !== "undefined" && localStorage.getItem(ck)) || "{}"); } catch { cache = {}; }
+  const byAddr = new Map(markets.map((m) => [m.address.toBase58(), m]));
+  const save = () => { try { localStorage.setItem(ck, JSON.stringify(cache)); } catch { /* storage full or unavailable */ } };
   const emit = () => onProgress?.(found.filter((x): x is HistoryItem => !!x));
-  // Single-transaction requests, 3 at a time: the public devnet RPC throttles batched getParsedTransactions.
+  // Single-transaction requests, 2 at a time: the public devnet RPC throttles batched getParsedTransactions.
   let next = 0;
   const worker = async () => {
     while (next < sigs.length) {
       const k = next++;
       const s = sigs[k];
-      let tx: ParsedTransactionWithMeta | null = null;
-      for (let attempt = 0; attempt < 3 && !tx; attempt++) {
-        try { tx = await conn.getParsedTransaction(s.signature, { maxSupportedTransactionVersion: 0, commitment: "confirmed" }); }
-        catch { await new Promise((r) => setTimeout(r, 800 * (attempt + 1))); }
+      if (s.signature in cache) {
+        const c = cache[s.signature];
+        if (c) found[k] = { sig: s.signature, time: s.blockTime ?? null, kind: c.kind, market: c.market ? byAddr.get(c.market) : undefined, usdc: BigInt(c.usdc), tokens: BigInt(c.tokens) };
+        emit(); continue;
       }
-      if (!tx) continue;
+      let tx: ParsedTransactionWithMeta | null = null;
+      for (let attempt = 0; attempt < 5 && !tx; attempt++) {
+        try { tx = await conn.getParsedTransaction(s.signature, { maxSupportedTransactionVersion: 0, commitment: "confirmed" }); } catch { /* throttled */ }
+        if (!tx) await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
+      }
+      if (!tx) continue; // not cached: retried on the next load
       const progs = tx.transaction.message.instructions.map((x) => x.programId.toBase58());
       const pm = progs.includes(PM.toBase58()), pool = progs.includes(POOL_PROGRAM.toBase58());
-      if (!pm && !pool) continue;
+      if (!pm && !pool) { cache[s.signature] = null; save(); continue; }
       const d = deltas(tx, me);
       const usdc = d.get(usdcMint) ?? 0n;
       let leg: Leg | undefined; let tokens = 0n;
@@ -76,9 +88,11 @@ export async function walletHistory(conn: Connection, owner: PublicKey, markets:
       else if (leg && tokens > 0n && usdc < 0n) kind = leg.side === "YES" ? "Buy YES" : "Buy NO";
       else if (usdc > 0n && leg) kind = "Claim";
       found[k] = { sig: s.signature, time: s.blockTime ?? null, kind, market: leg?.market, usdc, tokens };
+      // Don't cache a pm-AMM tx whose market isn't in the list yet (e.g. created after the list loaded).
+      if (!(pm && !leg)) { cache[s.signature] = { kind, market: leg?.market.address.toBase58(), usdc: usdc.toString(), tokens: tokens.toString() }; save(); }
       emit();
     }
   };
-  await Promise.all([worker(), worker(), worker()]);
+  await Promise.all([worker(), worker()]);
   return found.filter((x): x is HistoryItem => !!x);
 }
