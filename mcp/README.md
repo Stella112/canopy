@@ -2,7 +2,7 @@
 
 An MCP server that lets Claude, or any MCP-compatible agent, read Canopy: native and external prediction markets, country economic markets, exposure maths, protection quotes, perp analysis, portfolios and settlement evidence. It is built on the [Canopy SDK](../sdk/README.md), so it runs the same code as the app.
 
-- **Status:** built and tested locally over stdio with the official MCP client. The real run is in `demo-output.txt` (15 tools listed, 16 calls, 0 errors). Not published to npm.
+- **Status:** built and tested locally over stdio with the official MCP client. The real run is in `demo-output.txt` (16 tools listed, 18 calls, 0 errors). Not published to npm.
 - **Read-only:** no tool signs or sends a transaction, holds a private key, or trades. Buying and claiming happen in the Canopy app with the user's own wallet.
 - **Network:** Solana devnet, test-USDC, seeded demo liquidity. External markets (Jupiter/Polymarket) and Phoenix data are read-only and never presented as Canopy markets.
 
@@ -22,6 +22,7 @@ An MCP server that lets Claude, or any MCP-compatible agent, read Canopy: native
 | `phoenix_markets` | Phoenix perp market data (mainnet, read-only) |
 | `portfolio` | A wallet's Canopy positions and claimable flags |
 | `market_opinions` | Free community YES/NO opinions (sentiment, not price or volume) |
+| `verify_settlement_receipt` | Canopy Shield: verify an ML-DSA-65 signed settlement receipt (by market or pasted JSON) against the trusted key |
 | `verify_settlement` | Economy: re-apply the rule and recompute the evidence hash. Price: Pyth price and publish time at settlement |
 
 ## Run

@@ -10,6 +10,7 @@ const TOOLS = [
   ["smart_cover", "A ladder of strikes, each quoted"],
   ["analyze_perp", "Distance to liquidation and payoff with cover"],
   ["market_health", "Liquidity, trades, volume and price impact"],
+  ["verify_settlement_receipt", "Check a post-quantum signed settlement receipt"],
   ["verify_settlement", "Re-check how a market was settled"],
 ];
 
@@ -35,7 +36,7 @@ export default function Connect() {
           same live devnet data as this app.
         </p>
         <div className="mt-6 flex flex-wrap gap-2 text-xs">
-          <span className="rounded-full border border-stone-300 px-3 py-1 text-stone-600">15 read-only tools</span>
+          <span className="rounded-full border border-stone-300 px-3 py-1 text-stone-600">16 read-only tools</span>
           <span className="rounded-full border border-stone-300 px-3 py-1 text-stone-600">No keys, no signing, no trading</span>
           <span className="rounded-full border border-stone-300 px-3 py-1 text-stone-600">Runs on your machine (stdio)</span>
         </div>
@@ -74,7 +75,7 @@ export default function Connect() {
       <section className="border-t border-stone-200 pt-8 text-sm text-stone-500">
         <h2 className="text-lg font-semibold text-ivory">What has been tested</h2>
         <p className="mt-2 max-w-3xl">
-          The server is tested end to end with the official MCP TypeScript client over stdio: 15 tools listed, 16 calls against devnet and the
+          The server is tested end to end with the official MCP TypeScript client over stdio: 16 tools listed, 18 calls against devnet and the
           live API, 0 errors (<span className="font-mono">mcp/demo-output.txt</span>). The Claude Code and Claude Desktop settings above follow those
           clients&apos; official MCP documentation. Other clients are not listed because we have not tested them. Not published to npm; not hosted.
         </p>

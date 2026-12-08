@@ -273,3 +273,9 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - Evidence: sell YES `MSpYGmug…` (quote 5.02 = received 5.02), sell NO `44uwiJqU…` (4.95 = 4.95); docs/spikes/regression/sell_proof.json; MCP 16 calls 0 errors; JS 12/12; next build OK.
 - Not done (cut for the 15:30 feature freeze): Signals, Creator Studio, referrals, recurring series, private-company discovery. Realized P&L per sale not shown.
 - Next: commit, push, verify Vercel, live sell check; gold settlement ~18:05 WAT.
+
+## 2026-12-08 ~15:10 WAT — Redesign + Canopy Shield
+- Redesign merged (dbb068e): dark Canopy identity, sidebar/bottom nav, wordmark, landing, Connect your AI. No logic or contract changes.
+- Canopy Shield (0e02c82): ML-DSA-65 signed settlement receipts, /shield verifier with tamper demo, SDK verifyReceipt, MCP verify_settlement_receipt. Evidence in docs/spikes/regression/REGRESSION.md.
+- Not built: on-chain anchoring of receipt hashes, signed protection plans, PQ pool auth.
+- Next: live check, gold settlement ~18:05 WAT, video + submission by 19:00.

@@ -43,3 +43,12 @@ Pending: gold markets settle 17:00 UTC (18:00 WAT); the ladder positions above a
 
 Proof file: `sell_proof.json`.
 | Live site (4c5b72b) sell NO 10% | quote 1.02 → sold 1.02, NO 19.37 → 17.45, tx `Yq5K4mzc…`; health card live on SOL market |
+
+## Added 8 Dec ~15:10 WAT — redesign + Canopy Shield
+| Check | Result |
+|---|---|
+| Redesign (dark theme, sidebar, landing, /connect) | desktop 1280 + mobile 375 screenshots of home, market (buy/sell/opinions), perps, protect, pools, local, connect; `next build` OK; no logic changes |
+| Shield signing | 3 receipts from settled devnet markets: GKcej… YES 3.6% (`TpBeXQxm…`), 5QqEWkyN… YES 3.6% (`5SmSmn4z…`), 9Ba5j9jh… NO 59.880001 (`57qGg8qH…`); verify=true on creation |
+| Shield tests `tests/shield.test.mjs` | 7 pass: receipts verify; changed figure, flipped outcome, changed tx, flipped signature byte, unknown key, wrong network all rejected. Full JS suite 19/19 |
+| /shield page (local) | 3 × Verified; "Tamper: change the figure" → Verification failed (signature check ✕) |
+| MCP | 16 tools, 18 calls, 0 isError; `verify_settlement_receipt` by market → ok true; tampered JSON (3.4%) → ok false |

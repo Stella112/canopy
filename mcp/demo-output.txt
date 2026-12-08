@@ -1,4 +1,4 @@
-tools/list → 15 tools: search_markets, list_native_markets, get_market, quote_market, economy_markets, country_profile, exposure_calculator, quote_protection, smart_cover, analyze_perp, phoenix_markets, portfolio, verify_settlement, market_opinions, market_health
+tools/list → 16 tools: search_markets, list_native_markets, get_market, quote_market, economy_markets, country_profile, exposure_calculator, quote_protection, smart_cover, analyze_perp, phoenix_markets, portfolio, verify_settlement, market_opinions, market_health, verify_settlement_receipt
 
 ### tools/call economy_markets {"country":"GB"}
 [
@@ -119,15 +119,15 @@ tools/list → 15 tools: search_markets, list_native_markets, get_market, quote_
 {
   "side": "YES",
   "pay": 10,
-  "tokensOut": 22.988421,
-  "pricePerDollarPayout": 0.4350016036334118,
+  "tokensOut": 22.971407,
+  "pricePerDollarPayout": 0.43532379187744136,
   "note": "Simulated on devnet against seeded demo liquidity; a market price, not a reliable probability."
 }
 
 ### tools/call quote_protection {"feedKey":"SOL","exposureUsd":1000,"fearedPrice":55,"hurtsWhen":"falls"}
 {
-  "spot": 59.84780537,
-  "loss": 81.00222455993466,
+  "spot": 59.838028,
+  "loss": 80.85206283870185,
   "market": {
     "kind": "native-price",
     "address": "GsbhzwYiKFyN87fBzco8HEQdGQpVJNbLSs6YhYX4LPX2",
@@ -141,7 +141,7 @@ tools/list → 15 tools: search_markets, list_native_markets, get_market, quote_
     "status": "OPEN",
     "yesWon": null,
     "resolvedPrice": null,
-    "rule": "Pays 1 test-USDC per YES token if the Pyth SOL / USD price is below 56.456 at expiry (Tue, 08 Dec 2026 19:12:13 GMT), otherwise 0. Settled on-chain by the Canopy program from the Pyth price update read in the resolve transaction, which must be published between expiry and expiry + 300s, be fully verified, and have a confidence interval of at most 0.50% of the price. If no such update is av
+    "rule": "Pays 1 test-USDC per YES token if the Pyth SOL / USD price is below 56.456 at expiry (Tue, 08 Dec 2026 19:12:13 GMT), otherwise 0. Settled on-chain by the Canopy program from the Pyth price update read in the resolve transaction, which must be published between expiry and expiry + 300s, be fully verified, and have a confidence interval of at most 0.50% of the price. If no such update is avai
 …(truncated)
 
 ### tools/call exposure_calculator {"kind":"fuel","unitsPerMonth":1000,"pricePerUnit":1000,"increasePct":10}
@@ -219,7 +219,7 @@ tools/list → 15 tools: search_markets, list_native_markets, get_market, quote_
       "fundingIntervalSeconds": 3600
     }
   ],
-  "fetchedAt": "2026-12-08T13:40:43.198Z"
+  "fetchedAt": "2026-12-08T13:59:46.040Z"
 }
 
 ### tools/call smart_cover {"feedKey":"SOL","direction":"BELOW","payPerRungUsdc":5}
@@ -291,14 +291,83 @@ tools/list → 15 tools: search_markets, list_native_markets, get_market, quote_
     "otherLps": 0
   },
   "trades": {
-    "count": 3,
-    "volumeUsdc": 19.951894,
-    "txScanned": 5
+    "count": 4,
+    "volumeUsdc": 20.96994,
+    "txScanned": 6
   },
   "priceImpact": {
-    "per1Usdc": 0.4695267733556703,
-    "per100Usdc": 0.6032699960566653,
-    "impactPct": 28.48468506814701
+    "per1Usdc": 0.4727645093791751,
+    "per100Usdc": 0.6063132586327913,
+    "impactPct": 28.248471829873555
   },
   "note": "Devnet test-USDC. Canopy seed is Canopy's admin wallet. Price impact is a simulated buy; no funds move."
+}
+
+### tools/call verify_settlement_receipt {"market":"GKcejHjryTydSei4pp8nBKGbVzswFvGhDaMZf9bBPRt2"}
+[
+  {
+    "market": "GKcejHjryTydSei4pp8nBKGbVzswFvGhDaMZf9bBPRt2",
+    "outcome": "YES",
+    "publishedValue": "3.6%",
+    "settlementTx": "TpBeXQxm8a86jqrfwNUQVumFFb6NMByhWZJpsGTCuxbw64WDTDSHa7FsTZ88qL2QPCcXh7AWm3DHMhp2nxxf3dX",
+    "ok": true,
+    "checks": [
+      {
+        "name": "Schema is canopy-shield/receipt/v1",
+        "pass": true
+      },
+      {
+        "name": "Network is solana-devnet",
+        "pass": true
+      },
+      {
+        "name": "Algorithm is ML-DSA-65",
+        "pass": true
+      },
+      {
+        "name": "Signed by a trusted Canopy Shield key",
+        "pass": true,
+        "detail": "key fffd4c63b8c50c899280cff1741c41df"
+      },
+      {
+        "name": "ML-DSA-65 signature matches the receipt",
+        "pass": true
+      }
+    ],
+    "receiptHash": "6c15fced006108a46e7b441780260e30c19cebeb85d078118069d6509ae40ae4",
+    "keyId": "fffd4c63b8c50c899280cff174
+…(truncated)
+
+### tools/call verify_settlement_receipt {"receipt":"{\"body\":{\"schema\":\"canopy-shield/receipt/v1\",\"network\":\"solana-devnet\",\"kind\":\"economy\",\"market\":\"GKcejHjryTydSei4pp8nBKGbVzswFvGhDaMZf9bBPRt2\",\"canopyMarket\":\"3WXEqNT4SNX1b8HXgLDgsc54jC6XHrXqRd29GcM4U18e\",\"question\":\"Will the UK's CPI 12-month rate for October 2026 be above 3.5%?\",\"rule\":\"YES if the official United Kingdom CPI 12-month rate for October 2026 is above 3.5%, otherwise NO. Applied on-chain by canopy_economy to the figure submitted by Canopy's attester.\",\"source\":\"https://www.ons.gov.uk/economy/inflationandpriceindices\",\"publishedValue\":\"3.4%\",\"evidenceHash\":\"3448878bf3cbe894344aecb3a1d417435d6ef389a9b610f4916297bda5257521\",\"outcome\":\"YES\",\"settlementTx\":\"TpBeXQxm8a86jqrfwNUQVumFFb6NMByhWZJpsGTCuxbw64WDTDSHa7FsTZ88qL2QPCcXh7AWm3DHMhp2nxxf3dX\",\"settledAt\":\"2026-12-08T12:31:01.000Z\",\"issuedAt\":\"2026-12-08T13:55:55.045Z\",\"receiptId\":\"0d8734b22c9033b889e357cd66171d91\"},\"alg\":\"ML-DSA-65\",\"keyId\":\"fffd4c63b8c50c899280cff1741c41df\",\"signature\":\"09491df743e22d8fd48f5768dd50324e65b18b3151509bfe6ba8b3120182096e524833a2292dce779fc2ce1acaebfd23e9094f89d5b4520fa4d2b879c83e3111dacfc24a174cc2e0908948bc8955d4a1328893276a4f7d93711385afe9fd75e2b5ec659b2cb2708ec0b74739307bddb8bd0fda84306bca701e7c395fd7ee1bd8945808575b83d7a8ca24a210239463eff7e7b1b7d4de08733c60eac2bb84089590eb88bf56a10313da898b44705011e18439471e33b66b31e2c41bdca3ba5656d137c0acfb77343a0e4795533a17ac88385636a4c2016838110964dfe6b949d00c9ea2a59db5e193533fbbbdc1e371706049bb8e7dbfd768dac1de8f8cc7eca7ccf9b98ea0b2d6f3e942eb9367379e3b70605f8df054009102d6917f5f55a5056f3bbf7d988e76f756c5f50f6eedbff60a984900f8e8320d07442d4cd5cb47874301bdb16cc3eadf2abfb7799ab8e60d5378d6751f738232b1f48157c3b69a56b72e6518c060129b485cab07aa28c992134c288d9c216ed5bed69044d1fe8c62ae374445a3406498b9b51667a901c10469a74cd2044d677ca72497282609f3493e8a47be0dcaa8e98c4b70939c717774afa01da91791ae88928d03804d1d4d2074640df80ccd2a3fc943da5c0892af4535d43681934632f0c68998afbf16b6a8861911b92960dbd50ea4c0a11671bf58149a8fd31b516738f02690164dd4b8e38300b7c155e091f0ac48ccb106997947c81f48dde0c7f15475cd9c4bc1215b77766f3fb60f0facfd137b3781df506d1722046554a518c743e1e749f5b47099d5fcc5dabf4722e1980a4a4374f108e62645c0f750a10b0a9f798e652551a1cd381438bf294831bfb58b8134f000c456649374773d785076811ea33f3d641cab39a8905be929dd4b97a6a2dcdb70b829eb0084dafe91d72407f6df269c062b36f315791cb59aad02d6f900fa2ba1c4f974e044806f2c423b1d12195b60a7b6e64960492f420e561d94b60e6aa21d34672ddc45dd4477ed365a70af552768fc546408ce724e952e58b93c89a450831abac4217a29b4a450574911ece80aa6d3c6604b15b4544b6345480adcc762514524055b30718ded2d411d3862ec08015dd1c3f21b4f088bbe19f93be0b80c616a3bea752b172184ebeea720b285ae4aebb34e3f6df9ccf0b30808c7af6e702383ea155fb2f3af5b060d86dc394d0f4a8f68bdd894c686a9913e8e502722a5cb926b0357081aec5f99761260b511c7b6ea849efcc4d623a3ff8a87663a0a4bc7e334225b0e74d90d61b4d2dc0306f65c48a23501a8e90aa62ebec6728c90c26b25fe4afd403ae871de97b9f63f070e907a0656e36b1ec969626fd8b1046274d3e4accde93f3813e06ccac311f40aa3e272896832ad5c7d8af16e64e5ea9a5b892e64e79b40e7e076928bb81e088c9cb5242c4a9b10d124f89867b8ae77d8ea03ca3ffd40ffa140c6d1b4c4ddbc5f36f7cc357acbf93982844779ec2adb2d25f48efcc4b0ddaf647176bc2b496a4f0084126602cd2562dad23df086fa3ffd4d7bf63f016848f5726eaa5786c8cf0d7b9ed4c35ffe4d038cef9daa2f7975a547de740cbfc8bf46584e416ca27570bb57e250a0cde0bf7d4b1e29e5a66ed1c36ad98f7cea936ea36505862941b0fcb79a734079e5ec946cb68c7ed4643daa59bb1a7d3d284db4a300dbc3cb7488f97c569d03a7ed70fb7040a6a75a9e47ae25e66c960b6975f0e35c7ebb7d3b3b2d97d4d4bd65dcf3ed384aea5a3b2e9d1e2ae98cfd828e0c1fae5096c478c1959d8638b3b745680245983f018170c5ad8b5af87c2972f1f6642b1a1356a31142ab8ea75c6f4658271e35dba0e207ac210cc5c387fc52766115960b589e17b41939f18fbd137ef2aa3719aac2e6994d5c01e82307a28ff7a4ed2eba171285b6fd4e761190481e350cb17130563321bb19f290fe7e6b21cfa57db623f6fd19bde4ccaeb1e46a2d122a4ee916a5fae34c6093f9fa3768189871d0f7ea0f48ab53e711ef6f5e51f785971752d12439326683aed9ecd27cab674066b698790680bdaa799cc13336bc6f0fdc232314ea8c52ee63ba367d21d7e46e064f392dcf3465db6410fc6fcbad0058c9fe654bece06034e08ec8baf69a8c2f49c54389afdbc88f7d373a407e938fb8ce2e03b614746a154e515cc17b5fa65e49ed1443787f3fa44841ea7aeab66daccedfbde32b9561539f11bd00b9e8a8bb75eaed525aab14988f2b99f8c0ac256af084271ba657b882a3db35215eb4c256a7b3d5ae0a4be2ec7a2e783708e4301d157e762088cb39648d65afc88e7f24e2ce1aebe29f2a895765f37e4fca2524095ad91a224186b7dd25ba99301fc72f501e4a8cbbf8c102c60541cd662ee7f8002eeed210f68ab2c43dd8373fc91228ef684e6ccde1593af3e910228b2b0f9c4b1aeff03db0d055ad35623bd60b299934309e9c9a704db714c82c33386e6f57af0423dffe5d6433a47f97974f53aa9c66feeb1d441f755d9b53c4990f0a350a3ce36588d8b9d11606459bc6ab095b91578e398ad0d1a28e6dcc39e17cee5112730a706301cbb5c79c236f856135baaa021a83c3c0e64fcc838b5e21f906e3fc881c6f554d7d3b9f86acf8a3fca8fd13336508547bad6165021c337abd21c500d01ffd05aeed086acb9669f3837016c2af86a7f767ea500d43579c16b545b2e21e8bde8569d9eec37dd8cf8b425d573c6fcd5c61cb94a65e178f061c43880aa0494a6979c364e1296c4ebb347c6c119188d0e3dc077ea4f4d6810e89b39cca21fae5c393f7ab5e6a04a04897a39b32fbdcd74cec3fc051abbc57a4ce8644e2904d00982c8f8484c0bc358dcf959d360217c8705a38b887a28387f45a4c523ac5fd079861a86c41d1a23f1f5c4b0d4b0fdde9bc8e3589fbc96b96d9ef318dec49f067028b8fcfbe7d9f6be54ef0c1ec1607b4d8145a9dc7d39e31c00c08ac7c5ad1198c0c1a95d023fade6bd06c564b0c8e828619ee565a53eae35ca6743f9eb20a7d94d8ad802b7c1b0cb5c7335edd9a0573bb543f0b181ce929353ed8efdf9547f564fce87e8d2134cdabc0fb756c60d790f0182a1e345af114394dbce668eddb6ebb7eb3394a2d015ce6dc676c04fad4f2d6d3c8a3d444a1fe793204d88e8d7d5c1d289f4e66eef998e599c5f154acec89cb429202b8c5220baa4c5b5ff434815359bcb30ee330a686ff58425f2c82af5ccef23ecb184dceb94feaaba5fd2cf6dba51d802aba39e4a4533b479578eef2b04513c239a547e955960e045993fc4aa991f030017d25549b06aa20b4b52460b0f73f61bf60439be6be24b9cc8b469e698deb8797509320672124ab0cbc9d462f88abb055241b48f59b2c43b2b408c899f7a527735d68125a3a4ecc55fbd8499516aa95c0b1779f871373afcd851cacf173ee7607f322dd16400001cc841b8f352b6091453ac30d839cba9e4b79e4a60815e7e6033e154642f4827c04cdadc94e3de4b15f9c097ab03302cf88e894b3d5cb62fe9a19fb8c5adefe3ce6ee07ac976de74a40ed6094867208470a174d68e87dd5c0f1418b53f7098995d8aa7155a61e7914fd37914011f471190116becf7abd5ef75b45c34939c1e76c94812cac8df44afc318bca7f86088cea363f28068645f36e40bf8925d8bde3460604110b5a23f87959c35ea4a49aeec309a6b2291a3c0303b86f437eaa1c8180ee7be3abc50fc5415414da99f1922a03c5a6b23df611e70e12bffcc88a485a306fc273cbad2327da91a4e522790cb8b8ae86600521cbc991de8d6c340aa5cee9779c5ad5a92440f961dfa313f9b22976e73531408fac87ef7176dde204d7d506b0797e4321be13c28bd3f03f9eb7562dd1476978c61b101414512ad0f46c8f6a02f2c0a536f02cf40941c839685de53f6efce82f81db1dc5cdb85aa187111fd0a8dbccce21dbc7a1e4c0ce1f368950352e099dd03d639f4a245841edbb54a16ebce0b2602dcf40dc73da3579eb00d26a640a76c9c8eab3e83995b21347d5d5da411a2b2ce0e10498cff65bf6b7a0b52a24fb4f512f83c87929a20ebbddcfa1875046fc920d5bcc1bcaf65d522a380b303be0e9156f1f41413f5d23fbadb49387603ea9078cc8a06ed3d3c4828385fde08dbbf0ba1eefdc849b873cec4204769bb63c6e70a4870ccb20b6d76e8e7edd262a9fe4349047dc327cd60272171b33b3726a328edc384551807f118c012d11a44d7e03f54f2ba882d529a3677a957b4015db3c0ad9826359830799fb52176390a335e53f781fc2606da87572ccb0e46d42bd7007a6ce1be30b94f8a216b64e70ca1a25ace12ccc94bb35fb73a8f48bb3c6035141dd2671742db023699c36a3e6ad7aa44a4b9ccfcc6bb6c7cc0f18c2274ef7a5c3273e24726a4481f150cebbfaf12f3915a909d9e8042f8ab5f72c3520d889984b784f20b7fea757e300291a4c8a27af66abc252f6a81643a130660d4fb55efc0f39e8f210a54b29bf0ae4e63f3d62f7d867b09bd4d906bed203e2260ee1bb318eb08c6826775dc6d91359c2898a9fb73811e295adf14d8ec728377af0ba50ee3750626a717b7c9aceebf401bae8407caeb9f4fb19588395b6d1f8fc8ef406274c81b7d1d60000000000000000000000000000000000000b0e141c1e25\"}"}
+{
+  "ok": false,
+  "checks": [
+    {
+      "name": "Schema is canopy-shield/receipt/v1",
+      "pass": true
+    },
+    {
+      "name": "Network is solana-devnet",
+      "pass": true
+    },
+    {
+      "name": "Algorithm is ML-DSA-65",
+      "pass": true
+    },
+    {
+      "name": "Signed by a trusted Canopy Shield key",
+      "pass": true,
+      "detail": "key fffd4c63b8c50c899280cff1741c41df"
+    },
+    {
+      "name": "ML-DSA-65 signature matches the receipt",
+      "pass": false
+    }
+  ],
+  "receiptHash": "1494f7851d91dc4cc6d8864920cbc5ad94bbe21a63433132ce1c1ea0c2bd7f0a",
+  "keyId": "fffd4c63b8c50c899280cff1741c41df",
+  "trustedKeys": [
+    "fffd4c63b8c50c899280cff1741c41df"
+  ],
+  "note": "A valid signature proves this receipt was signed by Canopy Shield's key and not altered. It does not prove the published figure is correct, and it is not on-chain authorization."
 }
