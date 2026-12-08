@@ -94,3 +94,19 @@ input::placeholder, textarea::placeholder { color: #7a726c; }
 /* Wallet adapter modal on the dark theme */
 .wallet-adapter-button-trigger { background: #f1ede6 !important; color: #1b1917 !important; }
 .wallet-adapter-modal-wrapper { background: #232020 !important; }
+
+/* ---- Motion + glass (landing / dashboard) ---- */
+@keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes drift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(40px, -30px) scale(1.15); } 100% { transform: translate(0, 0) scale(1); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.anim-fade-up { animation: fade-up .8s cubic-bezier(.2,.7,.2,1) both; }
+.anim-float { animation: float 6s ease-in-out infinite; }
+.anim-drift { animation: drift 18s ease-in-out infinite; }
+.anim-marquee { animation: marquee 40s linear infinite; }
+.anim-pulse { animation: pulse-dot 1.8s ease-in-out infinite; }
+.glass { background: rgba(255, 250, 240, 0.045); border: 1px solid rgba(255, 250, 240, 0.10); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); box-shadow: 0 20px 60px -20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06); }
+.glass-hover { transition: transform .3s, background .3s, border-color .3s; }
+.glass-hover:hover { transform: translateY(-3px); background: rgba(255, 250, 240, 0.075); border-color: rgba(198, 239, 183, 0.35); }
+@media (prefers-reduced-motion: reduce) { .anim-fade-up, .anim-float, .anim-drift, .anim-marquee, .anim-pulse { animation: none !important; } }
