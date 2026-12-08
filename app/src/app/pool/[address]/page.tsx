@@ -1,6 +1,7 @@
 "use client";
 import { use, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { ShareBar } from "@/components/ShareBar";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { PublicKey } from "@solana/web3.js";
 import { Badge } from "@/components/Badge";
@@ -50,7 +51,7 @@ export default function PoolPage({ params }: { params: Promise<{ address: string
   const propMarket = markets?.find((x) => x.pmMarket.equals(pool.propMarket));
   const posMarket = markets?.find((x) => x.pmMarket.equals(pool.positionMarket));
   const passes = pool.totalShares > 0n && pool.propYesShares * 10000n > pool.totalShares * BigInt(pool.thresholdBps);
-  const circleUrl = typeof window !== "undefined" ? `${window.location.origin}/circle?p=${pool.address.toBase58()}${markets ? "&m=" + markets.filter((x) => x.status === "OPEN" && x.expiry > now).slice(0, 4).map((x) => x.address.toBase58()).join(",") : ""}` : "";
+  const circlePath = `/circle?p=${pool.address.toBase58()}${markets ? "&m=" + markets.filter((x) => x.status === "OPEN" && x.expiry > now).slice(0, 4).map((x) => x.address.toBase58()).join(",") : ""}`;
 
   return (
     <div className="grid gap-6 md:grid-cols-5">
@@ -101,10 +102,7 @@ export default function PoolPage({ params }: { params: Promise<{ address: string
         <div className="rounded-xl border border-stone-200 bg-white p-4 text-sm">
           <h2 className="font-semibold">Share this pool as a Circle</h2>
           <p className="mt-1 text-stone-600">Anyone with the link sees the same pool and watchlist. No accounts, no server — the link carries everything.</p>
-          <div className="mt-2 flex gap-2">
-            <input aria-label="Circle link" readOnly value={circleUrl} className="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 font-mono text-xs" />
-            <button onClick={() => navigator.clipboard.writeText(circleUrl)} className="rounded-lg bg-stone-800 px-3 text-white">Copy</button>
-          </div>
+          <div className="mt-3"><ShareBar path={circlePath} text={`Join our Canopy pool "${pool.name}": we pool test-USDC and vote on shared cover (devnet).`} title="Invite friends" /></div>
         </div>
       </section>
 

@@ -37,5 +37,8 @@ Everything that Canopy does **not** do, or does only partly, in one place. The R
 - Canopy uses the original **Mattdgn pm-AMM** devnet program (`8V872cTK…`), unmodified — not PREDICT's `GV1FMGHR…` deployment.
   Same design and math, different program. Details: `docs/PM_AMM_BOUNTY.md`.
 
+## Social
+- **Sharing is links only.** No social feed, profiles, followers or comments (out of scope by design). Share cards show on-chain balances only: no premium paid, and a claimed position reads as zero. Circle activity and copy-a-plan links are not built.
+
 ## Security
 - **No audit.** Not insurance. Not financial advice.

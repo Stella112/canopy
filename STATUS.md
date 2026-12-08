@@ -160,3 +160,11 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 5. **Fresh-wallet E2E on the live site** — demo wallet → ladder → payoff chart → create + seed market → buy → Pyth settlement (12 s after expiry) → claim. `t17_fresh_wallet_e2e.txt`. Traction recount `t16_traction.txt`: 14 markets, 51 tx, 10 buys / 180 test-USDC, 6 wallets (all team), 0 fees.
 - Ops: cover_authority PDA funded 0.2 SOL from faucet (FACTS P4). Faucet ~1 SOL left (≈20 demo wallets).
 - **Blocker for the human:** C: drive was 100% full (truncated a file; restored from git). Deleted only `app/.next` (rebuildable). Needs space freed outside the repo before recording.
+
+## Tue 8 Dec 2026 — social sharing (approved: items 1–3 + 4)
+1. **Share buttons** — `components/ShareBar.tsx` (WhatsApp, Telegram, X, copy) on market, pool and Circle pages. Formats in FACTS P5.
+2. **Link previews** — `app/market/[address]/opengraph-image.tsx` + `layout.tsx` metadata: question, live YES price from a 10 test-USDC pm-AMM simulation, expiry/settlement. Verified rendering locally (SOL below 57.645: YES $0.27 per $1).
+3. **Circle invite** — invite banner + demo-wallet button when a Circle link is opened; "Pass this Circle on" share bar.
+4. **Share cards** — `/card/<market>/<wallet>` page + preview image, built only from on-chain balances and market state (`lib/card.ts`). Verified locally: wallet 8dGB…enE4 on Fw72HY4g… shows "Pays 38.91 test-USDC if YES".
+- Not built (forbidden by CLAUDE.md §3.4): social feed, public profiles/performance, followers. Not built: copy-a-plan links, Circle activity.
+- Limit: premium is not on the card (not stored on-chain); after claiming, the position reads as zero.

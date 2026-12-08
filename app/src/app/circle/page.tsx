@@ -2,11 +2,13 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useConnection } from "@solana/wallet-adapter-react";
+import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { PublicKey } from "@solana/web3.js";
 import { Buffer } from "buffer";
 import { Badge } from "@/components/Badge";
 import { MarketCard } from "@/components/MarketCard";
+import { ShareBar } from "@/components/ShareBar";
+import { DemoWalletButton } from "@/components/DemoWalletButton";
 import { useCoverMarkets } from "@/components/useCanopy";
 import { COVER, fmtUsdc } from "@/lib/canopy";
 import { BOT_NAME, marketWatchPayload, telegramLink } from "@/lib/guard";
@@ -34,7 +36,10 @@ function CircleView() {
   const [picked, setPicked] = useState<string[]>([]);
   useEffect(() => { if (poolKey) fetchPool(connection, poolKey).then(setPool).catch(() => setPool(null)); }, [connection, poolKey]);
   const watched = (markets ?? []).filter((x) => watch.includes(x.address.toBase58()));
-  const builderUrl = typeof window !== "undefined" && picked.length ? `${window.location.origin}/circle?m=${picked.join(",")}` : "";
+  const builderPath = picked.length ? `/circle?m=${picked.join(",")}` : "";
+  const { publicKey } = useWallet();
+  const invited = !!poolKey || watch.length > 0;
+  const selfPath = `/circle?${params.toString()}`;
 
   return (
     <div className="space-y-6">
@@ -42,6 +47,13 @@ function CircleView() {
         <div className="flex items-center gap-2"><h1 className="text-2xl font-semibold">Circle</h1><Badge kind="LIVE (devnet)" /></div>
         <p className="mt-1 text-stone-600">A shared view of the markets and pool your group watches. Everything is in the link — no sign-up, no server.</p>
       </div>
+      {invited && (
+        <div className="rounded-xl bg-canopy-50 p-4 ring-1 ring-canopy-600/20">
+          <p className="font-semibold">You were invited to a Circle.</p>
+          <p className="mt-1 text-sm text-stone-700">Your friends shared {watch.length > 0 ? `${watch.length} market${watch.length > 1 ? "s" : ""}` : "a pool"}. Open a market to take your own YES position (cover) from your own wallet{poolKey ? ", or join the pool to buy cover together" : ""}. Your wallet, your position, your payout.</p>
+          {!publicKey && <div className="mt-3 flex flex-wrap items-center gap-3"><DemoWalletButton label="Try it with a demo wallet" /><span className="text-xs text-stone-500">Creates a devnet wallet in this browser and funds it with test-USDC. No install.</span></div>}
+        </div>
+      )}
       {poolKey && (
         <div className="rounded-xl border border-stone-200 bg-white p-4">
           <p className="text-xs uppercase tracking-wide text-stone-500">Pool</p>
@@ -72,6 +84,7 @@ function CircleView() {
           <p className="mt-2 text-xs text-stone-500">Everyone who opens this link can turn on the same Telegram alerts: before expiry and when the market settles. Guard monitors and alerts; it never trades.</p>
         </section>
       )}
+      {invited && <div className="rounded-xl border border-stone-200 bg-white p-4"><ShareBar path={selfPath} text="Our Canopy Circle: markets we're watching together, on Solana devnet." title="Pass this Circle on" /></div>}
       {!poolKey && watch.length === 0 && (
         <section className="rounded-xl border border-stone-200 bg-white p-4">
           <h2 className="font-semibold">Make a Circle link</h2>
@@ -87,8 +100,7 @@ function CircleView() {
               );
             })}
           </div>
-          {builderUrl && <div className="mt-3 flex gap-2"><input readOnly value={builderUrl} className="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 font-mono text-xs" />
-            <button onClick={() => navigator.clipboard.writeText(builderUrl)} className="rounded-lg bg-stone-800 px-3 text-white">Copy</button></div>}
+          {builderPath && <div className="mt-4"><ShareBar path={builderPath} text="Watch these markets with me on Canopy (Solana devnet)." title="Share your Circle" /></div>}
         </section>
       )}
     </div>

@@ -1,6 +1,7 @@
 "use client";
 import { use, useEffect, useState } from "react";
-import { useConnection } from "@solana/wallet-adapter-react";
+import { useConnection, useWallet } from "@solana/wallet-adapter-react";
+import { ShareBar } from "@/components/ShareBar";
 import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { BuyPanel } from "@/components/BuyPanel";
@@ -17,6 +18,7 @@ export default function MarketPage({ params }: { params: Promise<{ address: stri
   const now = useNow();
   const [bought, setBought] = useState(0);
   const { connection } = useConnection();
+  const { publicKey } = useWallet();
   const [byCanopy, setByCanopy] = useState<boolean | null>(null);
   const pm = m?.pmMarket.toBase58();
   useEffect(() => { if (pm) canopySeeded(connection, m!.pmMarket).then(setByCanopy).catch(() => setByCanopy(null)); }, [connection, pm]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -73,6 +75,14 @@ export default function MarketPage({ params }: { params: Promise<{ address: stri
           <h2 className="mb-3 font-semibold">{kind === "OPEN" ? "Buy cover (YES)" : "Your position"}</h2>
           {kind === "OPEN" ? <BuyPanel m={m} onBought={() => setBought((n) => n + 1)} /> : <ClaimPanel m={m} />}
           {kind === "OPEN" && <div className="mt-4 border-t border-stone-100 pt-3"><ClaimPanel m={m} refreshKey={bought} /></div>}
+        </div>
+        <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
+          <ShareBar path={`/market/${address}`} text={`${m.feed?.label ?? "Price"} ${comparatorWord(m.comparator)} ${fmtPrice(m.strike, m.expo)} at expiry? Take a side or buy cover on Canopy (devnet).`} title="Share this market" />
+          {publicKey && (
+            <Link href={`/card/${address}/${publicKey.toBase58()}`} className="mt-3 inline-block text-sm font-medium text-canopy-700 underline">
+              Make a share card of my position →
+            </Link>
+          )}
         </div>
         <CoverDisclosure compact />
       </aside>
