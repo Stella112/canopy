@@ -191,7 +191,7 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - **Demo pool funded** (team wallets, labelled "(team)" in its name): pool `CLba3LkawuZxp85EuRPNXct4narwxPzGbVjoHswTTR22` "Lagos Co-op demo (team)", >50% approval. Created by 8dGB…enE4 (`5rhQJepjiWNFiMuzEDbKWoPugau3fo8mTbkEwYkcBHf7Bny47npyXTJeWdoGAeCEuXvExS5QtgKtAenRxkoF2Uhj`), deposit 40 (`U46yAqthNDC2ui4PXKW3fQABBuuGaufrxNuMMUTLKKVknTa7VFN6AyoJya7hDKuB5c3pSzm5B5czpFZmj44Hwdq`); 5NzJ…Ri3D joined + deposit 30 (`5m6CcWcT7Vjcrdg6sZLtJCZvjy6T42sxQXvTCiSUEAAWUg7EeB1oSCFVWGPfcmjcD8goNxxUZ8c1UnS21rdbFZij`). Live home shows 2 members · 70.00 test-USDC. State IDLE (no proposal yet).
 - **Demo pool buys cover**: proposal #1 by 8dGB…enE4, 20 test-USDC on "SOL below 57.645" (Fw72HY4g…), quote 71.94 YES (`4nh4cyEHa2L5EPBhmBwpQHB9E5NoUJTN9UVenLDgBkTP2Njzx33cxqarwF98mexyhHAGFxxZFbPvjT2YrwGQoRV`); 57.14% of shares approved (>50%). Executed (`5vLhXWrkwuVtx6vnANrh2q1M92chScZEKCFDGMBotimYfYaAvXvcFprPvqq1XWiTGfMWoyFv9vu8qwbZQ4P1eYT4`): pool vault authority 7Hq2cx1L… 70 → 50 test-USDC, received 71.911785 YES. Pool state HOLDING; market expires 2026-12-08 19:12:11 UTC (20:12 WAT); keeper claims any payout into the vault.
 
-## Tue 8 Dec ~11:10 WAT — Final expansion §1–§2: Jupiter discovery + markets-first home
+## Tue 8 Dec ~10:00 WAT — Final expansion §1–§2: Jupiter discovery + markets-first home
 - S8 spike: docs/spikes/S8-jupiter.md (4 keyless GETs, HTTP 200, raw JSON in docs/spikes/s8/). FACTS P6/P7 (API, units, geo/terms).
 - `/api/jupiter?category=` — server-side read-only proxy (GET /events only; `x-api-key` from env JUP_API_KEY if set, never logged; keyless 0.5 req/s otherwise; 120 s cache). No order/claim/close endpoints exist in the code.
 - External cards: EXTERNAL badge, "via Jupiter · Polymarket", top 3 outcomes YES/NO from buyYes/buyNoPriceUsd (micro-USD), their own volume (never merged), "View on Jupiter ↗" to jup.ag/prediction (hidden for US/KR/AU), UNAVAILABLE state on API failure. Safety filter hides deaths/health/relationships/crime/religious-prophecy titles; sports/esports excluded.
@@ -199,9 +199,20 @@ Live progress log. Newest at the bottom. Times in WAT (UTC+1).
 - Evidence: local run — every category returned real events (e.g. Economy "Fed Decision in December?" 25 bps YES 98¢; AI "OpenAI IPO by…?"); Metals/Energy external = none (native only).
 - JUP_API_KEY not set yet (keyless works). Next: asset pages (GOLD/SOL/BTC).
 
-## Tue 8 Dec ~11:45 WAT — §3 asset pages + §7 nav
+## Tue 8 Dec ~10:10 WAT — §3 asset pages + §7 nav
 - `/asset/gold|sol|btc`: Pyth price + trading hours, Phoenix mark / funding interval / max leverage / taker fee (mainnet read-only; funding *rate* not exposed → stated), native strike ladder with live YES/NO quotes, ProtectedPosition (Phoenix position discovery or typed position → recommended cover → payoff chart from live AMM quote → Guard alert), Lock link (`/lock?symbol=`), geo-gated "Open on Phoenix".
 - Protected Perps body extracted to `components/ProtectedPosition.tsx` (perps page unchanged in behaviour).
 - Payoff label now "Excludes funding, fees, slippage and earlier liquidation." `tests/payoff.test.mjs`: the paste's gold example → −105.26 / −23.26. `node --test tests/*.test.mjs` → 9 pass, 0 fail.
 - Nav: Markets ▾ (All, Gold, Solana, Bitcoin) · Perps ▾ · Protect ▾ · Together ▾ · Portfolio.
 - Evidence (local): gold page showed Pyth 3,776.68, Phoenix GOLD mark 3778.2, funding every 1h, 25×, taker 0.035%, ladder "below 3,719.96 · YES 50¢ NO 50¢".
+
+## Tue 8 Dec ~10:30 WAT — §4 Gold flagship + §5 Canopy Local
+- XAU settlement path = the same Pyth push account already used by the settled gold market (feeds.json, 23/5 NY hours). New gold markets expire 17:00 UTC (18:00 WAT), inside trading hours and before gold's daily break at 22:00 WAT:
+  - BELOW 3,735.715 cover `Eu4bEvmzjgGYRj2hpcbbxa2sMNDVDdVSyCbYtCdfwAhn` create `2EQK2xP1…` seed 200 `3X9zNbVP…`
+  - BELOW 3,697.981 cover `6BGkjZgk8uw38pgiJwU373DLBGpGNJVt733TSSEFEFjR` create `3gKQPKev…` seed 200 `49Zg8h8v…`
+  - ABOVE 3,811.184 cover `5qgWXjwaTzEh2SsMMmMUKRUtmBebpM7nz1bjica4GM7Z` create `3yrJTqU2…` seed 200 `4ANSu8jP…`
+  (spot at creation 3,773.450; created from the VPS with the admin key)
+- **Gold buy on devnet (independent wallet 5NzJ…Ri3D, from the browser):** 10 test-USDC → 19.69124 YES on Eu4bEvmz…, tx `3ZkM2yuoP2gBrzbRvdFYguWQ7NJFCfJqXCk2vLcUsAMUHXbTMXD2QpQUXYPF2435jFG4TqN2ARmP4PRJLMV1i5qm` (meta.err null; test-USDC 55 → 45).
+- Gold journeys on /asset/gold: (1) saver buys BELOW cover from the ladder; (2) perp trader — Phoenix GOLD position discovery or typed position → cover + payoff + Guard; (3) business sizes a GOLD hedge in Lock → geo-gated Phoenix link.
+- `/local`: config/countries.json (NG, GH, KE, GB, NL, US: currency, risks, verified official links, Phoenix/Jupiter flags; no prices). Fuel calculator from the user's own units × price × %, in local currency. Honest instrument list (oil ROADMAP; WTI perp proxy hedge only where Phoenix allowed; no NGN/GHS/KES/GBP feed; gold + EUR/USD LIVE; Jupiter economy markets "Informational, not a hedge").
+- Evidence: browser run, 1000 units × 2 × 10% → 2,000/mo, +200/mo, +2,400/yr in NGN, GHS, KES, £, €, US$; UK and US show "Not available in …" instead of a perp link. `node --test tests/*.test.mjs` → 12 pass.

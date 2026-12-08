@@ -24,9 +24,10 @@ const GROUPS: Group[] = [
     { href: "/lock", label: "Lock", desc: "Size a hedge, view Phoenix markets" },
     { href: "/guard", label: "Guard", desc: "Telegram alerts near liquidation or expiry" },
   ] },
-  { label: "Protect", tab: "/protect", icon: "M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z", match: ["/protect", "/find"], items: [
+  { label: "Protect", tab: "/protect", icon: "M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z", match: ["/protect", "/find", "/local"], items: [
     { href: "/protect", label: "Protect a position", desc: "3 steps to a cover with a live quote" },
     { href: "/find", label: "Find protection", desc: "Say what worries you, see what fits" },
+    { href: "/local", label: "Canopy Local", desc: "Fuel and currency risk in your country" },
   ] },
   { label: "Together", tab: "/pools", icon: "M8 11a3 3 0 100-6 3 3 0 000 6zm8 0a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5m0-5c1-.6 2-.9 3-.9 3 0 5 2 5 5", match: ["/pools", "/pool", "/circle"], items: [
     { href: "/pools", label: "Pools", desc: "Fund one vault together, vote to buy cover" },
