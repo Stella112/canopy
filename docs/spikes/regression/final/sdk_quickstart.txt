@@ -1,0 +1,177 @@
+
+## Open native price markets (11) — first 2
+[
+  {
+    "kind": "native-price",
+    "address": "FyVen7oQ3aVZYx3cgbaA5MHF5vaZcBvi6A4bj7YycLGX",
+    "pmMarket": "DCSTPs2NfhGcu7Nyr4XYSw62BWRRimycc9r1zyL8Nz2a",
+    "question": "SOL / USD below 58.834 at expiry?",
+    "asset": "SOL / USD",
+    "feedKey": "SOL",
+    "comparator": "BELOW",
+    "strike": 58.83350598,
+    "expiry": "2026-12-08T19:12:37.000Z",
+    "status": "OPEN",
+    "yesWon": null,
+    "resolvedPrice": null,
+    "rule": "Pays 1 test-USDC per YES token if the Pyth SOL / USD price is below 58.834 at expiry (Tue, 08 Dec 2026 19:12:37 GMT), otherwise 0. Settled on-chain by the Canopy program from the Pyth price update read in the resolve transaction, which must be published between expiry and expiry + 300s, be fully verified, and have a confidence interval of at most 0.50% of the price. If no such update is available in that window the market is flagged UNRESOLVED and escalated to a human — no price is picked silently. A price exactly equal to the strike pays NO.",
+    "explorer": "https://explorer.solana.com/address/FyVen7oQ3aVZYx3cgbaA5MHF5vaZcBvi6A4bj7YycLGX?cluster=devnet"
+  },
+  {
+    "kind": "native-price",
+    "address": "GsbhzwYiKFyN87fBzco8HEQdGQpVJNbLSs6YhYX4LP
+
+## Live pm-AMM quote: 10 test-USDC of YES
+{
+  "side": "YES",
+  "pay": 10,
+  "tokensOut": 22.941014,
+  "pricePerDollarPayout": 0.4359005229672934,
+  "note": "Simulated on devnet against seeded demo liquidity; a market price, not a reliable probability."
+}
+
+## Economy markets (4)
+[
+  {
+    "question": "Will the US's CPI monthly change SA for November 2026 be above 0.3%?",
+    "status": "OPEN",
+    "attested": null
+  },
+  {
+    "question": "Will the UK's CPI 12-month rate for October 2026 be above 3.5%?",
+    "status": "RESOLVED",
+    "attested": "3.6%"
+  },
+  {
+    "question": "Will the UK's CPI 12-month rate for November 2026 be above 3.6%?",
+    "status": "OPEN",
+    "attested": null
+  },
+  {
+    "question": "Will the UK's CPI 12-month rate for October 2026 be above 3.5%?",
+    "status": "RESOLVED",
+    "attested": "3.6%"
+  }
+]
+
+## Verify economy settlement evidence
+{
+  "kind": "economy",
+  "settled": true,
+  "question": "Will the UK's CPI 12-month rate for October 2026 be above 3.5%?",
+  "attestedValue": "3.6%",
+  "threshold": "3.5%",
+  "outcomeOnChain": "YES",
+  "ruleAppliedLocally": "YES",
+  "ruleConsistent": true,
+  "evidenceUrl": "https://www.ons.gov.uk/economy/inflationandpriceindices",
+  "evidenceHashOnChain": "3448878bf3cbe894344aecb3a1d417435d6ef389a9b610f4916297bda5257521",
+  "evidenceHashRecomputed": "3448878bf3cbe894344aecb3a1d417435d6ef389a9b610f4916297bda5257521",
+  "evidenceHashMatches": true,
+  "attestedAt": "2026-12-08T12:31:01.000Z",
+  "officialSource": "https://www.ons.gov.uk/economy/inflationandpriceindices",
+  "trust": "The figure was submitted by Canopy's attester key; check it against the official source. No dispute window."
+}
+
+## Fuel exposure: 1000 litres × 1,000 per litre, +10%
+{
+  "monthlyCost": 1000000,
+  "extraPerMonth": 100000,
+  "extraPerYear": 1200000
+}
+
+## Inflation exposure: 500,000/month at 3.6%
+{
+  "monthlyCost": 500000,
+  "extraPerMonth": 18000,
+  "extraPerYear": 216000
+}
+
+## Smart Cover ladder: XAU below
+[
+  {
+    "kind": "native-price",
+    "address": "Eu4bEvmzjgGYRj2hpcbbxa2sMNDVDdVSyCbYtCdfwAhn",
+    "pmMarket": "8tkkeMfppfZMD3ag6VMbTwmnWsZiUcePsRdmypcxqLzd",
+    "question": "Gold (XAU / USD) below 3,735.72 at expiry?",
+    "asset": "Gold (XAU / USD)",
+    "feedKey": "XAU",
+    "comparator": "BELOW",
+    "strike": 3735.715,
+    "expiry": "2026-12-08T17:00:01.000Z",
+    "status": "OPEN",
+    "yesWon": null,
+    "resolvedPrice": null,
+    "rule": "Pays 1 test-USDC per YES token if the Pyth Gold (XAU / USD) price is below 3,735.72 at expiry (Tue, 08 Dec 2026 17:00:01 GMT), otherwise 0. Settled on-chain by the Canopy program from the Pyth price update read in the resolve transaction, which must be published between expiry and expiry + 300s, be fully verified, and have a confidence interval of at most 0.50% of the price. If no such update is available in that window the market is flagged UNRESOLVED and escalated to a human — no price is picked silently. A price exactly equal to the strike pays NO.",
+    "explorer": "https://explorer.solana.com/address/Eu4bEvmzjgGYRj2hpcbbxa2sMNDVDdVSyCbYtCdfwAhn?cluster=devnet",
+    "quote": {
+      "side": "YES",
+      "pay": 5,
+      "tokensOut": 9
+
+## Perp analysis: long 2 GOLD @ 3,780, liq 3,600
+{
+  "liquidationDistancePct": 4.661016949152542
+}
+
+## Phoenix GOLD market (mainnet, read-only)
+{
+  "markets": [
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "assetClass": "commodities",
+      "status": "active",
+      "marketPubkey": "7B7hDscDNBGFpNGypFygoiANCpdM3JR2PY3JbvPvQtmk",
+      "takerFee": 0.00035,
+      "makerFee": 0.00005,
+      "maxLeverage": 25,
+      "fundingIntervalSeconds": 3600
+    }
+  ],
+  "fetchedAt": "2026-12-08T14:30:04.491Z"
+}
+
+## External markets via Jupiter (read-only) — first 2
+{
+  "source": "Jupiter Prediction API (Polymarket), read-only, trade on the original venue where eligible",
+  "unavailable": false,
+  "events": [
+    {
+      "eventId": "POLY-770450",
+      "title": "Fed Decision in December?",
+      "category": "economics",
+      "provider": "polymarket",
+      "imageUrl": "https://polymarket-upload.s3.us-east-2.amazonaws.com/fed-decision-in-september-762-c4RyWuxRPo1L.jpg",
+      "closeTime": "2026-12-09T23:59:00Z",
+      "volumeUsd": 125736623,
+      "outcomes": [
+        {
+          "marketId": "POLY-3215008",
+          "title": "25 bps increase",
+          "yes": 0.978,
+          "no": 0.024,
+          "closeTime": 1796860740
+        },
+        {
+          "marketId": "POLY-3215007",
+          "title": "No change",
+          "yes": 0.014,
+          "no": 0.987,
+          "closeTime": 1796860740
+        },
+        {
+          "marketId": "POLY-3215009",
+          "title": "50+ bps increase",
+          "yes": 0.008,
+          "no": 0.993,
+          "closeTime": 1796860740
+        }
+      ]
+    },
+    {
+      "eventId": "POLY-51456",
+      "title": "How many Fed rate cuts in 2026?",
+      "category": "economics",
+      "provider": "polymarket",
+  

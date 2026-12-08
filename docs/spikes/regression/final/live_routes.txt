@@ -1,0 +1,28 @@
+Tue Dec  8 14:30:55 UTC 2026
+200 1.583350s /
+200 1.476657s /app
+200 1.332818s /explore
+200 2.802432s /asset/gold
+200 1.845375s /asset/sol
+200 1.233853s /asset/btc
+200 1.471613s /market/FyVen7oQ3aVZYx3cgbaA5MHF5vaZcBvi6A4bj7YycLGX
+200 1.284466s /economy/8fAEyqSWq4ZBoa6vjDkfz1RVMrtNa3Noh8BqJbukvorW
+200 1.284245s /economy/GKcejHjryTydSei4pp8nBKGbVzswFvGhDaMZf9bBPRt2
+200 1.167839s /perps
+200 1.377538s /perps/protected
+200 1.396656s /lock
+200 1.304315s /guard
+200 1.417407s /protect
+200 1.405591s /find
+200 1.170347s /local
+200 1.303917s /pools
+200 1.867147s /circle
+200 1.170914s /request
+200 1.454737s /portfolio
+200 1.363611s /connect
+200 1.397395s /shield
+200 0.923877s /shield/receipts.json
+200 1.589078s /opengraph-image
+400 1.541218s /api/phoenix  (expected: no query → {"error":"unknown query"})
+200 1.264482s /api/jupiter?category=Economy
+HTTP200 /api/phoenix?q=markets&symbols=SOL,BTC

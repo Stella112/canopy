@@ -131,7 +131,10 @@ export default function PortfolioPage() {
       const leg = idx.get(mint);
       if (!leg || bal < 10_000n) continue; // ignore dust under 0.01 token left by swap rounding
       const buys = (hist ?? []).filter((h) => h.market?.address.equals(leg.market.address) && h.kind === `Buy ${leg.side}`);
-      out.push({ m: leg.market, side: leg.side, bal, cost: buys.reduce((a, h) => a - h.usdc, 0n), buys: buys.length });
+      // Average cost: after a partial sale, only the share of the cost behind the tokens still held remains.
+      const paid = buys.reduce((a, h) => a - h.usdc, 0n), bought = buys.reduce((a, h) => a + h.tokens, 0n);
+      const cost = bought > 0n ? (paid * (bal < bought ? bal : bought)) / bought : paid;
+      out.push({ m: leg.market, side: leg.side, bal, cost, buys: buys.length });
     }
     return out.sort((a, b) => a.m.expiry - b.m.expiry);
   }, [markets, bals, hist]);

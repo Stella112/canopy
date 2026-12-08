@@ -119,15 +119,15 @@ tools/list → 16 tools: search_markets, list_native_markets, get_market, quote_
 {
   "side": "YES",
   "pay": 10,
-  "tokensOut": 22.971407,
-  "pricePerDollarPayout": 0.43532379187744136,
+  "tokensOut": 22.94069,
+  "pricePerDollarPayout": 0.4359066793544571,
   "note": "Simulated on devnet against seeded demo liquidity; a market price, not a reliable probability."
 }
 
 ### tools/call quote_protection {"feedKey":"SOL","exposureUsd":1000,"fearedPrice":55,"hurtsWhen":"falls"}
 {
-  "spot": 59.838028,
-  "loss": 80.85206283870185,
+  "spot": 59.88328459,
+  "loss": 81.54670578666737,
   "market": {
     "kind": "native-price",
     "address": "GsbhzwYiKFyN87fBzco8HEQdGQpVJNbLSs6YhYX4LPX2",
@@ -141,7 +141,7 @@ tools/list → 16 tools: search_markets, list_native_markets, get_market, quote_
     "status": "OPEN",
     "yesWon": null,
     "resolvedPrice": null,
-    "rule": "Pays 1 test-USDC per YES token if the Pyth SOL / USD price is below 56.456 at expiry (Tue, 08 Dec 2026 19:12:13 GMT), otherwise 0. Settled on-chain by the Canopy program from the Pyth price update read in the resolve transaction, which must be published between expiry and expiry + 300s, be fully verified, and have a confidence interval of at most 0.50% of the price. If no such update is avai
+    "rule": "Pays 1 test-USDC per YES token if the Pyth SOL / USD price is below 56.456 at expiry (Tue, 08 Dec 2026 19:12:13 GMT), otherwise 0. Settled on-chain by the Canopy program from the Pyth price update read in the resolve transaction, which must be published between expiry and expiry + 300s, be fully verified, and have a confidence interval of at most 0.50% of the price. If no such update is av
 …(truncated)
 
 ### tools/call exposure_calculator {"kind":"fuel","unitsPerMonth":1000,"pricePerUnit":1000,"increasePct":10}
@@ -219,7 +219,7 @@ tools/list → 16 tools: search_markets, list_native_markets, get_market, quote_
       "fundingIntervalSeconds": 3600
     }
   ],
-  "fetchedAt": "2026-12-08T13:59:46.040Z"
+  "fetchedAt": "2026-12-08T14:30:24.643Z"
 }
 
 ### tools/call smart_cover {"feedKey":"SOL","direction":"BELOW","payPerRungUsdc":5}
@@ -296,9 +296,9 @@ tools/list → 16 tools: search_markets, list_native_markets, get_market, quote_
     "txScanned": 6
   },
   "priceImpact": {
-    "per1Usdc": 0.4727645093791751,
-    "per100Usdc": 0.6063132586327913,
-    "impactPct": 28.248471829873555
+    "per1Usdc": 0.47277836717480887,
+    "per100Usdc": 0.6071351248433743,
+    "impactPct": 28.418550212321225
   },
   "note": "Devnet test-USDC. Canopy seed is Canopy's admin wallet. Price impact is a simulated buy; no funds move."
 }

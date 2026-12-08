@@ -1,0 +1,57 @@
+tsc: clean
+▲ Next.js 16.5.1 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.mjs took 29ms
+  Creating an optimized production build ...
+✓ Compiled successfully in 1319ms
+  Running TypeScript ...
+  Finished TypeScript in 3.1s ...
+  Collecting page data using 7 workers ...
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+  Generating static pages using 7 workers (0/25) ...
+⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+(node:21784) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Generating static pages using 7 workers (6/25) 
+  Generating static pages using 7 workers (12/25) 
+  Generating static pages using 7 workers (18/25) 
+✓ Generating static pages using 7 workers (25/25) in 1271ms
+  Finalizing page optimization ...
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/faucet
+├ ƒ /api/geo
+├ ƒ /api/jupiter
+├ ƒ /api/phoenix
+├ ○ /app
+├ ƒ /asset/[key]
+├ ƒ /card/[market]/[wallet]
+├ ƒ /card/[market]/[wallet]/opengraph-image
+├ ○ /circle
+├ ○ /connect
+├ ƒ /economy/[market]
+├ ○ /explore
+├ ○ /find
+├ ○ /guard
+├ ○ /icon.svg
+├ ○ /local
+├ ○ /lock
+├ ƒ /market/[address]
+├ ƒ /market/[address]/opengraph-image
+├ ○ /opengraph-image
+├ ○ /perps
+├ ○ /perps/protected
+├ ƒ /pool/[address]
+├ ○ /pools
+├ ○ /portfolio
+├ ○ /protect
+├ ○ /request
+├ ○ /shield
+└ ○ /spike/wallet
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

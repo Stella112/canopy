@@ -7,7 +7,7 @@ import { POOL_PROGRAM } from "./pool";
 
 export type Leg = { market: CoverMarket; side: "YES" | "NO" };
 export interface HistoryItem {
-  sig: string; time: number | null; kind: "Buy YES" | "Buy NO" | "Claim" | "Pool deposit" | "Pool withdraw" | "Other";
+  sig: string; time: number | null; kind: "Buy YES" | "Buy NO" | "Sell YES" | "Sell NO" | "Claim" | "Pool deposit" | "Pool withdraw" | "Other";
   market?: CoverMarket; usdc: bigint; // + received, − paid (collateral delta for this wallet)
   tokens: bigint; // side tokens gained (+) or burned (−)
 }
@@ -52,7 +52,7 @@ export async function walletHistory(conn: Connection, owner: PublicKey, markets:
   const me = owner.toBase58();
   const found: (HistoryItem | null)[] = new Array(sigs.length).fill(null);
   // Classified transactions never change, so cache them per wallet in this browser (key: signature).
-  const ck = `canopy-hist-v1-${me}`;
+  const ck = `canopy-hist-v2-${me}`; // v2: sales (swap + redeem_pair) are "Sell", not "Claim"
   type Cached = { kind: HistoryItem["kind"]; market?: string; usdc: string; tokens: string } | null;
   let cache: Record<string, Cached> = {};
   try { cache = JSON.parse((typeof localStorage !== "undefined" && localStorage.getItem(ck)) || "{}"); } catch { cache = {}; }
@@ -86,6 +86,7 @@ export async function walletHistory(conn: Connection, owner: PublicKey, markets:
       let kind: HistoryItem["kind"] = "Other";
       if (pool && !pm) kind = usdc < 0n ? "Pool deposit" : usdc > 0n ? "Pool withdraw" : "Other";
       else if (leg && tokens > 0n && usdc < 0n) kind = leg.side === "YES" ? "Buy YES" : "Buy NO";
+      else if (usdc > 0n && leg && (tx.meta?.logMessages ?? []).some((l) => l.includes("Instruction: RedeemPair"))) kind = leg.side === "YES" ? "Sell YES" : "Sell NO";
       else if (usdc > 0n && leg) kind = "Claim";
       found[k] = { sig: s.signature, time: s.blockTime ?? null, kind, market: leg?.market, usdc, tokens };
       // Don't cache a pm-AMM tx whose market isn't in the list yet (e.g. created after the list loaded).
