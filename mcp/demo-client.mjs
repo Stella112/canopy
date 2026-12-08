@@ -4,6 +4,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { readFileSync } from "node:fs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const transport = new StdioClientTransport({ command: process.execPath, args: [path.join(here, "server.mjs")], stderr: "pipe" });
@@ -39,5 +40,7 @@ await call("portfolio", { wallet: "2JQ384mtZ2uxWxFdWwV3J1dVpJwKBmwGHqJXE8Bg2qEK"
 
 await call("market_opinions", { pmMarket: "2YYJFqBuktGNniVPwHCXSQyGiaxjA8GC3WJhdTA6Hxde" });
 await call("market_health", { pmMarket: "8fAEyqSWq4ZBoa6vjDkfz1RVMrtNa3Noh8BqJbukvorW" });
+await call("verify_settlement_receipt", { market: "GKcejHjryTydSei4pp8nBKGbVzswFvGhDaMZf9bBPRt2" });
+await call("verify_settlement_receipt", { receipt: JSON.stringify((() => { const r = JSON.parse(readFileSync(new URL("../app/public/shield/receipts.json", import.meta.url))); const x = r[0]; x.body.publishedValue = "3.4%"; return x; })()) });
 
 await client.close();

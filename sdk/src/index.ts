@@ -19,6 +19,7 @@ import { walletBalances, mintIndex } from "@/lib/portfolio";
 import type { ExtEvent } from "@/lib/jupiter";
 import countries from "@/config/countries.json";
 import { fetchOpinions } from "@/lib/opinions";
+import { TRUSTED_KEYS, receiptHash, verifyReceipt, type Envelope } from "@/lib/shield";
 import { fetchLpSplit, fetchPriceImpact, fetchTradeStats } from "@/lib/health";
 
 export const DEFAULT_API_BASE = "https://canopy-six-ochre.vercel.app";
@@ -217,6 +218,22 @@ export function createCanopy(opts: CanopyOptions = {}) {
         note: "Devnet test-USDC. Canopy seed is Canopy's admin wallet. Price impact is a simulated buy; no funds move.",
       };
     },
+
+    /** Canopy Shield: published ML-DSA-65 signed settlement receipts (from the app's /shield/receipts.json). */
+    async shieldReceipts(market?: string): Promise<Envelope[]> {
+      const r = await fetch(`${api}/shield/receipts.json`);
+      if (!r.ok) throw new Error(`receipts: HTTP ${r.status}`);
+      const all = (await r.json()) as Envelope[];
+      return market ? all.filter((e) => e.body.market === market || e.body.canopyMarket === market) : all;
+    },
+
+    /** Verify a Shield receipt offline against Canopy's trusted public keys. Proves integrity + signer, not that the figure is correct. */
+    verifyReceipt(env: Envelope) {
+      const v = verifyReceipt(env);
+      return { ...v, keyId: env?.keyId, trustedKeys: TRUSTED_KEYS.map((k) => k.keyId),
+        note: "A valid signature proves this receipt was signed by Canopy Shield's key and not altered. It does not prove the published figure is correct, and it is not on-chain authorization." };
+    },
+    receiptHash: (env: Envelope) => receiptHash(env.body),
 
     /** Country config: local risks, official sources, what is allowed (no prices). */
     countries: () => countries.countries.map((c) => ({ code: c.code, name: c.name, currency: c.currency, risks: c.risks, sources: c.sources, phoenixAllowed: c.phoenixAllowed, jupiterLinkAllowed: c.jupiterLinkAllowed })),

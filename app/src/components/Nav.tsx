@@ -43,6 +43,7 @@ const isActive = (path: string | null, g: Group) => !!path && g.match.some((m) =
 
 const EXTRA: Item[] = [
   { href: "/connect", label: "Connect your AI", desc: "SDK and MCP server" },
+  { href: "/shield", label: "Canopy Shield", desc: "Post-quantum signed settlement receipts" },
 ];
 
 const WALLET_STYLE = { height: 36, fontSize: 14, padding: "0 12px", borderRadius: 8, background: "#c6efb7", color: "#101713" } as const;

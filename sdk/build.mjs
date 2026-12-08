@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 const here = path.dirname(fileURLToPath(import.meta.url));
 await build({
-  entryPoints: [path.join(here, "src/index.ts")],
-  outfile: path.join(here, "dist/index.mjs"),
+  entryPoints: [path.join(here, "src/index.ts"), path.join(here, "src/shield-sign.ts")],
+  outdir: path.join(here, "dist"), outExtension: { ".js": ".mjs" },
   bundle: true, platform: "node", format: "esm", target: "node20",
   alias: { "@": path.join(here, "../app/src") },
   nodePaths: [path.join(here, "../app/node_modules")],

@@ -130,5 +130,18 @@ server.registerTool("market_health", {
   annotations: RO,
 }, wrap(({ pmMarket }) => canopy.marketHealth(pmMarket)));
 
+server.registerTool("verify_settlement_receipt", {
+  title: "Verify a Canopy Shield receipt",
+  description: "Verify a post-quantum (ML-DSA-65) signed Canopy settlement receipt against Canopy's trusted public keys. Pass a receipt JSON, or a market address to verify its published receipt. Proves the receipt is unaltered and signed by Canopy Shield; does not prove the figure itself is correct.",
+  inputSchema: { receipt: z.string().optional().describe("Receipt envelope as JSON text"), market: z.string().optional().describe("pm-AMM or Canopy market address") },
+  annotations: RO,
+}, wrap(async ({ receipt, market }) => {
+  if (receipt) return canopy.verifyReceipt(JSON.parse(receipt));
+  if (!market) return { error: "Pass receipt or market" };
+  const rs = await canopy.shieldReceipts(market);
+  if (!rs.length) return { error: "No published receipt for this market" };
+  return rs.map((r) => ({ market: r.body.market, outcome: r.body.outcome, publishedValue: r.body.publishedValue, settlementTx: r.body.settlementTx, ...canopy.verifyReceipt(r) }));
+}));
+
 await server.connect(new StdioServerTransport());
 console.error("canopy-mcp ready (stdio, read-only, devnet)");
