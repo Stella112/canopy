@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MarketsBoard } from "@/components/MarketsBoard";
 import { Ticker } from "@/components/Ticker";
 import { cents, countdown, useEconMarkets, useNow, useSidePriceState } from "@/components/useCanopy";
@@ -41,6 +41,8 @@ const MORE = [
 
 export default function Explore() {
   const [q, setQ] = useState("");
+  const [today, setToday] = useState(""); // set after mount: the server-rendered date would not match the visitor's locale/time zone
+  useEffect(() => setToday(new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })), []);
   const { markets: econ } = useEconMarkets();
   const now = Math.floor(Date.now() / 1000);
   const featured = (econ ?? []).filter((e) => e.status === "OPEN" && e.closeTs > now).sort((a, b) => b.closeTs - a.closeTs)[0];
@@ -48,7 +50,7 @@ export default function Explore() {
     <div className="space-y-8">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-sm text-stone-500">{new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</p>
+          <p className="h-5 text-sm text-stone-500">{today}</p>
           <h1 className="text-3xl font-semibold tracking-tight">What&apos;s happening</h1>
         </div>
         <label className="relative w-full md:w-96">
