@@ -52,7 +52,7 @@ export async function walletHistory(conn: Connection, owner: PublicKey, markets:
   const me = owner.toBase58();
   const found: (HistoryItem | null)[] = new Array(sigs.length).fill(null);
   // Classified transactions never change, so cache them per wallet in this browser (key: signature).
-  const ck = `canopy-hist-v2-${me}`; // v2: sales (swap + redeem_pair) are "Sell", not "Claim"
+  const ck = `canopy-hist-v3-${me}`; // v2: sales (swap + redeem_pair) are "Sell", not "Claim"
   type Cached = { kind: HistoryItem["kind"]; market?: string; usdc: string; tokens: string } | null;
   let cache: Record<string, Cached> = {};
   try { cache = JSON.parse((typeof localStorage !== "undefined" && localStorage.getItem(ck)) || "{}"); } catch { cache = {}; }
@@ -86,7 +86,11 @@ export async function walletHistory(conn: Connection, owner: PublicKey, markets:
       let kind: HistoryItem["kind"] = "Other";
       if (pool && !pm) kind = usdc < 0n ? "Pool deposit" : usdc > 0n ? "Pool withdraw" : "Other";
       else if (leg && tokens > 0n && usdc < 0n) kind = leg.side === "YES" ? "Buy YES" : "Buy NO";
-      else if (usdc > 0n && leg && (tx.meta?.logMessages ?? []).some((l) => l.includes("Instruction: RedeemPair"))) kind = leg.side === "YES" ? "Sell YES" : "Sell NO";
+      else if (usdc > 0n && leg && (tx.meta?.logMessages ?? []).some((l) => l.includes("Instruction: RedeemPair"))) {
+        // A sale: the side sold is the one whose balance fell most (the swap leaves a little dust on the other side).
+        for (const [mint, v] of d) { const l = idx.get(mint); if (l && v < tokens) { leg = l; tokens = v; } }
+        kind = leg.side === "YES" ? "Sell YES" : "Sell NO";
+      }
       else if (usdc > 0n && leg) kind = "Claim";
       found[k] = { sig: s.signature, time: s.blockTime ?? null, kind, market: leg?.market, usdc, tokens };
       // Don't cache a pm-AMM tx whose market isn't in the list yet (e.g. created after the list loaded).
